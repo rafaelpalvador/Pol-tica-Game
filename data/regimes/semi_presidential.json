@@ -59,5 +59,12 @@
     "dissolution",
     "presidential_veto",
     "no_confidence"
-  ]
+  ],
+  "legislativeProcedure": {
+    "upperRole": "revising",
+    "veto": "package",
+    "overrideMajority": 0.5,
+    "qualifiedMajority": 0.6,
+    "committee": true
+  }
 }

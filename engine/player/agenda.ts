@@ -12,6 +12,7 @@ import { ageYears } from '../social/characters.ts';
 import {
   effectiveHolder, isPopularOffice, playerEligibility, seatKey,
 } from '../offices/seats.ts';
+import { BILL_OFFERS, BILL_TACTICS, checkLegislative } from '../legislature/player.ts';
 import type { CampaignState, Character, OfficeSeat, Place, PlayerState, WorldState } from '../state/types.ts';
 
 export const AgendaInput = z.object({
@@ -27,6 +28,13 @@ export const AgendaInput = z.object({
   partyId: z.string().optional(),
   /** Nome do partido a fundar. */
   name: z.string().min(3).max(60).optional(),
+  /** Legislativo: projeto, política e mudança (em unidades da política), moeda da negociação, voto pedido, tática. */
+  billId: z.string().optional(),
+  policyId: z.string().optional(),
+  delta: z.number().finite().optional(),
+  offer: z.enum(BILL_OFFERS).optional(),
+  stance: z.enum(['yes', 'no']).optional(),
+  tactic: z.enum(BILL_TACTICS).optional(),
   delegate: z.boolean().default(false),
 }).strict();
 export type AgendaInput = z.infer<typeof AgendaInput>;
@@ -223,6 +231,12 @@ export function checkAction(world: WorldState, registry: Registry, input: Agenda
         if (!camp.nominees[party.id]) return fail('esse partido não tem candidato nesta eleição');
         if (camp.alliances[party.id]) return fail('esse partido já declarou apoio');
       }
+      break;
+    }
+    case 'policy':
+    case 'bill': {
+      const why = checkLegislative(world, registry, c, def, input);
+      if (why) return fail(why);
       break;
     }
     case 'none':

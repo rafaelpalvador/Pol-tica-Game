@@ -368,6 +368,59 @@
       "params": {
         "stress": 3
       }
+    },
+    {
+      "id": "propose_bill",
+      "name": "Propor projeto de lei",
+      "description": "Protocola um projeto mudando uma política (uma cláusula). Parlamentares propõem projetos próprios; o chefe do governo, projetos do governo, que a base é orientada a apoiar.",
+      "blocks": 2,
+      "minTier": 1,
+      "target": "policy",
+      "place": "capital",
+      "delegable": true,
+      "params": {
+        "maxActive": 3,
+        "notoriety": 1
+      }
+    },
+    {
+      "id": "amend_bill",
+      "name": "Emendar projeto",
+      "description": "Inclui ou altera uma cláusula de um projeto em comissão ou antes do plenário. Cláusula de outra área vira jabuti — agrada a um setor, mas a imprensa repara.",
+      "blocks": 1,
+      "minTier": 1,
+      "target": "bill",
+      "place": "capital",
+      "delegable": true,
+      "params": {
+        "maxClauses": 6
+      }
+    },
+    {
+      "id": "negotiate_vote",
+      "name": "Negociar voto",
+      "description": "Trabalha o voto de um parlamentar: verba de emendas ou cargo (só o governo), cobrança de um favor que ele lhe deve, ou pressão pública da base dele.",
+      "blocks": 1,
+      "minTier": 1,
+      "target": "bill",
+      "place": "capital",
+      "delegable": true,
+      "params": {
+        "pressure": 0.6,
+        "pressureGrudge": 3,
+        "pressureNotoriety": 30
+      }
+    },
+    {
+      "id": "bill_tactic",
+      "name": "Manobra de tramitação",
+      "description": "Adiar, desidratar, retirar, pedir urgência ou orientar a bancada (sim, não ou voto livre). Quem pode cada manobra depende do seu papel: autor, relator, governo ou líder.",
+      "blocks": 1,
+      "minTier": 1,
+      "target": "bill",
+      "place": "capital",
+      "delegable": false,
+      "params": {}
     }
   ]
 }

@@ -56,5 +56,12 @@
     "party_congress",
     "performance_legitimacy",
     "censorship"
-  ]
+  ],
+  "legislativeProcedure": {
+    "upperRole": "none",
+    "veto": "package",
+    "overrideMajority": null,
+    "qualifiedMajority": 0.667,
+    "committee": false
+  }
 }

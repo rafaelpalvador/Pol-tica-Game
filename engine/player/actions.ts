@@ -20,6 +20,7 @@ import { executiveOfficeForCycle } from '../elections/campaign.ts';
 import { expectedPartyShares } from '../elections/run.ts';
 import { ideologyDistance } from '../elections/vote.ts';
 import { ranking } from '../elections/systems.ts';
+import { amendBill, billTactic, negotiateVote, proposeBill } from '../legislature/player.ts';
 
 interface ActionRun {
   ctx: SystemContext;
@@ -77,7 +78,13 @@ function gainAttribute(c: Character, attr: (typeof ATTRIBUTE_IDS)[number], gain:
 
 type Handler = (r: ActionRun) => string;
 
+const leg = (f: typeof proposeBill): Handler => (r) => f({ ctx: r.ctx, me: r.me, def: r.def, input: r.input, mult: r.mult, rng: r.rng });
+
 const HANDLERS: Record<AgendaActionId, Handler> = {
+  propose_bill: leg(proposeBill),
+  amend_bill: leg(amendBill),
+  negotiate_vote: leg(negotiateVote),
+  bill_tactic: leg(billTactic),
   study(r) {
     const a = r.input.attribute!;
     const g = gainAttribute(r.me, a, P(r, 'gain') * (r.me.role === 'student' ? r.def.params.youthMultiplier ?? 1 : 1) * (0.6 + r.me.attributes.intellect / 125));

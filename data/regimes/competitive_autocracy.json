@@ -51,5 +51,12 @@
     "palace_coup",
     "mass_protest",
     "election_fraud"
-  ]
+  ],
+  "legislativeProcedure": {
+    "upperRole": "full",
+    "veto": "package",
+    "overrideMajority": 0.667,
+    "qualifiedMajority": 0.667,
+    "committee": true
+  }
 }

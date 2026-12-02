@@ -21,7 +21,7 @@ const OPTION_COST: Record<string, number> = { accept: 1, attend: 1, answer: 1, g
 
 export function optionCost(option: string): number { return OPTION_COST[option] ?? 0; }
 
-const OPTIONS: Record<Exclude<CardKind, 'graduation'>, string[]> = {
+const OPTIONS: Record<Exclude<CardKind, 'graduation' | 'bill_vote' | 'bill_sanction'>, string[]> = {
   invitation: ['decline', 'accept'],
   family_demand: ['ignore', 'attend'],
   press_question: ['ignore', 'answer', 'no_comment'],
@@ -77,6 +77,9 @@ export function resolveCard(ctx: SystemContext, card: CardState, option: string,
       if (from?.alive) adjustRelation(reg, from, me.id, { opinion: cb.refusedRequestOpinion });
       break;
     default:
+      // Legislativo (M5): a escolha vale na hora da votação/sanção.
+      if (card.kind === 'bill_vote') p.billVotes[String(card.data.billId)] = option as 'follow' | 'yes' | 'no' | 'abstain';
+      if (card.kind === 'bill_sanction') p.billSanctions[String(card.data.billId)] = option as 'sign' | 'veto' | 'veto_partial';
       if (card.kind === 'graduation') {
         setRole(ctx.world, reg, me, option, ctx.turn);
         ctx.emit({ type: 'player.graduated', countryId: me.countryId, salience: 0.8, data: { characterId: me.id, role: option } });
@@ -88,7 +91,7 @@ export function resolveCard(ctx: SystemContext, card: CardState, option: string,
   return null;
 }
 
-function pushCard(ctx: SystemContext, p: PlayerState, kind: CardKind, fromId: string | null, options: string[], data: Record<string, string | number>, weeks?: number): void {
+export function pushCard(ctx: SystemContext, p: PlayerState, kind: CardKind, fromId: string | null, options: string[], data: Record<string, string | number>, weeks?: number): void {
   const card: CardState = {
     id: `k${p.nextCardSeq++}`, kind, createdTurn: ctx.turn, expiresTurn: ctx.turn + (weeks ?? ctx.registry.balance.player.cards.expiryWeeks),
     fromId, options, data,

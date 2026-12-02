@@ -57,5 +57,12 @@
     "palace_arbiter",
     "no_confidence"
   ],
-  "heirRule": "agnatic"
+  "heirRule": "agnatic",
+  "legislativeProcedure": {
+    "upperRole": "revising",
+    "veto": "package",
+    "overrideMajority": 0.667,
+    "qualifiedMajority": 0.667,
+    "committee": true
+  }
 }

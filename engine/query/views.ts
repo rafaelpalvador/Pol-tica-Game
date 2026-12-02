@@ -12,6 +12,8 @@ import { effectiveHolder, isPopularOffice, playerEligibility, seatsOf } from '..
 import { agendaOverview, appointableSeats, blocksFor, delegationCapacity } from '../player/agenda.ts';
 import type { Character, GameEvent, OfficeSeat, PollEntry, WorldState } from '../state/types.ts';
 import { playerCampaign } from '../player/agenda.ts';
+import { legislatureView } from './legislature.ts';
+import { isExecutive, isLegislator } from '../legislature/player.ts';
 
 export function dateOf(registry: Registry, turn: number): string {
   return formatDate(turnToDate(registry.world.start, turn, registry.world.weeksPerYear));
@@ -105,6 +107,7 @@ export function countryView(world: WorldState, registry: Registry, id: string) {
     elections: st.elections.map((e) => ({ id: e.id, system: e.system, next: dateOf(registry, e.nextTurn), held: e.held })),
     seats,
     politics: politicsView(world, registry, id),
+    congress: legislatureView(world, registry, id),
     generated: def.generated,
   };
 }
@@ -233,6 +236,12 @@ export function playerDesk(world: WorldState, registry: Registry) {
     appointable: appointableSeats(world, registry, me).map((s) => seatView(world, registry, s)),
     careerOptions,
     people,
+    legislative: {
+      legislator: isLegislator(me), executive: isExecutive(world, registry, me),
+      partyLeader: !!me.partyId && world.parties[me.partyId]?.leaderId === me.id,
+      bills: (world.countries[me.countryId]?.bills ?? []).map((b) => ({ id: b.id, title: b.title, stage: b.stage, government: b.government, mine: b.sponsorId === me.id || b.rapporteurId === me.id, rapporteur: b.rapporteurId === me.id })),
+      favorsOwedToMe: Object.values(world.favors).filter((f) => f.status === 'open' && f.creditorId === me.id).map((f) => ({ id: f.id, debtorId: f.debtorId, debtor: world.characters[f.debtorId] ? displayName(world.characters[f.debtorId]!) : f.debtorId, weight: f.weight })),
+    },
     party: me.partyId && world.parties[me.partyId] ? (() => { const pt = world.parties[me.partyId!]!; return { id: pt.id, name: pt.name, short: pt.short, leader: pt.leaderId && world.characters[pt.leaderId] ? personRef(world, registry, world.characters[pt.leaderId]!) : null, iAmLeader: pt.leaderId === me.id }; })() : null,
     partyOptions: (world.countries[me.countryId]?.partyIds ?? []).map((pid) => world.parties[pid]!).filter((x) => x.dissolvedTurn === null).map((x) => ({ id: x.id, name: x.name, short: x.short, ideology: x.ideology, lastShare: round(x.lastShare, 3) })),
     myCampaign: (() => { const c = playerCampaign(world, me); return c ? { cycle: c.cycle, election: dateOf(registry, c.electionTurn), weeksLeft: c.electionTurn - world.turn, debatePrepared: c.playerDebateStance !== null, rivals: Object.entries(c.nominees).filter(([pid]) => pid !== me.partyId && !c.alliances[pid]).map(([pid, cid]) => ({ partyId: pid, short: world.parties[pid]?.short ?? pid, person: world.characters[cid] ? personRef(world, registry, world.characters[cid]!) : null })) } : null; })(),

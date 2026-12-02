@@ -53,5 +53,12 @@
     "rentier_state",
     "royal_family_factions"
   ],
-  "heirRule": "agnatic"
+  "heirRule": "agnatic",
+  "legislativeProcedure": {
+    "upperRole": "none",
+    "veto": "package",
+    "overrideMajority": null,
+    "qualifiedMajority": 0.667,
+    "committee": false
+  }
 }

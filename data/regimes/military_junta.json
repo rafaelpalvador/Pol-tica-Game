@@ -67,5 +67,12 @@
         "civil_servant"
       ]
     }
+  },
+  "legislativeProcedure": {
+    "upperRole": "none",
+    "veto": "package",
+    "overrideMajority": null,
+    "qualifiedMajority": 0.667,
+    "committee": false
   }
 }

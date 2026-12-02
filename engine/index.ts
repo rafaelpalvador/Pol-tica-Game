@@ -48,3 +48,10 @@ export { segmentsOf, partyVotesByRegion, nationalShares, candidateVotesByRegion,
 export { partiesOf, foundParty, joinParty, bestPartyFor, partyLifeSystem } from './elections/parties.ts';
 export { holdElection, expectedPartyShares, isPopularCycle } from './elections/run.ts';
 export { campaignSystem, raceView, executiveOfficeForCycle } from './elections/campaign.ts';
+// M5 — Legislativo
+export { policyNorm, policyPosition, applyClauses, idealNorm } from './legislature/policy.ts';
+export { spatialGain, voteTerms, utility, voterWeights, expectedYes, decide } from './legislature/formula.ts';
+export { chamberMembers, castVotes, projectVote, partyOrientations, billContext, type Projection } from './legislature/chamber.ts';
+export { legislatureSystem, introduceBill, draftClauses, procedureOf, executiveHead, voteKindFor } from './legislature/bills.ts';
+export { BILL_OFFERS, BILL_TACTICS, checkLegislative, isLegislator, isExecutive } from './legislature/player.ts';
+export { legislatureView, projectedScoreboard, partyUnity, STAGE_LABELS, OUTCOME_LABELS } from './query/legislature.ts';

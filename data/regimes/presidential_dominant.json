@@ -59,5 +59,12 @@
   "viceHeadOfState": {
     "title": "Vice-Presidente",
     "selection": "running_mate"
+  },
+  "legislativeProcedure": {
+    "upperRole": "full",
+    "veto": "partial",
+    "overrideMajority": 0.667,
+    "qualifiedMajority": 0.667,
+    "committee": true
   }
 }

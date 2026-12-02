@@ -27,7 +27,9 @@ export interface RawDataBundle {
   parties: Sourced[];
   /** Regiões dos países A (data/countries/subnational.json). */
   subnational: Sourced;
-  balance: { provisionalMacro: Sourced; characters: Sourced; favors: Sourced; offices: Sourced; player: Sourced; elections: Sourced };
+  /** Catálogo de políticas (data/policies/catalog.json). */
+  policies: Sourced;
+  balance: { provisionalMacro: Sourced; characters: Sourced; favors: Sourced; offices: Sourced; player: Sourced; elections: Sourced; legislature: Sourced };
 }
 
 export interface DataIssue { source: string; path: string; message: string }

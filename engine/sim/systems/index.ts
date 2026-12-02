@@ -10,6 +10,7 @@ import { playerCardsSystem, playerCycleSystem } from '../../player/cards.ts';
 import { demographySystem } from './demography.ts';
 import { campaignSystem } from '../../elections/campaign.ts';
 import { partyLifeSystem } from '../../elections/parties.ts';
+import { legislatureSystem } from '../../legislature/bills.ts';
 import { lagQueueSystem } from './lagQueue.ts';
 import { provisionalMacroSystem } from './provisionalMacro.ts';
 
@@ -31,6 +32,8 @@ export function defaultSystems(): SimSystem[] {
     graveyardSystem,
     // M4 — campanha e pesquisas (antes dos cargos: a eleição do turno usa o embalo)
     campaignSystem,
+    // M5 — Legislativo (fase 3, instituições)
+    legislatureSystem,
     // M3 — cargos, carreira e jogador
     officeSystem,
     officePerformanceSystem,

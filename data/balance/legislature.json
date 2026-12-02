@@ -1,0 +1,137 @@
+{
+  "note": "Fórmula de voto do parlamentar (SPEC §13.2), tramitação e negociação. Pesos-base renormalizados para somar 1 depois dos modificadores de cada traço (voteWeights e noiseMultiplier em data/characters/traits.json); o peso do partido escala com a disciplina partidária de cada país (checks.partyDiscipline).",
+  "weights": {
+    "ideo": 0.26,
+    "base": 0.14,
+    "party": 0.3,
+    "group": 0.08,
+    "favor": 0.07,
+    "gov": 0.08,
+    "media": 0.05,
+    "risk": 0.02
+  },
+  "disciplineReference": 0.7,
+  "noise": {
+    "sigma": 0.12
+  },
+  "decision": {
+    "tau": 0.07,
+    "abstentionBand": 0.025,
+    "absence": 0.04,
+    "theta": {
+      "simple": 0,
+      "absolute": 0.02,
+      "qualified": 0.06
+    }
+  },
+  "loyalty": {
+    "base": 0.88,
+    "opinion": 0.004,
+    "trust": 0.004,
+    "loyal": 0.25,
+    "treacherous": -0.3,
+    "punishmentBase": 0.6,
+    "punishmentDiscipline": 0.4
+  },
+  "orientation": {
+    "freeVoteBand": 0.25,
+    "governmentBillBonus": 1.2,
+    "oppositionPenalty": 0.35
+  },
+  "base": {
+    "partyVoterMix": 0.5,
+    "electionProximityMax": 1.5,
+    "proximityWindowWeeks": 52
+  },
+  "exposure": {
+    "base": 0.3,
+    "notoriety": 0.7
+  },
+  "patronage": {
+    "halfLifeWeeks": 26,
+    "coalitionBaseline": 0.3,
+    "verba": 0.45,
+    "cargo": 0.8,
+    "max": 1.5
+  },
+  "favor": {
+    "calledSaturation": 2.5
+  },
+  "risk": {
+    "corruptible": 0.6,
+    "honest": -0.2,
+    "base": 0.1
+  },
+  "bills": {
+    "governmentPerYear": {
+      "A": 8,
+      "B": 4,
+      "C": 2
+    },
+    "memberPerYear": {
+      "A": 4,
+      "B": 1.5,
+      "C": 0.5
+    },
+    "maxActive": {
+      "A": 8,
+      "B": 5,
+      "C": 3
+    },
+    "clauses": [
+      1,
+      3
+    ],
+    "stepsPerClause": [
+      1,
+      3
+    ],
+    "committeeWeeks": [
+      3,
+      10
+    ],
+    "floorDelayWeeks": [
+      1,
+      3
+    ],
+    "upperWeeks": [
+      3,
+      8
+    ],
+    "sanctionWeeks": 2,
+    "overrideWeeks": 4,
+    "urgencyFactor": 0.35,
+    "postponeWeeks": 3,
+    "jabutiChance": 0.3,
+    "dehydrateChance": 0.5,
+    "staleWeeks": 78,
+    "lawHistory": 30,
+    "constitutionalDraftWeight": 0.35,
+    "shelveChance": 0.75
+  },
+  "npcNegotiation": {
+    "verbaPerYear": {
+      "A": 24,
+      "B": 12,
+      "C": 6
+    },
+    "swingBand": 0.12,
+    "targetsPerVote": 6
+  },
+  "publicReaction": {
+    "popularity": 3.0,
+    "brand": 0.04
+  },
+  "projection": {
+    "baseUncertainty": 0.35,
+    "informationWeight": 0.3,
+    "leaderLieChance": 0.3
+  },
+  "policy": {
+    "initialGain": 1.6,
+    "positionScale": 1.8,
+    "initialNoise": 0.2,
+    "shiftScale": 0.06
+  },
+  "disciplineExponent": 2
+}

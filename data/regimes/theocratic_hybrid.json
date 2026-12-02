@@ -61,5 +61,12 @@
         "minister"
       ]
     }
+  },
+  "legislativeProcedure": {
+    "upperRole": "full",
+    "veto": "package",
+    "overrideMajority": null,
+    "qualifiedMajority": 0.667,
+    "committee": true
   }
 }

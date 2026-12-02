@@ -91,6 +91,8 @@ export function newPlayerState(world: WorldState, registry: Registry, c: Charact
     candidacies: [],
     bids: [],
     revealed: {},
+    billVotes: {},
+    billSanctions: {},
   };
   world.player = p;
   world.playerId = c.id;

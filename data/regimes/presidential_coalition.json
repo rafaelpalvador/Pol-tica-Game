@@ -67,5 +67,12 @@
   "viceHeadOfState": {
     "title": "Vice-Presidente da República",
     "selection": "running_mate"
+  },
+  "legislativeProcedure": {
+    "upperRole": "full",
+    "veto": "partial",
+    "overrideMajority": 0.5,
+    "qualifiedMajority": 0.6,
+    "committee": true
   }
 }

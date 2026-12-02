@@ -1,0 +1,719 @@
+{
+  "note": "Catálogo de políticas (alavancas) usado pelos projetos de lei (SPEC §13.1). `ideology` = para onde subir o nível empurra a posição do país; `sectors` = quem ganha (+) ou perde (−) com a alta. Efeitos econômicos e sociais chegam com a rede causal (M7). Setores são substitutos dos Grupos de Interesse até o M6.",
+  "areas": {
+    "tax": {
+      "name": "Tributação",
+      "titles": [
+        "Reforma tributária",
+        "Projeto de lei tributária",
+        "Pacote fiscal"
+      ]
+    },
+    "labor": {
+      "name": "Trabalho",
+      "titles": [
+        "Reforma trabalhista",
+        "Projeto de lei do trabalho",
+        "Estatuto do trabalhador"
+      ]
+    },
+    "pension": {
+      "name": "Previdência",
+      "titles": [
+        "Reforma da Previdência",
+        "Projeto de lei previdenciária"
+      ]
+    },
+    "social": {
+      "name": "Políticas sociais",
+      "titles": [
+        "Programa social",
+        "Projeto de lei de saúde e educação",
+        "Pacote social"
+      ]
+    },
+    "defense": {
+      "name": "Defesa",
+      "titles": [
+        "Lei de defesa nacional",
+        "Programa de reaparelhamento"
+      ]
+    },
+    "environment": {
+      "name": "Meio ambiente e campo",
+      "titles": [
+        "Código ambiental",
+        "Lei do agro",
+        "Projeto de lei climática"
+      ]
+    },
+    "trade": {
+      "name": "Comércio exterior",
+      "titles": [
+        "Lei de comércio exterior",
+        "Pacote de proteção à indústria"
+      ]
+    },
+    "economy": {
+      "name": "Estado e mercado",
+      "titles": [
+        "Marco das estatais",
+        "Lei do sistema financeiro",
+        "Programa de desestatização"
+      ]
+    },
+    "security": {
+      "name": "Segurança pública",
+      "titles": [
+        "Pacote de segurança pública",
+        "Lei penal"
+      ]
+    },
+    "customs": {
+      "name": "Costumes",
+      "titles": [
+        "Projeto de lei de costumes",
+        "Estatuto de direitos civis"
+      ]
+    },
+    "immigration": {
+      "name": "Imigração",
+      "titles": [
+        "Lei de migração",
+        "Projeto de lei de fronteiras"
+      ]
+    },
+    "governance": {
+      "name": "Instituições",
+      "titles": [
+        "Reforma política",
+        "Lei de transparência",
+        "Proposta de emenda à Constituição"
+      ]
+    }
+  },
+  "sectors": [
+    {
+      "id": "agro",
+      "name": "agronegócio",
+      "roles": [
+        "businessperson"
+      ]
+    },
+    {
+      "id": "industry",
+      "name": "indústria",
+      "roles": [
+        "businessperson"
+      ]
+    },
+    {
+      "id": "finance",
+      "name": "setor financeiro",
+      "roles": [
+        "businessperson",
+        "central_banker"
+      ]
+    },
+    {
+      "id": "public_servants",
+      "name": "funcionalismo",
+      "roles": [
+        "civil_servant",
+        "academic"
+      ]
+    },
+    {
+      "id": "unions",
+      "name": "sindicatos",
+      "roles": [
+        "union_leader",
+        "activist"
+      ]
+    },
+    {
+      "id": "churches",
+      "name": "igrejas",
+      "roles": [
+        "clergy"
+      ]
+    },
+    {
+      "id": "military",
+      "name": "militares",
+      "roles": [
+        "military_officer"
+      ]
+    },
+    {
+      "id": "environment",
+      "name": "ambientalistas",
+      "roles": [
+        "activist",
+        "academic"
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "income_tax_top",
+      "name": "Alíquota máxima do imposto de renda",
+      "area": "tax",
+      "unit": "%",
+      "min": 10,
+      "max": 60,
+      "step": 2.5,
+      "default": 35,
+      "ideology": {
+        "economic": -0.9,
+        "social": 0,
+        "national": 0
+      },
+      "salience": 0.6,
+      "sectors": {
+        "finance": -1,
+        "industry": -0.4
+      },
+      "constitutional": false,
+      "oversight": 0
+    },
+    {
+      "id": "corporate_tax",
+      "name": "Imposto de renda das empresas",
+      "area": "tax",
+      "unit": "%",
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "default": 25,
+      "ideology": {
+        "economic": -0.8,
+        "social": 0,
+        "national": 0
+      },
+      "salience": 0.45,
+      "sectors": {
+        "industry": -1,
+        "finance": -0.6,
+        "agro": -0.4
+      },
+      "constitutional": false,
+      "oversight": 0
+    },
+    {
+      "id": "consumption_tax",
+      "name": "Imposto sobre consumo",
+      "area": "tax",
+      "unit": "%",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 15,
+      "ideology": {
+        "economic": 0.3,
+        "social": 0,
+        "national": 0
+      },
+      "salience": 0.5,
+      "sectors": {
+        "industry": -0.4,
+        "unions": -0.4
+      },
+      "constitutional": false,
+      "oversight": 0
+    },
+    {
+      "id": "minimum_wage",
+      "name": "Salário mínimo (% da renda mediana)",
+      "area": "labor",
+      "unit": "%",
+      "min": 30,
+      "max": 70,
+      "step": 2.5,
+      "default": 50,
+      "ideology": {
+        "economic": -0.8,
+        "social": 0,
+        "national": 0
+      },
+      "salience": 0.7,
+      "sectors": {
+        "unions": 1,
+        "industry": -0.6,
+        "agro": -0.5
+      },
+      "constitutional": false,
+      "oversight": 0
+    },
+    {
+      "id": "labor_flexibility",
+      "name": "Flexibilidade das leis trabalhistas",
+      "area": "labor",
+      "unit": "índice",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 50,
+      "ideology": {
+        "economic": 0.8,
+        "social": 0,
+        "national": 0
+      },
+      "salience": 0.55,
+      "sectors": {
+        "unions": -1,
+        "industry": 0.8,
+        "agro": 0.4
+      },
+      "constitutional": false,
+      "oversight": 0
+    },
+    {
+      "id": "pension_age",
+      "name": "Idade mínima de aposentadoria",
+      "area": "pension",
+      "unit": "anos",
+      "min": 55,
+      "max": 70,
+      "step": 1,
+      "default": 62,
+      "ideology": {
+        "economic": 0.6,
+        "social": 0,
+        "national": 0
+      },
+      "salience": 0.75,
+      "sectors": {
+        "public_servants": -1,
+        "unions": -0.8,
+        "finance": 0.5
+      },
+      "constitutional": true,
+      "oversight": 0
+    },
+    {
+      "id": "public_pay",
+      "name": "Reajuste do funcionalismo",
+      "area": "pension",
+      "unit": "% a.a.",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "default": 3,
+      "ideology": {
+        "economic": -0.5,
+        "social": 0,
+        "national": 0
+      },
+      "salience": 0.4,
+      "sectors": {
+        "public_servants": 1
+      },
+      "constitutional": false,
+      "oversight": 0
+    },
+    {
+      "id": "cash_transfers",
+      "name": "Programas de transferência de renda",
+      "area": "social",
+      "unit": "% do PIB",
+      "min": 0,
+      "max": 5,
+      "step": 0.25,
+      "default": 1.5,
+      "ideology": {
+        "economic": -0.9,
+        "social": 0,
+        "national": 0
+      },
+      "salience": 0.6,
+      "sectors": {},
+      "constitutional": false,
+      "oversight": 0
+    },
+    {
+      "id": "health_spending",
+      "name": "Gasto público com saúde",
+      "area": "social",
+      "unit": "% do PIB",
+      "min": 2,
+      "max": 10,
+      "step": 0.25,
+      "default": 5,
+      "ideology": {
+        "economic": -0.6,
+        "social": 0,
+        "national": 0
+      },
+      "salience": 0.55,
+      "sectors": {
+        "public_servants": 0.4
+      },
+      "constitutional": false,
+      "oversight": 0
+    },
+    {
+      "id": "education_spending",
+      "name": "Gasto público com educação",
+      "area": "social",
+      "unit": "% do PIB",
+      "min": 2,
+      "max": 8,
+      "step": 0.25,
+      "default": 4.5,
+      "ideology": {
+        "economic": -0.5,
+        "social": -0.1,
+        "national": 0
+      },
+      "salience": 0.5,
+      "sectors": {
+        "public_servants": 0.5
+      },
+      "constitutional": false,
+      "oversight": 0
+    },
+    {
+      "id": "defense_spending",
+      "name": "Gasto com defesa",
+      "area": "defense",
+      "unit": "% do PIB",
+      "min": 0.5,
+      "max": 5,
+      "step": 0.1,
+      "default": 1.8,
+      "ideology": {
+        "economic": 0,
+        "social": 0.2,
+        "national": 0.8
+      },
+      "salience": 0.45,
+      "sectors": {
+        "military": 1
+      },
+      "constitutional": false,
+      "oversight": 0
+    },
+    {
+      "id": "farm_credit",
+      "name": "Crédito e subsídio agrícola",
+      "area": "environment",
+      "unit": "% do PIB",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 0.5,
+      "ideology": {
+        "economic": -0.2,
+        "social": 0.1,
+        "national": 0.2
+      },
+      "salience": 0.35,
+      "sectors": {
+        "agro": 1,
+        "environment": -0.4
+      },
+      "constitutional": false,
+      "oversight": 0
+    },
+    {
+      "id": "environmental_enforcement",
+      "name": "Fiscalização ambiental",
+      "area": "environment",
+      "unit": "índice",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 50,
+      "ideology": {
+        "economic": -0.2,
+        "social": -0.5,
+        "national": 0
+      },
+      "salience": 0.5,
+      "sectors": {
+        "environment": 1,
+        "agro": -0.8,
+        "industry": -0.3
+      },
+      "constitutional": false,
+      "oversight": 0
+    },
+    {
+      "id": "carbon_tax",
+      "name": "Imposto sobre carbono",
+      "area": "environment",
+      "unit": "US$/t",
+      "min": 0,
+      "max": 150,
+      "step": 10,
+      "default": 0,
+      "ideology": {
+        "economic": -0.3,
+        "social": -0.6,
+        "national": 0
+      },
+      "salience": 0.45,
+      "sectors": {
+        "environment": 1,
+        "industry": -0.8,
+        "agro": -0.4
+      },
+      "constitutional": false,
+      "oversight": 0
+    },
+    {
+      "id": "import_tariff",
+      "name": "Tarifa média de importação",
+      "area": "trade",
+      "unit": "%",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 8,
+      "ideology": {
+        "economic": -0.1,
+        "social": 0.1,
+        "national": 0.8
+      },
+      "salience": 0.45,
+      "sectors": {
+        "industry": 0.8,
+        "agro": -0.3,
+        "finance": -0.3
+      },
+      "constitutional": false,
+      "oversight": 0
+    },
+    {
+      "id": "foreign_capital_limits",
+      "name": "Restrições ao capital estrangeiro",
+      "area": "trade",
+      "unit": "índice",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 30,
+      "ideology": {
+        "economic": -0.3,
+        "social": 0,
+        "national": 0.7
+      },
+      "salience": 0.35,
+      "sectors": {
+        "finance": -0.6,
+        "industry": 0.3
+      },
+      "constitutional": false,
+      "oversight": 0
+    },
+    {
+      "id": "state_ownership",
+      "name": "Participação do Estado na economia",
+      "area": "economy",
+      "unit": "índice",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 40,
+      "ideology": {
+        "economic": -0.9,
+        "social": 0,
+        "national": 0.2
+      },
+      "salience": 0.5,
+      "sectors": {
+        "public_servants": 0.5,
+        "finance": -0.5,
+        "unions": 0.4
+      },
+      "constitutional": false,
+      "oversight": 0
+    },
+    {
+      "id": "financial_regulation",
+      "name": "Regulação do sistema financeiro",
+      "area": "economy",
+      "unit": "índice",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 50,
+      "ideology": {
+        "economic": -0.5,
+        "social": 0,
+        "national": 0
+      },
+      "salience": 0.35,
+      "sectors": {
+        "finance": -1
+      },
+      "constitutional": false,
+      "oversight": 0
+    },
+    {
+      "id": "police_powers",
+      "name": "Poderes da polícia e penas",
+      "area": "security",
+      "unit": "índice",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 50,
+      "ideology": {
+        "economic": 0.1,
+        "social": 0.7,
+        "national": 0.3
+      },
+      "salience": 0.55,
+      "sectors": {
+        "military": 0.3,
+        "churches": 0.2
+      },
+      "constitutional": false,
+      "oversight": 0
+    },
+    {
+      "id": "drug_liberalization",
+      "name": "Liberalização das drogas",
+      "area": "customs",
+      "unit": "índice",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 20,
+      "ideology": {
+        "economic": 0,
+        "social": -0.9,
+        "national": 0
+      },
+      "salience": 0.5,
+      "sectors": {
+        "churches": -0.8
+      },
+      "constitutional": false,
+      "oversight": 0
+    },
+    {
+      "id": "abortion_access",
+      "name": "Acesso ao aborto legal",
+      "area": "customs",
+      "unit": "índice",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 40,
+      "ideology": {
+        "economic": 0,
+        "social": -1,
+        "national": 0
+      },
+      "salience": 0.65,
+      "sectors": {
+        "churches": -1
+      },
+      "constitutional": true,
+      "oversight": 0
+    },
+    {
+      "id": "lgbt_rights",
+      "name": "Direitos civis LGBT",
+      "area": "customs",
+      "unit": "índice",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 50,
+      "ideology": {
+        "economic": 0,
+        "social": -0.9,
+        "national": -0.1
+      },
+      "salience": 0.5,
+      "sectors": {
+        "churches": -0.7
+      },
+      "constitutional": false,
+      "oversight": 0
+    },
+    {
+      "id": "immigration_openness",
+      "name": "Abertura à imigração",
+      "area": "immigration",
+      "unit": "índice",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 50,
+      "ideology": {
+        "economic": 0.1,
+        "social": -0.4,
+        "national": -0.9
+      },
+      "salience": 0.6,
+      "sectors": {
+        "agro": 0.3,
+        "industry": 0.3
+      },
+      "constitutional": false,
+      "oversight": 0
+    },
+    {
+      "id": "media_control",
+      "name": "Controle estatal sobre a mídia",
+      "area": "governance",
+      "unit": "índice",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 20,
+      "ideology": {
+        "economic": 0,
+        "social": 0.4,
+        "national": 0.4
+      },
+      "salience": 0.4,
+      "sectors": {},
+      "constitutional": true,
+      "oversight": -0.4
+    },
+    {
+      "id": "anticorruption",
+      "name": "Lei anticorrupção e transparência",
+      "area": "governance",
+      "unit": "índice",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 50,
+      "ideology": {
+        "economic": 0,
+        "social": -0.1,
+        "national": 0
+      },
+      "salience": 0.45,
+      "sectors": {},
+      "constitutional": false,
+      "oversight": 1
+    },
+    {
+      "id": "parliamentary_pork",
+      "name": "Emendas parlamentares impositivas",
+      "area": "governance",
+      "unit": "% do orçamento",
+      "min": 0,
+      "max": 5,
+      "step": 0.25,
+      "default": 1,
+      "ideology": {
+        "economic": 0,
+        "social": 0,
+        "national": 0
+      },
+      "salience": 0.3,
+      "sectors": {},
+      "constitutional": true,
+      "oversight": -0.3
+    }
+  ]
+}

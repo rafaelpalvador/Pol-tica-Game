@@ -19,6 +19,7 @@ import {
 } from '../schema/characters.ts';
 import { OfficeBalance, OfficesFile, type OfficeDef } from '../schema/offices.ts';
 import { ElectionBalance, PartiesFile, SubnationalFile, type LeaderSelection, type ResolvedParty, type ResolvedRegion } from '../schema/parties.ts';
+import { LegislatureBalance, PolicyCatalog, type PolicyDef } from '../schema/legislature.ts';
 import { defaultLeaderSelection, generateParties, generateRegions } from '../elections/generate.ts';
 import { AgendaActionsFile, PlayerBalance, type AgendaActionDef } from '../schema/player.ts';
 import { DataValidationError, type DataIssue, type RawDataBundle, type Sourced } from './bundle.ts';
@@ -43,7 +44,13 @@ export interface Registry {
     readonly offices: OfficeBalance;
     readonly player: PlayerBalance;
     readonly elections: ElectionBalance;
+    readonly legislature: LegislatureBalance;
   };
+  /** Políticas (alavancas dos projetos de lei), por id e em ordem de id. */
+  readonly policies: ReadonlyMap<string, PolicyDef>;
+  readonly policyList: readonly PolicyDef[];
+  readonly policyAreas: PolicyCatalog['areas'];
+  readonly sectors: PolicyCatalog['sectors'];
   /** Partidos iniciais de cada país (dados nos A, gerados nos demais). */
   readonly partiesByCountry: ReadonlyMap<string, readonly ResolvedParty[]>;
   /** Regiões eleitorais de cada país. */
@@ -100,6 +107,18 @@ export function buildRegistry(bundle: RawDataBundle): Registry {
   const playerBalance = parse(PlayerBalance, bundle.balance.player, issues);
   const electionBalance = parse(ElectionBalance, bundle.balance.elections, issues);
   const subnational = parse(SubnationalFile, bundle.subnational, issues);
+  const legislatureBalance = parse(LegislatureBalance, bundle.balance.legislature, issues);
+  const catalog = parse(PolicyCatalog, bundle.policies, issues);
+  if (catalog) {
+    const sectorIds = new Set(catalog.sectors.map((x) => x.id));
+    const seen = new Set<string>();
+    for (const pol of catalog.policies) {
+      if (seen.has(pol.id)) issues.push({ source: bundle.policies.source, path: pol.id, message: 'política duplicada' });
+      seen.add(pol.id);
+      if (!catalog.areas[pol.area]) issues.push({ source: bundle.policies.source, path: pol.id, message: `área desconhecida: ${pol.area}` });
+      for (const sid of Object.keys(pol.sectors)) if (!sectorIds.has(sid)) issues.push({ source: bundle.policies.source, path: pol.id, message: `setor desconhecido: ${sid}` });
+    }
+  }
   const partyFiles = bundle.parties.map((s) => ({ s, v: parse(PartiesFile, s, issues) }));
   const rolesFile = parse(RolesFile, bundle.roles, issues);
   const cultureMap = parse(CultureMapFile, bundle.cultureMap, issues);
@@ -337,7 +356,7 @@ export function buildRegistry(bundle: RawDataBundle): Registry {
   const cultureByCountry = new Map(countries.map((c) => [c.id, cultureMap.countries[c.id] ?? cultureMap.regionDefaults[c.region]!]));
   const dataHash = hashValue({
     world, regions: regionsFile, regimes: [...regimes.values()], countries, organizations, goods, provisionalMacro,
-    characterBalance, favorBalance, officeBalance, playerBalance, electionBalance, offices: officesFile, actions: actionsFile, traits: traitsFileC, roles: rolesFile, cultures: [...cultures.values()], cultureMap,
+    characterBalance, favorBalance, officeBalance, playerBalance, electionBalance, legislatureBalance, catalog, offices: officesFile, actions: actionsFile, traits: traitsFileC, roles: rolesFile, cultures: [...cultures.values()], cultureMap,
     cast: [...castPacks.entries()], parties: [...partiesByCountry.entries()], subnationalRegions: [...regionsByCountry.entries()],
   });
 
@@ -352,7 +371,11 @@ export function buildRegistry(bundle: RawDataBundle): Registry {
     goods,
     norms,
     structuralTraits: traits,
-    balance: { provisionalMacro, characters: characterBalance, favors: favorBalance, offices: officeBalance, player: playerBalance, elections: electionBalance! },
+    balance: { provisionalMacro, characters: characterBalance, favors: favorBalance, offices: officeBalance, player: playerBalance, elections: electionBalance!, legislature: legislatureBalance! },
+    policies: new Map(catalog!.policies.map((x) => [x.id, x])),
+    policyList: [...catalog!.policies].sort((a, b) => (a.id < b.id ? -1 : 1)),
+    policyAreas: catalog!.areas,
+    sectors: catalog!.sectors,
     partiesByCountry, regionsByCountry, leaderSelectionByCountry,
     offices: officeMap,
     officeByRole: new Map(officesFile.offices.map((o) => [o.role, o])),

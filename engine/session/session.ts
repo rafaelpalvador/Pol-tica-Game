@@ -40,6 +40,8 @@ export function isRelevantToPlayer(world: WorldState, registry: Registry, e: Gam
   }
   if (e.countryId !== me.countryId) return false;
   if (e.type === 'election.due') return true;
+  // Projetos em que o jogador mexeu (propôs, emendou, negociou, orientou).
+  if (e.type.startsWith('bill.') || e.type.startsWith('law.')) return e.data.player === true;
   if (e.type.startsWith('office.')) {
     const officeId = typeof e.data.officeId === 'string' ? e.data.officeId : '';
     if (['head_of_state', 'head_of_government', 'vice_president'].includes(officeId)) return true;

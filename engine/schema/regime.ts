@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { LegislativeProcedure } from './legislature.ts';
 import { AccessMode, Checks, ElectoralSystem, HeirRule, OfficeOverrideSpec, SlugId, ViceSpec } from './common.ts';
 
 export const OfficeSpec = z.object({
@@ -53,5 +54,6 @@ export const RegimeDef = z.object({
   defaultChecks: Checks,
   defaultNorms: z.array(SlugId),
   mechanics: z.array(SlugId),
+  legislativeProcedure: LegislativeProcedure,
 }).strict();
 export type RegimeDef = z.infer<typeof RegimeDef>;

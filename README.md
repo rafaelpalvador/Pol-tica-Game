@@ -7,7 +7,7 @@ Junta a base sistêmica de **Victoria 3**, **Rulers of Nations**, **PM Simulator
 - Design completo: [`docs/SPEC.md`](docs/SPEC.md)
 - Plano de construção até a v1.0: [`docs/ROADMAP.md`](docs/ROADMAP.md)
 
-## Estado atual: Módulo 3 (Regimes, cargos e carreira) ✅
+## Estado atual: Módulo 5 (Legislativo) ✅
 
 - **Mundo inteiro desde o início:** 197 países (os 193 membros da ONU + Taiwan, Palestina, Kosovo e Vaticano), em três níveis de detalhe: 12 países A com dados profundos, 34 B e 151 C gerados de forma determinística.
 - **12 arquétipos de regime:** presidencialismo de coalizão, federal bipartidário, presidencialismo forte, Westminster, parlamentarismo de consenso, semipresidencialismo, autocracia competitiva, partido único, monarquia absoluta, monarquia híbrida, junta militar e híbrido teocrático.
@@ -20,7 +20,8 @@ Junta a base sistêmica de **Victoria 3**, **Rulers of Nations**, **PM Simulator
 - **Pessoas reais (opcional):** pacotes de elenco só com dados públicos, nome inspirado por padrão ou real por opção, e traços ocultos sorteados a cada partida.
 - **Cargos do mundo inteiro:** chefes de Estado e de governo, vices, ministros, parlamentares, governadores, juízes, banqueiros centrais e diplomatas ocupados desde o início, com posse, mandatos, reeleição, herdeiros e regências, vices que assumem, interinos, suplentes e nomeações; novos governos formam gabinetes.
 - **Partidos e eleições reais:** partidos reais nos países principais e gerados nos demais; todos os sistemas eleitorais (distrital, dois turnos, voto preferencial, listas, mistos, colégio eleitoral); eleitorado por região e renda; campanhas com debates, fato novo, voto útil e alianças; pesquisas com margem de erro; coalizões parlamentares e coabitação.
-- **Você joga:** crie um personagem (pontos, traços, origem), comece jovem em modo Mês ou adulto, use 3–5 blocos de agenda por semana (estudar, articular, discursar, fazer favores, filiar-se ou fundar partido, candidatar-se, negociar alianças, pleitear cargos, viajar…), delegue ao chefe de gabinete, responda cartões ou deixe ordens permanentes, e avance o tempo em Cena, Semana, Mês ou Salto com pausa automática.
+- **Legislativo vivo:** 26 políticas por país (impostos, salário mínimo, previdência, gastos, tarifas, costumes, imigração…); governos e parlamentares propõem projetos que passam por comissão (relatores desidratam e penduram jabutis), plenário, câmara alta, sanção, veto e derrubada conforme o rito de cada regime. Cada parlamentar vota pela fórmula da SPEC §13.2 (ideologia, base, partido e disciplina, setores, favores, verba, mídia, risco); bancadas britânicas votam mais unidas que as brasileiras.
+- **Você joga:** crie um personagem (pontos, traços, origem), comece jovem em modo Mês ou adulto, use 3–5 blocos de agenda por semana (estudar, articular, discursar, fazer favores, filiar-se ou fundar partido, candidatar-se, negociar alianças, pleitear cargos, propor e emendar leis, negociar votos com verba, cargos, favores ou pressão, manobrar a pauta, votar e vetar, viajar…), delegue ao chefe de gabinete, responda cartões ou deixe ordens permanentes, e avance o tempo em Cena, Semana, Mês ou Salto com pausa automática.
 - **Determinístico:** mesma semente ⇒ mesmo mundo; saves em JSON (hash canônico) e SQLite; salvar e continuar = rodar direto.
 - **Testado:** 50 anos do mundo inteiro com ~10–14 mil personagens vivos, classe política estável e invariantes intactas; ~1 ano de jogo em ~4 s.
 

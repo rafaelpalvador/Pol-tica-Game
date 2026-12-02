@@ -67,5 +67,12 @@
     "official_opposition",
     "whips"
   ],
-  "heirRule": "absolute_primogeniture"
+  "heirRule": "absolute_primogeniture",
+  "legislativeProcedure": {
+    "upperRole": "revising",
+    "veto": "none",
+    "overrideMajority": null,
+    "qualifiedMajority": 0.5,
+    "committee": true
+  }
 }

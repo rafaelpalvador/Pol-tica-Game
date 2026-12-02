@@ -9,6 +9,7 @@ import type { Registry } from '../data/registry.ts';
 import type { CountryDef } from '../schema/country.ts';
 import type { CountryState, ElectionCycleState, WorldState } from './types.ts';
 import { STATE_SCHEMA_VERSION } from './types.ts';
+import { initializePolicies } from '../legislature/policy.ts';
 
 export interface CreateWorldOptions extends CastOptions {
   /** Semente da partida. Padrão: world.defaultSeed. */
@@ -82,6 +83,11 @@ export function createCountryState(def: CountryDef, registry: Registry, seed: st
     polls: [],
     results: [],
     campaigns: [],
+    policies: {},
+    bills: [],
+    legislativeRecord: [],
+    patronage: {},
+    verbaPool: 0,
   };
 }
 
@@ -111,10 +117,12 @@ export function createWorld(registry: Registry, options: CreateWorldOptions = {}
     player: null,
     parties: {},
     nextPartySeq: 0,
+    nextBillSeq: 0,
   };
   populateInitialCast(world, registry, options);
   initializeOffices(world, registry);
   initializeParties(world, registry);
+  initializePolicies(world, registry);
   if (options.player) createPlayer(world, registry, options.player, world.turn, deriveRng(seed, 'player.create'));
   return world;
 }

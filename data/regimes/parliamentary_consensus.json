@@ -65,5 +65,12 @@
     "no_confidence",
     "snap_election",
     "electoral_threshold"
-  ]
+  ],
+  "legislativeProcedure": {
+    "upperRole": "revising",
+    "veto": "none",
+    "overrideMajority": null,
+    "qualifiedMajority": 0.667,
+    "committee": true
+  }
 }

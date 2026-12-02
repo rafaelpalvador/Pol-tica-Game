@@ -99,6 +99,13 @@
       "career": [
         "player.graduated",
         "player.office_lost"
+      ],
+      "legislative": [
+        "bill.vote",
+        "bill.vetoed",
+        "bill.veto_overridden",
+        "law.enacted",
+        "bill.ended"
       ]
     },
     "defaultAutoPause": [
@@ -106,7 +113,8 @@
       "death",
       "office",
       "scandal",
-      "career"
+      "career",
+      "legislative"
     ]
   }
 }

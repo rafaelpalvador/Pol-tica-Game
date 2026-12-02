@@ -6,7 +6,7 @@ import type { AgendaActionId, CardKind, TimeMode } from '../schema/player.ts';
 import type { Command } from '../sim/commands.ts';
 import type { ScheduledEffect } from '../sim/effects.ts';
 
-export const STATE_SCHEMA_VERSION = 4;
+export const STATE_SCHEMA_VERSION = 5;
 
 export interface EconomyState {
   /** PIB real em US$ bilhões constantes de 2025. */
@@ -66,6 +66,95 @@ export interface CountryState {
   polls: PollEntry[];
   results: ElectionRecord[];
   campaigns: CampaignState[];
+  /** Nível vigente de cada política do catálogo (SPEC §13.1). */
+  policies: Record<string, number>;
+  /** Projetos em tramitação. */
+  bills: BillState[];
+  /** Projetos encerrados (leis e derrotas), mais recentes no fim. */
+  legislativeRecord: BillSummary[];
+  /** Patronagem recebida do governo (cargos, verbas) por parlamentar; decai com meia-vida. */
+  patronage: Record<string, { value: number; turn: number }>;
+  /** Verba que o Executivo ainda pode liberar a parlamentares (unidades de patronagem). */
+  verbaPool: number;
+}
+
+/* --------------------------------------------------------------------- */
+/* Legislativo (SPEC §13)                                                  */
+/* --------------------------------------------------------------------- */
+
+export type BillStage = 'committee' | 'floor_lower' | 'floor_upper' | 'lower_review' | 'sanction' | 'override';
+export type BillOutcome = 'enacted' | 'rejected' | 'vetoed' | 'withdrawn' | 'archived';
+export type VoteChoice = 'yes' | 'no' | 'abstain' | 'absent';
+export type VoteKind = 'simple' | 'absolute' | 'qualified' | 'override';
+
+export interface BillClause {
+  policyId: string;
+  /** Mudança do nível (em unidades da política, múltiplo do passo). */
+  delta: number;
+  /** Jabuti: cláusula fora do tema que beneficia este setor. */
+  jabuti: string | null;
+  addedById: string | null;
+}
+
+export interface VoteTally { yes: number; no: number; abstain: number; absent: number }
+
+export interface VoteRecord extends VoteTally {
+  turn: number;
+  chamber: 'lower' | 'upper';
+  kind: VoteKind;
+  total: number;
+  passed: boolean;
+  byParty: Record<string, VoteTally>;
+  /** Votos nominais dos parlamentares individuais (os representativos falam pela bancada). */
+  roll: Record<string, VoteChoice>;
+  /** Orientação de cada partido (−1 contra, 0 liberado, +1 a favor). */
+  orientations: Record<string, number>;
+}
+
+export interface FavorCall { favorId: string; debtorId: string; creditorId: string; direction: 1 | -1 }
+
+export interface BillState {
+  id: string;
+  countryId: string;
+  title: string;
+  area: string;
+  sponsorId: string | null;
+  sponsorPartyId: string | null;
+  /** Projeto do Executivo (o governo orienta a base a favor). */
+  government: boolean;
+  clauses: BillClause[];
+  stage: BillStage;
+  /** Quando a etapa atual se resolve. */
+  stageUntilTurn: number;
+  introducedTurn: number;
+  rapporteurId: string | null;
+  urgency: boolean;
+  votes: VoteRecord[];
+  /** Orientação fixada por líderes humanos (jogador): partido → −1/0/+1. */
+  fixedOrientations: Record<string, number>;
+  favorCalls: FavorCall[];
+  /** Pressão de mídia/base dirigida a um parlamentar (multiplica a exposição). */
+  pressure: Record<string, number>;
+  /** Cláusulas vetadas (índices), à espera da derrubada. */
+  vetoedClauses: number[];
+  /** O jogador mexeu neste projeto (propôs, emendou, negociou, votou): seus desfechos pausam o jogo. */
+  playerInvolved: boolean;
+}
+
+export interface BillSummary {
+  id: string;
+  title: string;
+  area: string;
+  government: boolean;
+  sponsorId: string | null;
+  sponsorPartyId: string | null;
+  introducedTurn: number;
+  endedTurn: number;
+  outcome: BillOutcome;
+  /** Cláusulas que viraram lei (vazio se não passou). */
+  enacted: BillClause[];
+  clauses: BillClause[];
+  votes: VoteRecord[];
 }
 
 /* --------------------------------------------------------------------- */
@@ -324,6 +413,10 @@ export interface PlayerState {
   bids: Array<{ officeId: string; untilTurn: number; strength: number }>;
   /** Traços ocultos de outros que o jogador já descobriu: personagem → traços. */
   revealed: Record<string, string[]>;
+  /** Voto escolhido pelo jogador parlamentar em cada projeto (ausente = segue a orientação). */
+  billVotes: Record<string, 'follow' | 'yes' | 'no' | 'abstain'>;
+  /** Decisão do jogador chefe do Executivo na sanção. */
+  billSanctions: Record<string, 'sign' | 'veto' | 'veto_partial'>;
 }
 
 export interface GameEvent {
@@ -368,4 +461,5 @@ export interface WorldState {
   /** Partidos do mundo inteiro (inclusive extintos), em ordem de fundação. */
   parties: Record<string, PartyState>;
   nextPartySeq: number;
+  nextBillSeq: number;
 }

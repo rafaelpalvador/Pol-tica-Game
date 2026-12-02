@@ -450,6 +450,15 @@ abstém se |U_i − θ_i| < banda_abstenção_i;  ausente com P(ausência_i)
 
 **Parlamentos grandes:** países A usam parlamentares individuais; quando há centenas, parlamentares **representativos** com peso (cada um vale N cadeiras) e os relevantes (líderes, relatores, presidentes de comissão) sempre individuais.
 
+**Notas de implementação (M5).**
+- `F_ideo` é ganho espacial: `(dist(ideal, status quo) − dist(ideal, status quo + projeto)) / max(deslocamento, escala)`, onde a escala é o deslocamento de uma "reforma grande" (`policy.shiftScale`); projetos pequenos pesam pouco. A posição do país sai das 26 políticas do catálogo (`/data/policies/catalog.json`).
+- `F_base` usa o ideal misto partido/eleitorado do país (substituto dos Pops até o M6) × proximidade da eleição.
+- A disciplina do país entra **só** no peso: `w_party × (disciplina/referência)^expoente`; `F_party` = orientação × lealdade ao líder × expectativa de punição.
+- `F_group` usa **setores** (agro, indústria, finanças, servidores, sindicatos, igrejas, militares, meio ambiente) como substitutos dos Grupos de Interesse até o M6; dependência vem da carreira e de um setor patrono sorteado.
+- `F_risk` = exposição por traço (corruptível/honesto) × efeito do projeto na fiscalização, até as investigações do M12; `C_i` = 0 até o Kompromat (M12).
+- Câmara alta e bancadas sem parlamentares nomeados votam em bloco representativo; cada cadeira representada sorteia seu voto.
+- O governo conta votos antes de propor (projeção da câmara baixa): desidrata para um passo por cláusula e, se ainda não passa, costuma engavetar.
+
 ---
 
 ## 14. Executivo, gabinete e sobrevivência

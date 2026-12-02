@@ -38,7 +38,7 @@ button.primary{background:var(--acc);border-color:var(--acc);color:#fff}button:d
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .muted{color:var(--mute);font-size:14px}.small{font-size:13px}
-.meter{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.meter b{display:block;height:100%;background:var(--acc)}
+.meter{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.meter b{display:block;height:100%;background:var(--acc)}.meter.stack{display:flex}.meter.stack b{flex:none}
 .stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px 16px;margin-top:12px}
 .stats div span{display:block;font-size:13px;color:var(--mute)}.stats div strong{font-size:18px}
 .acts{display:grid;gap:8px;margin-top:10px}
@@ -116,6 +116,7 @@ dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);c
       <div class="card"><h3>Acontecimentos</h3><div class="feed" id="g-feed"></div></div>
       <div class="card"><h3>Pessoas próximas</h3><div class="scroll" id="g-people"></div></div>
     </div>
+    <div class="card" style="margin-top:16px"><h3>Congresso do seu país</h3><div id="g-congress"></div></div>
   </div>
   <dialog id="pick"><form method="dialog"><h3 id="pk-title"></h3><div id="pk-body"></div><div class="row" style="margin-top:14px"><button value="cancel">Cancelar</button><button class="primary" id="pk-ok" value="ok">Agendar</button></div></form></dialog>
 </div></section>
@@ -191,10 +192,13 @@ const PT = {
   system: { plurality: 'distrital (maioria simples)', two_round: 'dois turnos', instant_runoff: 'voto preferencial', electoral_college: 'colégio eleitoral', open_list_pr: 'lista aberta', closed_list_pr: 'lista fechada', mixed_member_proportional: 'misto compensatório', parallel_mixed: 'misto paralelo', plurality_staggered: 'distrital renovação parcial', indirect: 'indireta', party_selectorate: 'seletorado partidário', appointed: 'nomeação' },
   attr: { oratory: 'Oratória', articulation: 'Articulação', management: 'Gestão', emotionalIntelligence: 'Int. emocional', coldness: 'Frieza', intellect: 'Intelecto', charisma: 'Carisma' },
   mode: { scene: 'Cena', week: 'Semana', month: 'Mês', leap: 'Salto' },
-  card: { invitation: 'Convite', family_demand: 'Família', press_question: 'Imprensa', favor_request: 'Pedido de favor', graduation: 'Formatura' },
-  opt: { accept: 'Aceitar (1 bloco)', decline: 'Recusar', attend: 'Atender (1 bloco)', ignore: 'Ignorar', answer: 'Responder (1 bloco)', no_comment: 'Sem comentários', grant: 'Atender (1 bloco)', refuse: 'Negar' },
+  card: { invitation: 'Convite', family_demand: 'Família', press_question: 'Imprensa', favor_request: 'Pedido de favor', graduation: 'Formatura', bill_vote: 'Votação em plenário', bill_sanction: 'Sanção ou veto' },
+  opt: { accept: 'Aceitar (1 bloco)', decline: 'Recusar', attend: 'Atender (1 bloco)', ignore: 'Ignorar', answer: 'Responder (1 bloco)', no_comment: 'Sem comentários', grant: 'Atender (1 bloco)', refuse: 'Negar', follow: 'Seguir a orientação', yes: 'Sim', no: 'Não', abstain: 'Abster-se', sign: 'Sancionar', veto: 'Vetar', veto_partial: 'Vetar em parte' },
   stop: { cycle: 'fim do ciclo de agenda', autopause: 'pausa automática', scene: 'cena em andamento', leap_limit: 'limite do salto', player_dead: 'seu personagem morreu', no_player: '' },
-  pause: { election: 'Eleições', death: 'Mortes', office: 'Cargos', scandal: 'Escândalos', career: 'Sua carreira', invitation: 'Convites' },
+  pause: { election: 'Eleições', death: 'Mortes', office: 'Cargos', scandal: 'Escândalos', career: 'Sua carreira', invitation: 'Convites', legislative: 'Seus projetos' },
+  outcome: { enacted: 'virou lei', rejected: 'rejeitado', vetoed: 'vetado', withdrawn: 'retirado', archived: 'arquivado' },
+  offer: { verba: 'Verba de emendas (governo)', cargo: 'Cargo (governo; você fica devendo)', favor: 'Cobrar favor que ele lhe deve', pressao: 'Pressão pública' },
+  tactic: { adiar: 'Adiar', desidratar: 'Desidratar uma cláusula', retirar: 'Retirar de pauta', urgencia: 'Pedir urgência', orientar_sim: 'Orientar bancada: SIM', orientar_nao: 'Orientar bancada: NÃO', liberar: 'Liberar a bancada' },
 };
 fetch('data.json').then((r) => r.json()).then((bundle) => {
   reg = M.buildRegistry(bundle);
@@ -265,6 +269,16 @@ function evText(e) {
     case 'party.left': return `${d.name} deixa o ${d.party}`;
     case 'party.founded': return `${cn}: ${d.name} funda o ${d.partyName} (${d.party})`;
     case 'player.nominee': return `Campanha: ${d.note.replace(/^; /, '')}`;
+    case 'bill.introduced': return `${cn}: protocolado ${d.title}${d.government ? ' (governo)' : ''}${d.sponsor ? ` — autor ${d.sponsor}` : ''}`;
+    case 'bill.amended': return `${cn}: ${d.name} ${d.kind === 'jabuti' ? 'pendura um jabuti' : d.kind === 'desidratação' ? 'desidrata' : 'emenda'} ${d.title}`;
+    case 'bill.vote': return `${cn}: ${d.title} — ${d.chamber === 'upper' ? 'câmara alta' : 'plenário'} ${d.passed ? 'aprova' : 'rejeita'} ${d.yes} a ${d.no}`;
+    case 'bill.vetoed': return `${cn}: ${d.name ?? 'o chefe de Estado'} veta ${d.partial ? 'em parte ' : ''}${d.title}`;
+    case 'bill.veto_overridden': return `${cn}: veto derrubado — ${d.title}`;
+    case 'bill.patronage': return `${cn}: governo libera verba a ${d.count} parlamentar(es) por ${d.title}`;
+    case 'law.enacted': return `${cn}: ${d.title} vira lei`;
+    case 'bill.ended': return `${cn}: ${d.title} — ${PT.outcome[d.outcome] ?? d.outcome}`;
+    case 'favor.paid': return `Favor pago no voto (${d.billId})`;
+    case 'favor.refused': return `Calote: o devedor não votou como combinado (${d.billId})`;
     case 'card.auto_resolved': return `Ordem permanente respondeu um cartão (${PT.card[d.kind] ?? d.kind})`;
     default: return `${cn ? cn + ': ' : ''}${e.type}`;
   }
@@ -307,6 +321,28 @@ function politicsHtml(pv, compact) {
     for (const r of pv.results.slice(0, 3)) h += `<p class="small" style="margin:8px 0 2px"><strong>Resultado ${esc(PT.cycle[r.cycle] ?? r.cycle)}</strong> · ${esc(r.date)} · ${esc(PT.system[r.system] ?? r.system)} · comparecimento ${(r.turnout * 100).toFixed(0)}%${r.winner ? ` · vence <strong>${esc(r.winner)}</strong>` : ''}</p>` + bars(r.shares, (k) => r.names[k] ?? k);
     h += `<div class="scroll"><table class="small"><thead><tr><th>Partido</th><th>Líder</th><th>Voto</th><th>Cadeiras</th></tr></thead><tbody>${pv.parties.map((x) => `<tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${partyColor(x)}"></span> ${esc(x.short)} <span class="muted">${esc(x.name)}</span>${x.isolated ? ' <span class="pill">isolado</span>' : ''}</td><td>${esc(x.leader?.name ?? '—')}</td><td>${(x.lastShare * 100).toFixed(1)}%</td><td>${x.lowerSeats}${x.upperSeats ? ' / ' + x.upperSeats : ''}</td></tr>`).join('')}</tbody></table></div>`;
   }
+  return h;
+}
+const OR = (o) => (o > 0 ? 'SIM' : o < 0 ? 'NÃO' : 'livre');
+function congressHtml(v, full) {
+  if (!v) return '<p class="small muted">Sem Legislativo neste país.</p>';
+  const pr = v.procedure;
+  let h = `<p class="small muted" style="margin:0 0 8px">Câmara alta ${pr.upperRole === 'full' ? 'plena' : pr.upperRole === 'revising' ? 'revisora' : 'inexistente'} · veto ${pr.veto === 'none' ? 'não há' : pr.veto === 'partial' ? 'parcial' : 'total'}${pr.overrideMajority ? ` (derrubada com ${(pr.overrideMajority * 100).toFixed(0)}%)` : ''} · emenda constitucional ${(pr.qualifiedMajority * 100).toFixed(0)}% · verba de emendas ${v.verbaPool}</p>`;
+  h += v.bills.length ? v.bills.map((b) => {
+    const s = b.scoreboard;
+    const need = s ? (s.required ?? Math.ceil(s.total / 2)) : 0;
+    const w = (n) => (s ? (100 * n / s.total).toFixed(1) : 0);
+    return `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><strong>${esc(b.title)}</strong> ${b.government ? '<span class="pill">governo</span>' : ''}${b.urgency ? ' <span class="pill">urgência</span>' : ''}${b.mine ? ' <span class="pill">seu</span>' : ''}
+      <div class="small muted">${esc(b.stageLabel)} até ${esc(b.next)} · autor ${esc(b.sponsor ? `${b.sponsor.name} (${b.sponsor.party ?? 's/p'})` : '—')}${b.rapporteur ? ` · relator ${esc(b.rapporteur.name)}` : ''} · ‹${esc(b.id)}›</div>
+      <div class="small">${b.clauses.map((c) => `${esc(c.name)}: ${c.current} → <strong>${c.after}</strong> ${esc(c.unit)}${c.jabuti ? ` <span class="pill">jabuti · ${esc(c.jabuti)}</span>` : ''}${c.constitutional ? ' <span class="pill">constitucional</span>' : ''}`).join('<br>')}</div>
+      ${s ? `<div class="meter stack" style="height:12px;margin-top:6px;position:relative" title="placar projetado"><b style="width:${w(s.likelyYes)}%;background:#2f855a"></b><b style="width:${w(s.undecided)}%;background:#b7791f;opacity:.6"></b><i style="position:absolute;left:${w(need)}%;top:-3px;bottom:-3px;width:2px;background:var(--ink)"></i></div>
+      <div class="small muted">Placar projetado: ${s.range[0]}–${s.range[1]} sim de ${s.total} (precisa ${s.required ?? 'maioria dos presentes'}) · ${s.likelyNo} contra · ${s.undecided} indecisos · líderes dizem: ${esc(s.declarations.map((x) => `${x.short} ${OR(x.declared)}`).join(', '))}</div>` : ''}
+      ${b.votes.map((x) => `<div class="small">Votação ${x.chamber === 'upper' ? 'câmara alta' : 'plenário'} ${esc(x.date)}: ${x.yes}–${x.no} (abst. ${x.abstain}, aus. ${x.absent}) ${x.passed ? 'aprovado' : 'rejeitado'}</div>`).join('')}</div>`;
+  }).join('') : '<p class="small muted">Nenhum projeto tramitando.</p>';
+  h += `<p class="small" style="margin:12px 0 4px"><strong>Últimos desfechos</strong></p><div class="scroll"><table class="small"><tbody>${v.record.slice(0, full ? 15 : 6).map((r) => `<tr><td>${esc(r.date)}</td><td>${esc(r.outcomeLabel)}</td><td>${esc(r.title)}${r.government ? ' <span class="pill">governo</span>' : ''}${r.enacted.length ? `<div class="muted">${esc(r.enacted.map((c) => `${c.name} ${c.delta > 0 ? '+' : ''}${c.delta}`).join('; '))}</div>` : ''}</td><td>${r.lastVote ? `${r.lastVote.yes}–${r.lastVote.no}` : ''}</td></tr>`).join('')}</tbody></table></div>`;
+  const u = v.unity.filter((x) => x.votes >= 3);
+  if (u.length) h += `<p class="small muted">Unidade das bancadas (índice de Rice, 1 = unida): ${esc(u.map((x) => `${x.short} ${x.rice.toFixed(2)}`).join(' · '))}</p>`;
+  if (full) h += `<details><summary class="small">Políticas vigentes (${v.policies.length})</summary><table class="small"><tbody>${v.policies.map((p) => `<tr><td>${esc(p.name)}${p.constitutional ? ' <span class="pill">const.</span>' : ''}</td><td style="text-align:right">${p.value}</td><td>${esc(p.unit)}</td></tr>`).join('')}</tbody></table></details>`;
   return h;
 }
 function pullEvents() {
@@ -352,6 +388,7 @@ function render() {
     cv.seats.filter((s) => ['head_of_state', 'head_of_government', 'vice_president', 'central_banker'].includes(s.officeId)).map((s) => `<div class="small"><strong>${esc(s.title)}:</strong> ${esc(s.holder?.name ?? s.acting?.name ?? 'vago')}${s.holder?.party ? ` <span class="muted">(${esc(s.holder.party)})</span>` : ''}</div>`).join('') +
     `<div style="margin-top:10px">${politicsHtml(cv.politics, true)}</div>`;
   $('g-feed').innerHTML = feed.length ? feed.map((f) => `<div class="${f.cls}"><time>${esc(f.date)}</time>${esc(f.text)}</div>`).join('') : '<p class="muted small">Nada ainda. Agende ações e avance o tempo.</p>';
+  $('g-congress').innerHTML = congressHtml(cv.congress, false);
   $('g-people').innerHTML = `<table><thead><tr><th>Pessoa</th><th>Papel</th><th>Opinião sobre você</th></tr></thead><tbody>${d.people.map((p) => `<tr><td>${esc(p.name)} <span class="muted small">${p.age}</span></td><td>${esc(p.roleName)}</td><td>${p.opinionOfMe}</td></tr>`).join('')}</tbody></table>`;
 }
 
@@ -375,8 +412,27 @@ function choices(x, d) {
       const opts = d.partyOptions.filter((p) => x.id !== 'join_party' || p.id !== d.party?.id).filter((p) => x.id !== 'negotiate_alliance' || (d.myCampaign && d.myCampaign.rivals.some((r) => r.partyId === p.id)));
       return [{ key: 'partyId', label: 'Partido', opts: opts.map((p) => [p.id, `${p.short} — ${p.name} (${(p.lastShare * 100).toFixed(1)}%)`]) }];
     }
+    case 'policy': return [policyField(d), deltaField()];
+    case 'bill': {
+      const bills = d.legislative.bills.filter((b) => x.id === 'amend_bill' ? ['committee', 'floor_lower'].includes(b.stage) : b.stage !== 'sanction' && b.stage !== 'override');
+      const f = [{ key: 'billId', label: 'Projeto', opts: bills.map((b) => [b.id, `${b.title}${b.mine ? ' (seu)' : ''}`]) }];
+      if (x.id === 'amend_bill') return [...f, policyField(d), deltaField()];
+      if (x.id === 'negotiate_vote') {
+        const legs = Object.values(sim.world.characters).filter((c) => c.alive && c.id !== me.id && c.countryId === me.countryId && c.seatId?.startsWith(`${me.countryId}.legislator.`)).sort((a, b) => b.notoriety - a.notoriety).slice(0, 80);
+        return [...f, { key: 'targetId', label: 'Parlamentar', opts: legs.map((c) => [c.id, `${c.given} ${c.family} (${partyShort(c.partyId)})`]) },
+          { key: 'offer', label: 'Moeda', opts: Object.entries(PT.offer) }, { key: 'stance', label: 'Voto pedido (para cobrança de favor)', opts: [['yes', 'Sim'], ['no', 'Não']] }];
+      }
+      return [...f, { key: 'tactic', label: 'Manobra', opts: Object.entries(PT.tactic) }, { key: 'policyId', label: 'Cláusula (só para desidratar)', opts: [['', '—'], ...reg.policyList.map((p) => [p.id, p.name])] }];
+    }
     default: return x.id === 'found_party' ? [{ key: 'name', label: 'Nome do partido', text: true, opts: [['', '']] }] : [];
   }
+}
+function policyField(d) {
+  const st = sim.world.countries[d.me.countryId];
+  return { key: 'policyId', label: 'Política', opts: reg.policyList.map((p) => [p.id, `${p.name}: ${st.policies[p.id] ?? p.default} ${p.unit}`]) };
+}
+function deltaField() {
+  return { key: 'delta', label: 'Mudança (em passos da política)', num: true, opts: [[-3, '−3 passos'], [-2, '−2 passos'], [-1, '−1 passo'], [1, '+1 passo'], [2, '+2 passos'], [3, '+3 passos']] };
 }
 function schedule(actionId) {
   const d = M.playerDesk(sim.world, reg), x = d.actions.find((a) => a.id === actionId);
@@ -393,6 +449,9 @@ function schedule(actionId) {
     const cmd = { type: 'agenda.do', actionId, delegate: !!$('pk-del')?.checked };
     const labels = [];
     fields.forEach((f, i) => { const s = $('pk-' + i); cmd[f.key] = f.text ? s.value.trim() : s.value; labels.push(f.text ? s.value.trim() : s.selectedOptions[0]?.textContent ?? ''); });
+    if (cmd.delta !== undefined) { const p = reg.policies.get(cmd.policyId); cmd.delta = p ? Math.round(Number(cmd.delta) * p.step * 1e4) / 1e4 : undefined; }
+    for (const k of Object.keys(cmd)) if (cmd[k] === '' || cmd[k] === undefined) delete cmd[k];
+    if (cmd.offer && cmd.offer !== 'favor') delete cmd.stance;
     enqueue(cmd, `${x.name}${labels.length ? ': ' + labels.join(' / ') : ''}${cmd.delegate ? ' (delegada)' : ''}`, cmd.delegate ? 0 : x.blocks);
   };
   dlg.showModal();
@@ -457,7 +516,8 @@ function renderWorld() {
   $('w-view').innerHTML = `<h3>${esc(v.name)} · ${esc(v.regime)}</h3><p class="small muted">PIB US$ ${Math.round(e.gdpRealUsdBn).toLocaleString('pt-BR')} bi · crescimento ${pct(e.growth)} · inflação ${pct(e.inflation)} · desemprego ${pct(e.unemployment)} · população ${v.populationM.toFixed(1)} mi · próximos pleitos: ${esc(v.elections.map((x) => x.id + ' ' + x.next).join(', ') || '—')}</p>
     <div class="scroll"><table><thead><tr><th>Cargo</th><th>Ocupante</th><th>Até</th></tr></thead><tbody>${shown.map((x) => `<tr><td>${esc(x.title)}</td><td>${esc(x.holder ? `${x.holder.name} (${x.holder.age})` : x.acting ? x.acting.name + ' (interino)' : 'vago')}${x.elect ? `<div class="small muted">eleito: ${esc(x.elect.name)}</div>` : ''}</td><td class="small">${esc(x.termEnds ?? '—')}</td></tr>`).join('')}</tbody></table></div>
     <p class="small muted">Parlamento: mostrando 5 cadeiras.</p>
-    <h3 style="margin-top:18px">Partidos e eleições</h3>${politicsHtml(v.politics, false)}`;
+    <h3 style="margin-top:18px">Partidos e eleições</h3>${politicsHtml(v.politics, false)}
+    <h3 style="margin-top:18px">Legislativo</h3>${congressHtml(v.congress, true)}`;
 }
 $('w-country').addEventListener('change', renderWorld);
 
