@@ -46,7 +46,7 @@ Legenda: 🟢 concluído · 🟡 em andamento · ⚪ a fazer
 
 ## Fase II — Política
 
-### M4 · Partidos e eleições ⚪
+### M4 · Partidos e eleições 🟡
 - Partidos (dados nos A; gerados nos B/C), facções, regras internas, fundar/trocar de partido.
 - Todos os sistemas eleitorais da SPEC §12.2 como funções puras testadas.
 - Modelo de voto por Pop e região; comparecimento; pesquisas com margem (base do M11).

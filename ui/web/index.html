@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MANDATO — acompanhamento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: gabinete de governo em funcionamento — sóbrio, institucional, com urgência de agenda.
+   IDEA: o plenário — cada módulo do roadmap é uma cadeira; o jogo é a mesa do gabinete.
+   PICTURE: hemiciclo de 18 cadeiras (M1–M18) colorido pelo andamento, ao lado da mesa jogável.
+   COLOUR and TYPE: vinho de passaporte #5b1a2a dominante, papel branco, verde-petróleo #0f7c80 de acento; Archivo Narrow + IBM Plex Sans.
+   LAYOUT: faixa vinho com plenário e status; mesa do jogo em colunas; instruções; roteiro. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf8,#141113);--panel:light-dark(#fff,#1d191b);--ink:light-dark(#1c1719,#efe9ea);--mute:light-dark(#6c6266,#a99ea2);--line:light-dark(#e4dfe0,#342d30);--wine:#5b1a2a;--wine2:light-dark(#7a2a3d,#b0546a);--acc:light-dark(#0f7c80,#3fb6ba);--warn:light-dark(#a3471a,#e08a5c);--good:light-dark(#2f7a3c,#6cc47a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Narrow",sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:32px;margin-bottom:14px}h3{font-size:20px;margin-bottom:8px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--wine);color:#fbeff2}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.hero p{color:#ecd3da;max-width:60ch}.hero .now{font-size:20px;color:#fff;margin:14px 0 6px}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:#ecd3da;margin-top:8px}.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px)}
+nav.tabs a{flex:none;padding:14px 14px;color:var(--mute);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+nav.tabs a.on{color:var(--ink);border-color:var(--acc)}
+.view{display:none}.view.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.g3{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr)}
+label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+textarea{min-height:120px;resize:vertical}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.primary{background:var(--acc);border-color:var(--acc);color:#fff}button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--mute);font-size:14px}.small{font-size:13px}
+.meter{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.meter b{display:block;height:100%;background:var(--acc)}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px 16px;margin-top:12px}
+.stats div span{display:block;font-size:13px;color:var(--mute)}.stats div strong{font-size:18px}
+.acts{display:grid;gap:8px;margin-top:10px}
+.act{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+.act.off{opacity:.55}.act .n{font-weight:600}.act .why{font-size:13px;color:var(--mute)}
+.pill{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;background:var(--line);white-space:nowrap}
+.feed{max-height:420px;overflow:auto;font-size:14px}.feed div{padding:6px 0;border-bottom:1px solid var(--line)}.feed time{color:var(--mute);margin-right:8px;white-space:nowrap}
+.queue li{margin:4px 0}.err{color:var(--warn)}.ok{color:var(--good)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+.mods{display:grid;gap:10px}.mod{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.mod b{font-family:"Archivo Narrow";font-size:20px}.mod details{font-size:14px;color:var(--mute)}
+.status{font-size:13px;font-weight:600;white-space:nowrap}.s-done{color:var(--good)}.s-doing{color:var(--acc)}.s-todo{color:var(--mute)}
+.loading{padding:30px;text-align:center;color:var(--mute)}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);max-width:min(560px,92vw)}
+@media(max-width:900px){.g3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.hero .wrap,.g2{grid-template-columns:minmax(0,1fr)}.fig{min-height:220px}}
+@media(prefers-reduced-motion:no-preference){.seat{transition:fill .6s}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>MANDATO: como está o jogo</h1>
+      <p class="now" id="nowline">Carregando o andamento…</p>
+      <p>Simulador político-RPG global. Cada cadeira do plenário é um módulo do roteiro até a versão 1.0. Abaixo você joga a versão atual direto no navegador e me deixa instruções.</p>
+      <div class="legend"><span><i style="background:#7fd18c"></i>concluído</span><span><i style="background:#ffd27a"></i>em andamento</span><span><i style="background:#8a5563"></i>a fazer</span></div>
+    </div>
+    <div class="fig" id="plenary" role="img" aria-label="Plenário com os 18 módulos do roteiro"><svg id="plsvg"></svg></div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Seções">
+  <a href="#jogar" data-v="jogar">Jogar</a><a href="#instrucoes" data-v="instrucoes">Instruções para o Claude</a><a href="#roteiro" data-v="roteiro">Roteiro</a><a href="#mundo" data-v="mundo">Mundo</a>
+</nav>
+
+<main>
+<section class="band view" id="v-jogar"><div class="wrap">
+  <div id="setup" class="card">
+    <h2>Criar personagem</h2>
+    <p class="muted">O mundo inteiro (197 países, ~10 mil pessoas) roda aqui no seu navegador, com o mesmo motor dos testes. A partida não fica salva ao fechar a página.</p>
+    <form id="newgame" class="grid g2">
+      <div><label for="f-given">Nome</label><input id="f-given" value="Ana" maxlength="40" required></div>
+      <div><label for="f-family">Sobrenome</label><input id="f-family" value="Teixeira" maxlength="40" required></div>
+      <div><label for="f-country">País</label><select id="f-country"></select></div>
+      <div class="grid g2"><div><label for="f-age">Idade</label><input id="f-age" type="number" min="16" max="70" value="17"></div>
+        <div><label for="f-sex">Sexo</label><select id="f-sex"><option value="f">Feminino</option><option value="m">Masculino</option></select></div></div>
+      <div><label for="f-class">Origem</label><select id="f-class"><option value="poor">Pobre</option><option value="working">Trabalhadora</option><option value="middle" selected>Classe média</option><option value="upper">Alta</option></select></div>
+      <div><label for="f-prof">Profissão (adultos a partir de 23)</label><select id="f-prof"></select></div>
+      <div><label for="f-traits">Traços (até 2)</label><select id="f-traits" multiple size="4"></select></div>
+      <div><label for="f-seed">Semente do mundo</label><input id="f-seed" value="mandato"></div>
+      <div class="row" style="grid-column:1/-1"><button class="primary" id="start" type="submit" disabled>Começar a partida</button><span class="muted" id="setupmsg">Carregando o motor…</span></div>
+    </form>
+  </div>
+  <div id="game" hidden>
+    <div class="row" style="justify-content:space-between;margin-bottom:12px">
+      <h2 id="g-date" style="margin:0"></h2>
+      <div class="row">
+        <label for="g-mode" class="small" style="margin:0">Tempo</label>
+        <select id="g-mode" style="width:auto"><option value="week">Semana</option><option value="month">Mês</option><option value="leap">Salto</option></select>
+        <button class="primary" id="g-adv">Avançar</button>
+      </div>
+    </div>
+    <p id="g-stop" class="muted" aria-live="polite"></p>
+    <div class="grid g3">
+      <div class="card" id="g-me"></div>
+      <div class="card"><h3>Agenda</h3><div id="g-agenda"></div><div id="g-acts" class="acts"></div></div>
+      <div class="grid" style="align-content:start">
+        <div class="card"><h3>Cartões</h3><div id="g-cards"></div></div>
+        <div class="card"><h3>Pausa automática</h3><div id="g-pauses" class="row small"></div></div>
+        <div class="card"><h3>Seu país</h3><div id="g-country"></div></div>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>Acontecimentos</h3><div class="feed" id="g-feed"></div></div>
+      <div class="card"><h3>Pessoas próximas</h3><div class="scroll" id="g-people"></div></div>
+    </div>
+  </div>
+  <dialog id="pick"><form method="dialog"><h3 id="pk-title"></h3><div id="pk-body"></div><div class="row" style="margin-top:14px"><button value="cancel">Cancelar</button><button class="primary" id="pk-ok" value="ok">Agendar</button></div></form></dialog>
+</div></section>
+
+<section class="band view" id="v-instrucoes"><div class="wrap grid g2">
+  <div class="card">
+    <h2>Instruções para o Claude</h2>
+    <p class="muted">Escreva ajustes, ideias ou correções de rumo. Eu leio esta caixa sempre que fecho um módulo (e antes de começar o próximo) e marco cada recado como lido, com resposta.</p>
+    <form id="ins-form"><label for="ins-text">Recado</label><textarea id="ins-text" maxlength="4000" placeholder="Ex.: no M4, quero que o Brasil tenha os partidos reais no modo Real."></textarea>
+      <div class="row" style="margin-top:10px"><button class="primary" type="submit" id="ins-send">Enviar</button><span id="ins-msg" class="muted" aria-live="polite"></span></div></form>
+  </div>
+  <div class="card"><h3>Recados enviados</h3><div id="ins-list" class="muted">Carregando…</div></div>
+</div></section>
+
+<section class="band view" id="v-roteiro"><div class="wrap"><h2>Roteiro até a v1.0</h2><p class="muted">Lido do <code>docs/ROADMAP.md</code> do repositório no momento da publicação.</p><div class="mods" id="mods"></div></div></section>
+
+<section class="band view" id="v-mundo"><div class="wrap">
+  <h2>O mundo agora</h2><p class="muted" id="w-sum"></p>
+  <div class="row"><label for="w-country" style="margin:0">País</label><select id="w-country" style="width:auto"></select></div>
+  <div class="card" style="margin-top:12px" id="w-view"><p class="muted">Comece uma partida (ou só clique em "Ver mundo") para ver o estado de qualquer país.</p><button id="w-only">Ver mundo sem personagem</button></div>
+</div></section>
+</main>
+
+<script src="mandato.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const M = window.Mandato;
+let reg = null, sim = null, session = null, lastSeq = -1, queue = [], feed = [], busy = false;
+
+/* ---------- abas ---------- */
+const views = ['jogar', 'instrucoes', 'roteiro', 'mundo'];
+function route() {
+  const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'jogar';
+  for (const x of views) { $('v-' + x).classList.toggle('on', x === v); document.querySelector(`nav a[data-v=${x}]`).classList.toggle('on', x === v); }
+  if (v === 'mundo') renderWorld();
+}
+addEventListener('hashchange', route); route();
+
+/* ---------- plenário + roteiro ---------- */
+let roadmap = [];
+function drawPlenary() {
+  const s = $('plsvg'), W = s.clientWidth, H = s.clientHeight;
+  if (!W || !roadmap.length) return;
+  const cx = W / 2, cy = H * 0.92, R = Math.min(W / 2 - 20, H * 0.85);
+  // Cadeiras em 3 fileiras (5, 6, 7); os módulos seguem da esquerda para a direita, como num plenário.
+  const pos = [];
+  [5, 6, 7].forEach((n, ri) => { const r = R * (0.48 + ri * 0.24); for (let i = 0; i < n; i++) { const a = Math.PI - (Math.PI * (i + 0.5)) / n; pos.push({ a, x: cx + r * Math.cos(a), y: cy - r * Math.sin(a) }); } });
+  pos.sort((p, q) => q.a - p.a || p.y - q.y);
+  const col = { done: '#7fd18c', doing: '#ffd27a', todo: '#8a5563' }, rad = Math.max(12, R * 0.075);
+  let out = '';
+  roadmap.slice(0, pos.length).forEach((m, i) => {
+    const { x, y } = pos[i];
+    out += `<g><circle class="seat" cx="${x}" cy="${y}" r="${rad}" fill="${col[m.status]}" stroke="#3b0f1b" stroke-width="2"/>` +
+      `<text x="${x}" y="${y + 5}" text-anchor="middle" font-family="Archivo Narrow" font-weight="700" font-size="${Math.max(11, rad * 0.8)}" fill="#2a0a13">${esc(m.id)}</text><title>${esc(m.id + ' · ' + m.name)}</title></g>`;
+  });
+  out += `<rect x="${cx - R * 0.22}" y="${cy - R * 0.13}" width="${R * 0.44}" height="${R * 0.13}" rx="6" fill="#3b0f1b"/><text x="${cx}" y="${cy - R * 0.045}" text-anchor="middle" fill="#ecd3da" font-size="13" font-family="IBM Plex Sans">mesa diretora</text>`;
+  s.innerHTML = out;
+}
+const plObs = new ResizeObserver(drawPlenary); plObs.observe($('plsvg'));
+fetch('roadmap.json').then((r) => r.json()).then((data) => {
+  roadmap = data.modules;
+  const done = roadmap.filter((m) => m.status === 'done').length, doing = roadmap.find((m) => m.status === 'doing');
+  $('nowline').textContent = `${done} de ${roadmap.length} módulos concluídos` + (doing ? ` · trabalhando agora no ${doing.id} (${doing.name})` : '') + ` · publicado em ${data.builtAt}`;
+  $('mods').innerHTML = roadmap.map((m) => `<div class="mod"><b>${esc(m.id)}</b><div><strong>${esc(m.name)}</strong>${m.items.length ? `<details><summary>${m.items.length} itens</summary><ul>${m.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}</div><span class="status s-${m.status}">${{ done: 'concluído', doing: 'em andamento', todo: 'a fazer' }[m.status]}</span></div>`).join('');
+  drawPlenary();
+}).catch(() => { $('nowline').textContent = 'Não consegui ler o roteiro.'; });
+
+/* ---------- motor ---------- */
+const PT = {
+  attr: { oratory: 'Oratória', articulation: 'Articulação', management: 'Gestão', emotionalIntelligence: 'Int. emocional', coldness: 'Frieza', intellect: 'Intelecto', charisma: 'Carisma' },
+  mode: { scene: 'Cena', week: 'Semana', month: 'Mês', leap: 'Salto' },
+  card: { invitation: 'Convite', family_demand: 'Família', press_question: 'Imprensa', favor_request: 'Pedido de favor', graduation: 'Formatura' },
+  opt: { accept: 'Aceitar (1 bloco)', decline: 'Recusar', attend: 'Atender (1 bloco)', ignore: 'Ignorar', answer: 'Responder (1 bloco)', no_comment: 'Sem comentários', grant: 'Atender (1 bloco)', refuse: 'Negar' },
+  stop: { cycle: 'fim do ciclo de agenda', autopause: 'pausa automática', scene: 'cena em andamento', leap_limit: 'limite do salto', player_dead: 'seu personagem morreu', no_player: '' },
+  pause: { election: 'Eleições', death: 'Mortes', office: 'Cargos', scandal: 'Escândalos', career: 'Sua carreira', invitation: 'Convites' },
+};
+fetch('data.json').then((r) => r.json()).then((bundle) => {
+  reg = M.buildRegistry(bundle);
+  const countries = [...reg.countries].sort((a, b) => a.name.localeCompare(b.name, 'pt'));
+  const opts = countries.map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+  $('f-country').innerHTML = opts; $('f-country').value = 'BRA'; $('w-country').innerHTML = opts; $('w-country').value = 'BRA';
+  $('f-prof').innerHTML = M.professionOptions(reg).map((id) => `<option value="${esc(id)}">${esc(reg.roles.get(id).name)}</option>`).join('');
+  $('f-prof').value = 'lawyer';
+  $('f-traits').innerHTML = [...reg.traits.values()].map((t) => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('');
+  $('start').disabled = false; $('setupmsg').textContent = 'Pronto.';
+}).catch((e) => { $('setupmsg').textContent = 'Falha ao carregar o motor: ' + e.message; });
+
+function newWorld(player) {
+  const world = M.createWorld(reg, { seed: $('f-seed').value || 'mandato', ...(player ? { player } : {}) });
+  sim = new M.Simulation(reg, world); session = new M.GameSession(sim);
+  lastSeq = world.nextEventSeq - 1; queue = []; feed = [];
+}
+$('newgame').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  const cls = $('f-class').value, cr = reg.balance.player.creation, age = Number($('f-age').value);
+  const share = Math.floor(cr.pointsByClass[cls] / 7);
+  const spec = {
+    given: $('f-given').value, family: $('f-family').value, sex: $('f-sex').value, countryId: $('f-country').value, age, originClass: cls,
+    attributes: Object.fromEntries(Object.keys(PT.attr).map((k) => [k, share])),
+    traits: [...$('f-traits').selectedOptions].map((o) => o.value).slice(0, cr.maxChosenTraits),
+    ideology: { economic: 0, social: 0, national: 0 },
+    ...(age >= cr.youthUntilAge ? { profession: $('f-prof').value } : {}),
+  };
+  const parsed = M.PlayerSpec.safeParse(spec);
+  const errs = parsed.success ? M.validatePlayerSpec(reg, parsed.data) : parsed.error.issues.map((i) => i.message);
+  if (errs.length) { $('setupmsg').textContent = errs.join(' · '); $('setupmsg').className = 'err'; return; }
+  $('setupmsg').textContent = 'Criando o mundo…';
+  setTimeout(() => { newWorld(spec); $('setup').hidden = true; $('game').hidden = false; render(); }, 30);
+});
+$('w-only').addEventListener('click', () => { if (!reg) return; newWorld(null); sim.run(1); renderWorld(); });
+
+/* ---------- eventos em português ---------- */
+function nameOf(id) { const c = sim.world.characters[id]; return c ? `${c.given} ${c.family}` : id; }
+function evText(e) {
+  const d = e.data, who = d.characterId ? nameOf(d.characterId) : '', office = d.officeId ? (reg.offices.get(d.officeId)?.name ?? d.officeId) : '';
+  const cn = e.countryId ? (reg.countryById.get(e.countryId)?.name ?? e.countryId) : '';
+  switch (e.type) {
+    case 'agenda.action': return `✓ ${d.summary}`;
+    case 'command.rejected': return `Recusado: ${d.reason}`;
+    case 'office.elected': return `${cn}: ${who} eleito(a) para ${office} (${d.via}); posse em breve`;
+    case 'office.inaugurated': return `${cn}: posse de ${who} como ${office}`;
+    case 'office.renewed': return `${cn}: ${who} reconduzido(a) como ${office}`;
+    case 'office.filled': return `${cn}: ${who} assume ${office} (${d.via ?? ''})`;
+    case 'office.vacated': return `${cn}: ${who} deixa ${office} (${d.reason ?? ''})`;
+    case 'office.interim': return `${cn}: ${who} assume ${office} interinamente`;
+    case 'office.succeeded': return `${cn}: ${who} sucede no cargo de ${office}`;
+    case 'office.government_formed': return `${cn}: novo governo formado (${d.replaced} ministros trocados)`;
+    case 'election.due': return `${cn}: pleito ${d.cycle} (${d.system})`;
+    case 'character.died': return `${cn}: morre ${who}`;
+    case 'player.election_result': return d.won ? `Você venceu a eleição para ${office}!` : `Você perdeu a eleição para ${office}.`;
+    case 'player.candidacy': return `Candidatura registrada: ${office}`;
+    case 'card.created': return `Novo cartão: ${PT.card[d.kind] ?? d.kind}`;
+    case 'card.auto_resolved': return `Ordem permanente respondeu um cartão (${PT.card[d.kind] ?? d.kind})`;
+    default: return `${cn ? cn + ': ' : ''}${e.type}`;
+  }
+}
+function pullEvents() {
+  const me = sim.world.playerId ? sim.world.characters[sim.world.playerId] : null;
+  const evs = M.recentEvents(sim.world, reg, { sinceSeq: lastSeq, limit: 2000 });
+  lastSeq = sim.world.nextEventSeq - 1;
+  for (const e of evs) {
+    const mine = e.type.startsWith('player.') || e.type.startsWith('agenda.') || e.type === 'command.rejected' || e.type.startsWith('card.');
+    if (mine || (me && e.countryId === me.countryId && e.salience >= 0.45) || e.salience >= 0.9) feed.unshift({ date: e.date, text: evText(e), cls: e.type === 'command.rejected' ? 'err' : mine ? 'ok' : '' });
+  }
+  feed = feed.slice(0, 150);
+}
+
+/* ---------- mesa ---------- */
+function meter(v) { return `<div class="meter" aria-hidden="true"><b style="width:${Math.max(0, Math.min(100, v))}%"></b></div>`; }
+function render() {
+  const d = M.playerDesk(sim.world, reg);
+  if (!d) return;
+  const me = d.me;
+  $('g-date').textContent = `${d.date} · modo ${PT.mode[d.mode]}`;
+  $('g-mode').value = d.mode === 'scene' ? 'week' : d.mode;
+  $('g-me').innerHTML = `<h3>${esc(me.name)}, ${me.age} anos</h3><p class="muted" style="margin:0">${esc(me.seat ? me.seat.title : me.roleName)} · ${esc(d.location.countryName)}${d.location.place === 'capital' ? ', na capital' : ''}</p>
+    <div class="stats">${[['Saúde', me.health], ['Estresse', me.stress], ['Popularidade', me.popularity], ['Notoriedade', me.notoriety], ['Rejeição', me.rejection], ['Cred. internacional', me.intlCredibility]].map(([k, v]) => `<div><span>${k}</span><strong>${v}</strong>${meter(v)}</div>`).join('')}
+    <div><span>Patrimônio</span><strong>US$ ${me.wealthK} mil</strong></div><div><span>Nível de carreira</span><strong>${me.tier}</strong></div></div>
+    <h3 style="margin-top:16px">Atributos</h3><div class="stats">${Object.entries(me.attributes).map(([k, v]) => `<div><span>${PT.attr[k] ?? k}</span><strong>${v}</strong></div>`).join('')}</div>
+    <p class="small muted" style="margin-top:12px">Traços: ${esc(me.traits.map((t) => t.name).join(', ') || '—')}</p>
+    ${d.candidacies.length || d.bids.length ? `<p class="small">${d.candidacies.map((c) => `Candidatura: ${esc(reg.offices.get(c.officeId)?.name)}`).join('<br>')}${d.bids.map((b) => `<br>Pleito: ${esc(reg.offices.get(b.officeId)?.name)} até ${esc(b.until)}`).join('')}</p>` : ''}
+    <p class="small muted">Carreira: ${esc(me.career.map((c) => c.role).join(' → '))}</p>`;
+  const a = d.agenda, queued = queue.reduce((s, q) => s + q.cost, 0), left = a.blocksLeft - queued;
+  $('g-agenda').innerHTML = `<p style="margin:0"><strong>${left}</strong> de ${a.blocksTotal} blocos livres até ${esc(a.cycleEnds)}${a.delegation.chiefOfStaff ? ` · chefe de gabinete: ${esc(a.delegation.chiefOfStaff.name)} (${a.delegation.used}/${a.delegation.capacity} delegações)` : ''}</p>
+    ${queue.length ? `<ul class="queue small">${queue.map((q, i) => `<li>${esc(q.label)} · ${q.cost} bloco(s) <button class="small" data-unq="${i}" style="min-height:32px;padding:2px 8px">tirar</button></li>`).join('')}</ul><p class="small muted">As ações acontecem ao avançar o tempo.</p>` : ''}
+    ${a.log.length ? `<p class="small muted">Última: ${esc(a.log[a.log.length - 1].summary)}</p>` : ''}`;
+  $('g-acts').innerHTML = d.actions.map((x) => `<div class="act ${x.available ? '' : 'off'}"><div><span class="n">${esc(x.name)}</span> <span class="pill">${x.blocks} b</span>${x.delegable ? ' <span class="pill">delegável</span>' : ''}<div class="why">${esc(x.available ? x.description : x.reason)}</div></div>
+    <button data-act="${esc(x.id)}" ${x.available && x.blocks <= left ? '' : 'disabled'}>Agendar</button></div>`).join('');
+  $('g-cards').innerHTML = d.cards.length ? d.cards.map((c) => `<div style="margin-bottom:12px"><strong>${esc(PT.card[c.kind] ?? c.kind)}</strong>${c.from ? ` de ${esc(c.from.name)} (${esc(c.from.roleName)})` : ''}<div class="small muted">${esc(c.kind === 'graduation' ? 'Escolha sua profissão' : Object.values(c.data).join(' · '))} · vence ${esc(c.expires)}</div>
+    <div class="row" style="margin-top:6px">${c.options.map((o) => `<button data-card="${esc(c.id)}" data-opt="${esc(o)}">${esc(PT.opt[o] ?? reg.roles.get(o)?.name ?? o)}</button>`).join('')}</div></div>`).join('') : '<p class="muted small">Nenhum cartão na mesa.</p>';
+  const cats = Object.keys(reg.balance.player.time.autoPause);
+  $('g-pauses').innerHTML = cats.map((c) => `<label class="row" style="margin:0;color:var(--ink)"><input type="checkbox" style="width:20px;min-height:20px" data-pause="${esc(c)}" ${d.autoPause.includes(c) ? 'checked' : ''}> ${esc(PT.pause[c] ?? c)}</label>`).join('');
+  const cv = M.countryView(sim.world, reg, me.countryId);
+  $('g-country').innerHTML = `<p class="small" style="margin:0">${esc(cv.regime)}</p><p class="small muted">Próximos pleitos: ${esc(cv.elections.map((e) => `${e.id} ${e.next}`).join(' · ') || '—')}</p>` +
+    cv.seats.filter((s) => ['head_of_state', 'head_of_government', 'vice_president', 'central_banker'].includes(s.officeId)).map((s) => `<div class="small"><strong>${esc(s.title)}:</strong> ${esc(s.holder?.name ?? s.acting?.name ?? 'vago')}</div>`).join('');
+  $('g-feed').innerHTML = feed.length ? feed.map((f) => `<div class="${f.cls}"><time>${esc(f.date)}</time>${esc(f.text)}</div>`).join('') : '<p class="muted small">Nada ainda. Agende ações e avance o tempo.</p>';
+  $('g-people').innerHTML = `<table><thead><tr><th>Pessoa</th><th>Papel</th><th>Opinião sobre você</th></tr></thead><tbody>${d.people.map((p) => `<tr><td>${esc(p.name)} <span class="muted small">${p.age}</span></td><td>${esc(p.roleName)}</td><td>${p.opinionOfMe}</td></tr>`).join('')}</tbody></table>`;
+}
+
+/* ---------- escolher alvo ---------- */
+function choices(x, d) {
+  const me = d.me;
+  switch (x.target) {
+    case 'attribute': return [{ key: 'attribute', label: 'Atributo', opts: Object.entries(PT.attr).map(([k, v]) => [k, `${v} (${me.attributes[k]})`]) }];
+    case 'character': {
+      const ppl = Object.values(sim.world.characters).filter((c) => c.alive && c.id !== me.id && c.role !== 'private' && c.countryId === me.countryId).sort((a, b) => b.notoriety - a.notoriety).slice(0, 60);
+      return [{ key: 'targetId', label: 'Pessoa', opts: ppl.map((c) => [c.id, `${c.given} ${c.family} — ${reg.roles.get(c.role)?.name ?? c.role}`]) }];
+    }
+    case 'country': return [{ key: 'countryId', label: 'País', opts: [...reg.countries].sort((a, b) => a.name.localeCompare(b.name, 'pt')).map((c) => [c.id, c.name]) }];
+    case 'favor': return [{ key: 'favorId', label: 'Favor a cobrar', opts: me.favors.filter((f) => f.owedToMe).map((f) => [f.id, `${f.other?.name} (peso ${f.weight})`]) }];
+    case 'role': return [{ key: 'role', label: 'Nova trilha', opts: M.professionOptions(reg).map((r) => [r, reg.roles.get(r).name]) }];
+    case 'office':
+      if (x.id === 'appoint') return [{ key: 'seatId', label: 'Cargo', opts: d.appointable.map((s) => [s.seatId, `${s.title}: ${s.holder?.name ?? 'vago'}`]) }, choices({ target: 'character' }, d)[0]];
+      if (x.id === 'dismiss') return [{ key: 'seatId', label: 'Cargo', opts: d.appointable.filter((s) => s.holder).map((s) => [s.seatId, `${s.title}: ${s.holder.name}`]) }];
+      return [{ key: 'officeId', label: 'Cargo', opts: d.careerOptions.filter((o) => o.eligible && (x.id === 'declare_candidacy' ? o.popular : !o.popular)).map((o) => [o.officeId, o.name]) }];
+    default: return [];
+  }
+}
+function schedule(actionId) {
+  const d = M.playerDesk(sim.world, reg), x = d.actions.find((a) => a.id === actionId);
+  const fields = choices(x, d);
+  const canDelegate = x.delegable && d.agenda.delegation.chiefOfStaff;
+  if (!fields.length && !canDelegate) return enqueue({ type: 'agenda.do', actionId, delegate: false }, x.name, x.blocks);
+  $('pk-title').textContent = x.name;
+  $('pk-body').innerHTML = fields.map((f, i) => `<label for="pk-${i}">${esc(f.label)}</label><select id="pk-${i}">${f.opts.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('')}</select>`).join('') +
+    (canDelegate ? `<label class="row" style="color:var(--ink)"><input type="checkbox" id="pk-del" style="width:20px;min-height:20px"> Delegar ao chefe de gabinete (não gasta blocos)</label>` : '');
+  $('pk-ok').disabled = fields.some((f) => !f.opts.length);
+  const dlg = $('pick');
+  dlg.onclose = () => {
+    if (dlg.returnValue !== 'ok') return;
+    const cmd = { type: 'agenda.do', actionId, delegate: !!$('pk-del')?.checked };
+    const labels = [];
+    fields.forEach((f, i) => { const s = $('pk-' + i); cmd[f.key] = s.value; labels.push(s.selectedOptions[0]?.textContent ?? ''); });
+    enqueue(cmd, `${x.name}${labels.length ? ': ' + labels.join(' / ') : ''}${cmd.delegate ? ' (delegada)' : ''}`, cmd.delegate ? 0 : x.blocks);
+  };
+  dlg.showModal();
+}
+function enqueue(cmd, label, cost) {
+  const chk = M.checkAction(sim.world, reg, cmd);
+  if (!chk.ok) { feed.unshift({ date: '', text: `Não dá: ${chk.reason}`, cls: 'err' }); return render(); }
+  queue.push({ cmd, label, cost: cmd.delegate ? 0 : chk.cost });
+  render();
+}
+
+/* ---------- avançar ---------- */
+const tick = () => new Promise((r) => setTimeout(r, 0));
+async function advance() {
+  if (busy) return; busy = true; $('g-adv').disabled = true;
+  for (const q of queue) { const r = sim.enqueue(q.cmd); if (!r.ok) feed.unshift({ date: '', text: `Recusado: ${r.error}`, cls: 'err' }); }
+  queue = [];
+  const mode = $('g-mode').value;
+  if (mode !== sim.world.player.timeMode) session.setMode(mode);
+  let res;
+  if (mode === 'leap') {
+    // Salto em fatias, para a página não travar; mesma regra de parada da GameSession.
+    const max = reg.balance.player.time.leapMaxWeeks; let n = 0; res = { stop: 'leap_limit', turnsRun: 0 };
+    outer: while (n < max) {
+      for (let k = 0; k < 4 && n < max; k++, n++) {
+        const r = sim.step();
+        const me = sim.world.characters[sim.world.playerId];
+        if (!me?.alive) { res = { stop: 'player_dead', turnsRun: n + 1 }; break outer; }
+        for (const e of r.events) { const cat = session.pauseCategoryOf(e); if (cat) { res = { stop: 'autopause', turnsRun: n + 1, pauseEvent: e, pauseCategory: cat }; break outer; } }
+      }
+      $('g-stop').textContent = `Saltando… ${n} semanas (${M.dateOf(reg, sim.world.turn)})`; await tick();
+    }
+    if (res.stop === 'leap_limit') res.turnsRun = n;
+  } else { $('g-stop').textContent = 'Avançando…'; await tick(); res = session.advance(); }
+  pullEvents();
+  $('g-stop').textContent = `${res.turnsRun} semana(s) · parou por ${PT.stop[res.stop] ?? res.stop}${res.pauseEvent ? ` — ${evText(res.pauseEvent)}` : ''}`;
+  busy = false; $('g-adv').disabled = res.stop === 'player_dead';
+  render();
+}
+$('g-adv').addEventListener('click', advance);
+document.addEventListener('click', (ev) => {
+  const b = ev.target.closest('button'); if (!b || !sim) return;
+  if (b.dataset.act) schedule(b.dataset.act);
+  if (b.dataset.unq) { queue.splice(Number(b.dataset.unq), 1); render(); }
+  if (b.dataset.card) { const r = sim.enqueue({ type: 'card.resolve', cardId: b.dataset.card, option: b.dataset.opt }); feed.unshift({ date: '', text: r.ok ? `Resposta registrada (vale ao avançar): ${b.textContent}` : r.error, cls: r.ok ? 'ok' : 'err' }); b.closest('div').querySelectorAll('button').forEach((x) => (x.disabled = true)); }
+});
+document.addEventListener('change', (ev) => {
+  const t = ev.target; if (!sim || !t.dataset?.pause) return;
+  const cats = [...document.querySelectorAll('[data-pause]')].filter((x) => x.checked).map((x) => x.dataset.pause);
+  sim.enqueue({ type: 'time.setAutoPause', categories: cats });
+});
+
+/* ---------- mundo ---------- */
+function renderWorld() {
+  if (!sim) return;
+  const s = M.worldSummary(sim.world, reg);
+  $('w-sum').textContent = `${s.date} · ${s.charactersAlive.toLocaleString('pt-BR')} pessoas vivas · ${s.seatsFilled}/${s.seats} cargos ocupados (${s.seatsActing} com interino) · ${s.favorsOpen} favores em aberto`;
+  const v = M.countryView(sim.world, reg, $('w-country').value);
+  if (!v) return;
+  const e = v.economy, pct = (x) => (x * 100).toFixed(1) + '%';
+  const shown = v.seats.filter((x) => x.officeId !== 'legislator' || Number(x.seatId.split('.').pop()) < 5);
+  $('w-view').innerHTML = `<h3>${esc(v.name)} · ${esc(v.regime)}</h3><p class="small muted">PIB US$ ${Math.round(e.gdpRealUsdBn).toLocaleString('pt-BR')} bi · crescimento ${pct(e.growth)} · inflação ${pct(e.inflation)} · desemprego ${pct(e.unemployment)} · população ${v.populationM.toFixed(1)} mi · próximos pleitos: ${esc(v.elections.map((x) => x.id + ' ' + x.next).join(', ') || '—')}</p>
+    <div class="scroll"><table><thead><tr><th>Cargo</th><th>Ocupante</th><th>Até</th></tr></thead><tbody>${shown.map((x) => `<tr><td>${esc(x.title)}</td><td>${esc(x.holder ? `${x.holder.name} (${x.holder.age})` : x.acting ? x.acting.name + ' (interino)' : 'vago')}${x.elect ? `<div class="small muted">eleito: ${esc(x.elect.name)}</div>` : ''}</td><td class="small">${esc(x.termEnds ?? '—')}</td></tr>`).join('')}</tbody></table></div>
+    <p class="small muted">Parlamento: mostrando 5 cadeiras.</p>`;
+}
+$('w-country').addEventListener('change', renderWorld);
+
+/* ---------- instruções (banco do artefato) ---------- */
+(async () => {
+  const list = $('ins-list');
+  let db = null;
+  try { db = window.claude ? await window.claude.use('db') : null; } catch { db = null; }
+  if (!db) { list.textContent = 'A caixa de recados só funciona dentro do Claude, com login. Você também pode comentar na página.'; $('ins-send').disabled = true; return; }
+  const col = db.collection('instructions');
+  const timer = setTimeout(() => { list.textContent = 'Não consegui carregar os recados agora.'; }, 10000);
+  col.orderBy('createdAt', 'desc').limit(50).onSnapshot((snap) => {
+    clearTimeout(timer);
+    const docs = snap.docs ? snap.docs.map((x) => (typeof x.data === 'function' ? x.data() : x.data)) : [];
+    list.innerHTML = docs.length ? docs.map((x) => `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="pill">${x.status === 'done' ? 'lido' : 'novo'}</span> <span class="small muted">${esc(new Date(x.createdAt).toLocaleString('pt-BR'))}</span><p style="margin:6px 0;color:var(--ink);white-space:pre-wrap">${esc(x.text)}</p>${x.reply ? `<p class="small" style="margin:0"><strong>Claude:</strong> ${esc(x.reply)}</p>` : ''}</div>`).join('') : 'Nenhum recado ainda.';
+  }, () => { clearTimeout(timer); list.textContent = 'Não consegui carregar os recados.'; });
+  $('ins-form').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const text = $('ins-text').value.trim(); if (!text) return;
+    $('ins-send').disabled = true;
+    try { await col.doc('i' + Date.now()).set({ text, createdAt: Date.now(), status: 'new' }); $('ins-text').value = ''; $('ins-msg').textContent = 'Enviado.'; }
+    catch (e) { $('ins-msg').textContent = 'Não foi possível enviar: ' + (e?.message ?? e); }
+    $('ins-send').disabled = false;
+  });
+})();
+}
+</script>
+</body>
+</html>

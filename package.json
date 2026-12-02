@@ -16,6 +16,7 @@
     "sim": "tsx tools/headless.ts",
     "play": "tsx tools/play.ts",
     "observatory": "tsx tools/observatory.ts",
+    "build:web": "tsx tools/build-web.ts",
     "check": "npm run typecheck && npm run validate && npm test"
   },
   "dependencies": {
