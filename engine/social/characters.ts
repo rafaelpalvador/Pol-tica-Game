@@ -157,6 +157,7 @@ export function generateCharacter(world: WorldState, registry: Registry, p: Gene
     ambitions,
     role: role.id,
     seatId: null,
+    partyId: null,
     tier: role.tier,
     career: role.kind === 'private' ? [] : [{ role: role.id, countryId: p.countryId, fromTurn: p.turn, toTurn: null }],
     wealth: Math.max(0, wealth),

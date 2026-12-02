@@ -1,0 +1,722 @@
+{
+ "note": "Subdivisões dos países A para o voto por região (SPEC §12.3). lean: inclinação (−1 esquerda … +1 direita) em relação à média nacional. electors: delegados no colégio eleitoral.",
+ "countries": {
+  "USA": [
+   {
+    "id": "al",
+    "name": "Alabama",
+    "populationShare": 0.0161,
+    "lean": 0.29,
+    "electors": 9
+   },
+   {
+    "id": "ak",
+    "name": "Alasca",
+    "populationShare": 0.0023,
+    "lean": 0.115,
+    "electors": 3
+   },
+   {
+    "id": "az",
+    "name": "Arizona",
+    "populationShare": 0.0206,
+    "lean": 0.04,
+    "electors": 11
+   },
+   {
+    "id": "ar",
+    "name": "Arkansas",
+    "populationShare": 0.0092,
+    "lean": 0.291,
+    "electors": 6
+   },
+   {
+    "id": "ca",
+    "name": "Califórnia",
+    "populationShare": 0.1193,
+    "lean": -0.217,
+    "electors": 54
+   },
+   {
+    "id": "co",
+    "name": "Colorado",
+    "populationShare": 0.0183,
+    "lean": -0.125,
+    "electors": 10
+   },
+   {
+    "id": "ct",
+    "name": "Connecticut",
+    "populationShare": 0.0115,
+    "lean": -0.16,
+    "electors": 7
+   },
+   {
+    "id": "de",
+    "name": "Delaware",
+    "populationShare": 0.0023,
+    "lean": -0.162,
+    "electors": 3
+   },
+   {
+    "id": "dc",
+    "name": "Distrito de Colúmbia",
+    "populationShare": 0.0023,
+    "lean": -0.845,
+    "electors": 3
+   },
+   {
+    "id": "fl",
+    "name": "Flórida",
+    "populationShare": 0.0642,
+    "lean": 0.116,
+    "electors": 30
+   },
+   {
+    "id": "ga",
+    "name": "Geórgia",
+    "populationShare": 0.0321,
+    "lean": 0.007,
+    "electors": 16
+   },
+   {
+    "id": "hi",
+    "name": "Havaí",
+    "populationShare": 0.0046,
+    "lean": -0.245,
+    "electors": 4
+   },
+   {
+    "id": "id",
+    "name": "Idaho",
+    "populationShare": 0.0046,
+    "lean": 0.35,
+    "electors": 4
+   },
+   {
+    "id": "il",
+    "name": "Illinois",
+    "populationShare": 0.039,
+    "lean": -0.124,
+    "electors": 19
+   },
+   {
+    "id": "in",
+    "name": "Indiana",
+    "populationShare": 0.0206,
+    "lean": 0.175,
+    "electors": 11
+   },
+   {
+    "id": "ia",
+    "name": "Iowa",
+    "populationShare": 0.0092,
+    "lean": 0.117,
+    "electors": 6
+   },
+   {
+    "id": "ks",
+    "name": "Kansas",
+    "populationShare": 0.0092,
+    "lean": 0.146,
+    "electors": 6
+   },
+   {
+    "id": "ky",
+    "name": "Kentucky",
+    "populationShare": 0.0138,
+    "lean": 0.29,
+    "electors": 8
+   },
+   {
+    "id": "la",
+    "name": "Luisiana",
+    "populationShare": 0.0138,
+    "lean": 0.205,
+    "electors": 8
+   },
+   {
+    "id": "me",
+    "name": "Maine",
+    "populationShare": 0.0046,
+    "lean": -0.085,
+    "electors": 4
+   },
+   {
+    "id": "md",
+    "name": "Maryland",
+    "populationShare": 0.0183,
+    "lean": -0.3,
+    "electors": 10
+   },
+   {
+    "id": "ma",
+    "name": "Massachusetts",
+    "populationShare": 0.0206,
+    "lean": -0.267,
+    "electors": 11
+   },
+   {
+    "id": "mi",
+    "name": "Michigan",
+    "populationShare": 0.0298,
+    "lean": -0.001,
+    "electors": 15
+   },
+   {
+    "id": "mn",
+    "name": "Minnesota",
+    "populationShare": 0.0183,
+    "lean": -0.057,
+    "electors": 10
+   },
+   {
+    "id": "ms",
+    "name": "Mississippi",
+    "populationShare": 0.0092,
+    "lean": 0.214,
+    "electors": 6
+   },
+   {
+    "id": "mo",
+    "name": "Missouri",
+    "populationShare": 0.0183,
+    "lean": 0.169,
+    "electors": 10
+   },
+   {
+    "id": "mt",
+    "name": "Montana",
+    "populationShare": 0.0046,
+    "lean": 0.185,
+    "electors": 4
+   },
+   {
+    "id": "ne",
+    "name": "Nebraska",
+    "populationShare": 0.0069,
+    "lean": 0.19,
+    "electors": 5
+   },
+   {
+    "id": "nv",
+    "name": "Nevada",
+    "populationShare": 0.0092,
+    "lean": 0.016,
+    "electors": 6
+   },
+   {
+    "id": "nh",
+    "name": "Nova Hampshire",
+    "populationShare": 0.0046,
+    "lean": -0.043,
+    "electors": 4
+   },
+   {
+    "id": "nj",
+    "name": "Nova Jersey",
+    "populationShare": 0.0275,
+    "lean": -0.074,
+    "electors": 14
+   },
+   {
+    "id": "nm",
+    "name": "Novo México",
+    "populationShare": 0.0069,
+    "lean": -0.075,
+    "electors": 5
+   },
+   {
+    "id": "ny",
+    "name": "Nova York",
+    "populationShare": 0.0596,
+    "lean": -0.141,
+    "electors": 28
+   },
+   {
+    "id": "nc",
+    "name": "Carolina do Norte",
+    "populationShare": 0.0321,
+    "lean": 0.017,
+    "electors": 16
+   },
+   {
+    "id": "nd",
+    "name": "Dakota do Norte",
+    "populationShare": 0.0023,
+    "lean": 0.35,
+    "electors": 3
+   },
+   {
+    "id": "oh",
+    "name": "Ohio",
+    "populationShare": 0.0344,
+    "lean": 0.097,
+    "electors": 17
+   },
+   {
+    "id": "ok",
+    "name": "Oklahoma",
+    "populationShare": 0.0115,
+    "lean": 0.328,
+    "electors": 7
+   },
+   {
+    "id": "or",
+    "name": "Oregon",
+    "populationShare": 0.0138,
+    "lean": -0.158,
+    "electors": 8
+   },
+   {
+    "id": "pa",
+    "name": "Pensilvânia",
+    "populationShare": 0.039,
+    "lean": 0.002,
+    "electors": 19
+   },
+   {
+    "id": "ri",
+    "name": "Rhode Island",
+    "populationShare": 0.0046,
+    "lean": -0.153,
+    "electors": 4
+   },
+   {
+    "id": "sc",
+    "name": "Carolina do Sul",
+    "populationShare": 0.0161,
+    "lean": 0.167,
+    "electors": 9
+   },
+   {
+    "id": "sd",
+    "name": "Dakota do Sul",
+    "populationShare": 0.0023,
+    "lean": 0.277,
+    "electors": 3
+   },
+   {
+    "id": "tn",
+    "name": "Tennessee",
+    "populationShare": 0.0206,
+    "lean": 0.282,
+    "electors": 11
+   },
+   {
+    "id": "tx",
+    "name": "Texas",
+    "populationShare": 0.0872,
+    "lean": 0.122,
+    "electors": 40
+   },
+   {
+    "id": "ut",
+    "name": "Utah",
+    "populationShare": 0.0092,
+    "lean": 0.201,
+    "electors": 6
+   },
+   {
+    "id": "vt",
+    "name": "Vermont",
+    "populationShare": 0.0023,
+    "lean": -0.338,
+    "electors": 3
+   },
+   {
+    "id": "va",
+    "name": "Virgínia",
+    "populationShare": 0.0252,
+    "lean": -0.073,
+    "electors": 13
+   },
+   {
+    "id": "wa",
+    "name": "Washington",
+    "populationShare": 0.0229,
+    "lean": -0.197,
+    "electors": 12
+   },
+   {
+    "id": "wv",
+    "name": "Virgínia Ocidental",
+    "populationShare": 0.0046,
+    "lean": 0.404,
+    "electors": 4
+   },
+   {
+    "id": "wi",
+    "name": "Wisconsin",
+    "populationShare": 0.0183,
+    "lean": -0.006,
+    "electors": 10
+   },
+   {
+    "id": "wy",
+    "name": "Wyoming",
+    "populationShare": 0.0023,
+    "lean": 0.443,
+    "electors": 3
+   }
+  ],
+  "BRA": [
+   {
+    "id": "norte",
+    "name": "Norte",
+    "populationShare": 0.09,
+    "lean": 0.05
+   },
+   {
+    "id": "nordeste",
+    "name": "Nordeste",
+    "populationShare": 0.27,
+    "lean": -0.25
+   },
+   {
+    "id": "centro_oeste",
+    "name": "Centro-Oeste",
+    "populationShare": 0.08,
+    "lean": 0.2
+   },
+   {
+    "id": "sudeste",
+    "name": "Sudeste",
+    "populationShare": 0.42,
+    "lean": 0.05
+   },
+   {
+    "id": "sul",
+    "name": "Sul",
+    "populationShare": 0.14,
+    "lean": 0.15
+   }
+  ],
+  "GBR": [
+   {
+    "id": "south",
+    "name": "Sul da Inglaterra",
+    "populationShare": 0.36,
+    "lean": 0.1
+   },
+   {
+    "id": "london",
+    "name": "Londres",
+    "populationShare": 0.13,
+    "lean": -0.2
+   },
+   {
+    "id": "north",
+    "name": "Midlands e Norte",
+    "populationShare": 0.35,
+    "lean": 0.0
+   },
+   {
+    "id": "scotland",
+    "name": "Escócia",
+    "populationShare": 0.08,
+    "lean": -0.15
+   },
+   {
+    "id": "wales",
+    "name": "País de Gales",
+    "populationShare": 0.05,
+    "lean": -0.1
+   },
+   {
+    "id": "ni",
+    "name": "Irlanda do Norte",
+    "populationShare": 0.03,
+    "lean": 0.0
+   }
+  ],
+  "DEU": [
+   {
+    "id": "west",
+    "name": "Oeste",
+    "populationShare": 0.5,
+    "lean": 0.0
+   },
+   {
+    "id": "south",
+    "name": "Sul (Baviera e Baden-Württemberg)",
+    "populationShare": 0.28,
+    "lean": 0.1
+   },
+   {
+    "id": "east",
+    "name": "Leste",
+    "populationShare": 0.17,
+    "lean": 0.2
+   },
+   {
+    "id": "berlin",
+    "name": "Berlim",
+    "populationShare": 0.05,
+    "lean": -0.2
+   }
+  ],
+  "FRA": [
+   {
+    "id": "idf",
+    "name": "Île-de-France",
+    "populationShare": 0.18,
+    "lean": -0.15
+   },
+   {
+    "id": "nordest",
+    "name": "Norte e Leste",
+    "populationShare": 0.25,
+    "lean": 0.15
+   },
+   {
+    "id": "ouest",
+    "name": "Oeste",
+    "populationShare": 0.22,
+    "lean": -0.05
+   },
+   {
+    "id": "sud",
+    "name": "Sul",
+    "populationShare": 0.25,
+    "lean": 0.1
+   },
+   {
+    "id": "centre",
+    "name": "Centro",
+    "populationShare": 0.1,
+    "lean": 0.05
+   }
+  ],
+  "JPN": [
+   {
+    "id": "kanto",
+    "name": "Kanto",
+    "populationShare": 0.34,
+    "lean": -0.05
+   },
+   {
+    "id": "kansai",
+    "name": "Kansai",
+    "populationShare": 0.18,
+    "lean": 0.0
+   },
+   {
+    "id": "chubu",
+    "name": "Chubu",
+    "populationShare": 0.17,
+    "lean": 0.05
+   },
+   {
+    "id": "kyushu",
+    "name": "Kyushu e Okinawa",
+    "populationShare": 0.11,
+    "lean": 0.1
+   },
+   {
+    "id": "tohoku",
+    "name": "Tohoku e Hokkaido",
+    "populationShare": 0.11,
+    "lean": 0.05
+   },
+   {
+    "id": "chugoku",
+    "name": "Chugoku e Shikoku",
+    "populationShare": 0.09,
+    "lean": 0.1
+   }
+  ],
+  "IND": [
+   {
+    "id": "north",
+    "name": "Norte (cinturão hindi)",
+    "populationShare": 0.4,
+    "lean": 0.2
+   },
+   {
+    "id": "south",
+    "name": "Sul",
+    "populationShare": 0.2,
+    "lean": -0.25
+   },
+   {
+    "id": "east",
+    "name": "Leste",
+    "populationShare": 0.2,
+    "lean": -0.1
+   },
+   {
+    "id": "west",
+    "name": "Oeste",
+    "populationShare": 0.17,
+    "lean": 0.1
+   },
+   {
+    "id": "northeast",
+    "name": "Nordeste",
+    "populationShare": 0.03,
+    "lean": 0.0
+   }
+  ],
+  "MEX": [
+   {
+    "id": "centro",
+    "name": "Centro",
+    "populationShare": 0.35,
+    "lean": -0.1
+   },
+   {
+    "id": "norte",
+    "name": "Norte",
+    "populationShare": 0.22,
+    "lean": 0.15
+   },
+   {
+    "id": "bajio",
+    "name": "Bajío",
+    "populationShare": 0.18,
+    "lean": 0.15
+   },
+   {
+    "id": "sur",
+    "name": "Sul-Sudeste",
+    "populationShare": 0.25,
+    "lean": -0.15
+   }
+  ],
+  "ARG": [
+   {
+    "id": "pba",
+    "name": "Província de Buenos Aires",
+    "populationShare": 0.38,
+    "lean": -0.1
+   },
+   {
+    "id": "caba",
+    "name": "Cidade de Buenos Aires",
+    "populationShare": 0.07,
+    "lean": 0.1
+   },
+   {
+    "id": "centro",
+    "name": "Centro",
+    "populationShare": 0.25,
+    "lean": 0.2
+   },
+   {
+    "id": "norte",
+    "name": "Norte",
+    "populationShare": 0.17,
+    "lean": -0.1
+   },
+   {
+    "id": "sur",
+    "name": "Cuyo e Patagônia",
+    "populationShare": 0.13,
+    "lean": 0.05
+   }
+  ],
+  "PRT": [
+   {
+    "id": "norte",
+    "name": "Norte",
+    "populationShare": 0.35,
+    "lean": 0.05
+   },
+   {
+    "id": "centro",
+    "name": "Centro",
+    "populationShare": 0.22,
+    "lean": 0.05
+   },
+   {
+    "id": "lisboa",
+    "name": "Lisboa",
+    "populationShare": 0.28,
+    "lean": -0.1
+   },
+   {
+    "id": "alentejo",
+    "name": "Alentejo",
+    "populationShare": 0.07,
+    "lean": -0.15
+   },
+   {
+    "id": "sul",
+    "name": "Algarve e ilhas",
+    "populationShare": 0.08,
+    "lean": 0.05
+   }
+  ],
+  "RUS": [
+   {
+    "id": "central",
+    "name": "Central",
+    "populationShare": 0.27,
+    "lean": -0.05
+   },
+   {
+    "id": "volga",
+    "name": "Volga",
+    "populationShare": 0.2,
+    "lean": 0.05
+   },
+   {
+    "id": "south",
+    "name": "Sul e Cáucaso",
+    "populationShare": 0.17,
+    "lean": 0.1
+   },
+   {
+    "id": "northwest",
+    "name": "Noroeste",
+    "populationShare": 0.1,
+    "lean": -0.1
+   },
+   {
+    "id": "ural",
+    "name": "Urais",
+    "populationShare": 0.08,
+    "lean": 0.0
+   },
+   {
+    "id": "siberia",
+    "name": "Sibéria",
+    "populationShare": 0.12,
+    "lean": 0.0
+   },
+   {
+    "id": "fareast",
+    "name": "Extremo Oriente",
+    "populationShare": 0.06,
+    "lean": 0.0
+   }
+  ],
+  "CHN": [
+   {
+    "id": "east",
+    "name": "Leste",
+    "populationShare": 0.4,
+    "lean": 0.0
+   },
+   {
+    "id": "central",
+    "name": "Centro",
+    "populationShare": 0.3,
+    "lean": 0.0
+   },
+   {
+    "id": "west",
+    "name": "Oeste",
+    "populationShare": 0.2,
+    "lean": 0.0
+   },
+   {
+    "id": "northeast",
+    "name": "Nordeste",
+    "populationShare": 0.1,
+    "lean": 0.0
+   }
+  ]
+ }
+}

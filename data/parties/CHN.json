@@ -1,0 +1,35 @@
+{
+  "countryId": "CHN",
+  "note": "Partidos reais (dados públicos). share = votação aproximada na última eleição nacional, só para calibrar o ponto de partida.",
+  "leaderSelection": "politburo",
+  "parties": [
+    {
+      "id": "cpc",
+      "name": "Partido Comunista da China",
+      "short": "PCCh",
+      "ideology": {
+        "economic": -0.3,
+        "social": 0.5,
+        "national": 0.8
+      },
+      "share": 1.0,
+      "factions": [
+        {
+          "id": "core",
+          "name": "Núcleo do secretário-geral",
+          "weight": 0.6
+        },
+        {
+          "id": "youth_league",
+          "name": "Liga da Juventude",
+          "weight": 0.2
+        },
+        {
+          "id": "shanghai",
+          "name": "Grupo de Xangai",
+          "weight": 0.2
+        }
+      ]
+    }
+  ]
+}

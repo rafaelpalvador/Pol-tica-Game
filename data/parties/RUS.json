@@ -1,0 +1,62 @@
+{
+  "countryId": "RUS",
+  "note": "Partidos reais (dados públicos). share = votação aproximada na última eleição nacional, só para calibrar o ponto de partida.",
+  "leaderSelection": "leadership",
+  "parties": [
+    {
+      "id": "er",
+      "name": "Rússia Unida",
+      "short": "RU",
+      "ideology": {
+        "economic": 0.1,
+        "social": 0.6,
+        "national": 0.9
+      },
+      "share": 0.5
+    },
+    {
+      "id": "kprf",
+      "name": "Partido Comunista da Federação Russa",
+      "short": "KPRF",
+      "ideology": {
+        "economic": -0.8,
+        "social": 0.4,
+        "national": 0.7
+      },
+      "share": 0.19
+    },
+    {
+      "id": "ldpr",
+      "name": "Partido Liberal-Democrata da Rússia",
+      "short": "LDPR",
+      "ideology": {
+        "economic": 0.1,
+        "social": 0.5,
+        "national": 0.9
+      },
+      "share": 0.08
+    },
+    {
+      "id": "sr",
+      "name": "Rússia Justa",
+      "short": "SR",
+      "ideology": {
+        "economic": -0.4,
+        "social": 0.3,
+        "national": 0.6
+      },
+      "share": 0.07
+    },
+    {
+      "id": "np",
+      "name": "Novas Pessoas",
+      "short": "NP",
+      "ideology": {
+        "economic": 0.5,
+        "social": -0.1,
+        "national": 0.3
+      },
+      "share": 0.05
+    }
+  ]
+}

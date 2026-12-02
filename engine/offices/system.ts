@@ -2,13 +2,14 @@
  * Sistema de cargos (fase 8, depois do calendário): posses, mandatos,
  * interinidade, regência, herança, nomeações e reformas ministeriais.
  *
- * Eleições aqui são PROVISÓRIAS (sorteio com chances plausíveis); o M4 troca
- * pela simulação eleitoral de verdade sem mudar o restante do fluxo
- * (eleito → posse → mandato).
+ * Pleitos populares passam pelo M4 (engine/elections); seleções sem voto
+ * popular (seletorado, junta, herança, nomeação) seguem as regras daqui.
  */
 import { clamp, halfLifeFactor } from '../core/math.ts';
 import type { Rng } from '../core/rng.ts';
-import type { CountryDef } from '../schema/country.ts';
+import type { CountryDef, ElectionCycleId } from '../schema/country.ts';
+import { holdElection, isPopularCycle } from '../elections/run.ts';
+import { bestPartyFor, governmentAround } from '../elections/parties.ts';
 import type { OfficeDef } from '../schema/offices.ts';
 import { ageYears, generateFamily, setRole } from '../social/characters.ts';
 import { getRelation } from '../social/relations.ts';
@@ -47,6 +48,10 @@ class OfficeRun {
     const outgoing = this.char(before);
     installHolder(this.ctx.world, this.ctx.registry, seat, c, this.ctx.turn, opts);
     this.pool.busy.add(c.id);
+    // Quem chega a cargo político sem partido costuma se filiar ao mais próximo.
+    if (!c.partyId && c.id !== this.ctx.world.playerId && this.ctx.registry.roles.get(c.role)?.kind === 'political' && this.rng('join', c.id).chance(this.ctx.registry.balance.elections.parties.politicianMembership)) {
+      c.partyId = bestPartyFor(this.ctx.world, this.ctx.registry, c.countryId, c.ideology)?.id ?? null;
+    }
     if (outgoing && outgoing.id !== c.id && outgoing.id === this.ctx.world.playerId) this.emit('player.office_lost', seat, outgoing, { reason: via });
     this.emit(before === c.id ? 'office.renewed' : 'office.filled', seat, c, { via });
     const def = this.def(seat);
@@ -98,6 +103,8 @@ class OfficeRun {
   /* ------------------------------------------------------------- */
   election(def: CountryDef, state: CountryState, cycleId: string): void {
     const w = this.ctx.world;
+    // M4: ciclos decididos nas urnas passam pelo modelo de voto e pelo sistema eleitoral do país.
+    if (isPopularCycle(this.ctx.registry, def, cycleId as ElectionCycleId, w)) { holdElection(this, def, state, cycleId as ElectionCycleId); return; }
     for (const office of this.ctx.registry.offices.values()) {
       if (cycleForOffice(def, office.id) !== cycleId) continue;
       if (office.id === 'vice_president' && def.viceHeadOfState?.selection === 'running_mate') continue; // vem na chapa
@@ -288,6 +295,9 @@ class OfficeRun {
     const w = this.ctx.world, r = this.ctx.registry;
     const head = effectiveHolder(w, w.offices[seatKey(def.id, executiveHeadOffice(def), 0)]);
     if (!head) return;
+    // Novo chefe do Executivo: o governo passa a ser o partido dele e aliados (coalizão parlamentar se mantém se ele faz parte).
+    const st = w.countries[def.id]!;
+    if (!(head.partyId && st.government.partyIds.includes(head.partyId))) st.government = governmentAround(w, r, def.id, head.partyId);
     const cab = r.balance.offices.cabinet;
     const rng = this.rng('cabinet', def.id);
     let replaced = 0;

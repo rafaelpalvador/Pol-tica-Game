@@ -208,6 +208,8 @@ export interface PoolIndex {
   owedBy(debtorId: string): ReadonlyMap<string, number>;
   /** Já escolhidos neste turno ou aguardando posse/interinos: fora dos pools. */
   busy: Set<string>;
+  /** +1 se o partido do personagem está no governo do país, −1 se na oposição, 0 sem partido. */
+  partyFit(c: Character): number;
 }
 
 export function buildPoolIndex(world: WorldState, registry: Registry): PoolIndex {
@@ -229,6 +231,11 @@ export function buildPoolIndex(world: WorldState, registry: Registry): PoolIndex
   return {
     byCountry,
     busy,
+    partyFit(c) {
+      if (!c.partyId) return 0;
+      const gov = world.countries[c.countryId]?.government.partyIds ?? [];
+      return gov.length === 0 ? 0 : gov.includes(c.partyId) ? 1 : -1;
+    },
     owedBy(debtorId) {
       if (!owed) {
         owed = new Map();
@@ -314,7 +321,7 @@ export function appointmentScore(idx: PoolIndex, registry: Registry, appointer: 
   const competence = (c.attributes.management + c.attributes.intellect + c.attributes.articulation) / 3;
   const owed = idx.owedBy(appointer.id).get(c.id) ?? 0;
   return getRelation(appointer, c.id).opinion * w.opinionWeight - ideologyDistance(appointer, c) * w.ideologyWeight
-    + competence * w.competenceWeight + c.notoriety * w.notorietyWeight + owed * w.favorWeight + rng.range(0, w.noise);
+    + competence * w.competenceWeight + c.notoriety * w.notorietyWeight + owed * w.favorWeight + idx.partyFit(c) * w.governmentPartyWeight + rng.range(0, w.noise);
 }
 
 /** Bônus do jogador por ter pleiteado o cargo (articulação, favores cobrados). */

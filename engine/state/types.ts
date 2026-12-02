@@ -6,7 +6,7 @@ import type { AgendaActionId, CardKind, TimeMode } from '../schema/player.ts';
 import type { Command } from '../sim/commands.ts';
 import type { ScheduledEffect } from '../sim/effects.ts';
 
-export const STATE_SCHEMA_VERSION = 3;
+export const STATE_SCHEMA_VERSION = 4;
 
 export interface EconomyState {
   /** PIB real em US$ bilhões constantes de 2025. */
@@ -56,6 +56,88 @@ export interface CountryState {
   elections: ElectionCycleState[];
   /** Clima ideológico da geração atual: molda a ideologia dos novos talentos (SPEC §27). */
   zeitgeist: Ideology;
+  /** Ideologia média do eleitorado (deriva devagar em direção ao espírito do tempo). */
+  electorate: Ideology;
+  /** Partidos ativos, em ordem de fundação. */
+  partyIds: string[];
+  chambers: { lower: ChamberState | null; upper: ChamberState | null };
+  /** Partidos no governo (coalizão) e se ela tem maioria na câmara baixa. */
+  government: { partyIds: string[]; majority: boolean };
+  polls: PollEntry[];
+  results: ElectionRecord[];
+  campaigns: CampaignState[];
+}
+
+/* --------------------------------------------------------------------- */
+/* Partidos e eleições (SPEC §12)                                          */
+/* --------------------------------------------------------------------- */
+
+export interface PartyState {
+  id: string;
+  countryId: string;
+  name: string;
+  short: string;
+  ideology: Ideology;
+  /** Identificação partidária (intercepto de utilidade, calibrado na criação). */
+  brand: number;
+  /** Para onde a marca volta sem eventos. */
+  brandBase: number;
+  leaderId: string | null;
+  leaderSinceTurn: number;
+  factions: Array<{ id: string; name: string; weight: number }>;
+  /** Cordão sanitário (ninguém governa com ele). */
+  isolated: boolean;
+  /** Caixa em US$ mil. */
+  funds: number;
+  foundedTurn: number;
+  founderId: string | null;
+  dissolvedTurn: number | null;
+  /** Última votação nacional (fração). */
+  lastShare: number;
+}
+
+export interface ChamberState { total: number; seats: Record<string, number>; electedTurn: number }
+
+export interface PollEntry {
+  turn: number;
+  pollster: string;
+  sample: number;
+  /** Margem de erro (95%), em fração. */
+  margin: number;
+  kind: 'party' | 'executive';
+  /** partido (ou personagem, em `executive`) → intenção. */
+  shares: Record<string, number>;
+}
+
+export interface ElectionRecord {
+  turn: number;
+  cycle: string;
+  system: string;
+  turnout: number;
+  /** Votação nacional (fração) por partido ou candidato. */
+  shares: Record<string, number>;
+  /** Cadeiras por partido (câmaras). */
+  seats: Record<string, number> | null;
+  /** Vencedor (executivo) e partido dele. */
+  winnerId: string | null;
+  winnerPartyId: string | null;
+  rounds: number;
+}
+
+export interface CampaignState {
+  cycle: string;
+  electionTurn: number;
+  startTurn: number;
+  /** partido → candidato ao Executivo (só em ciclos com Executivo popular). */
+  nominees: Record<string, string>;
+  /** Embalo de campanha por partido (soma-se à marca até a eleição). */
+  momentum: Record<string, number>;
+  /** partido que retirou candidatura/apoia → partido apoiado. */
+  alliances: Record<string, string>;
+  debatesHeld: number;
+  lateEventDone: boolean;
+  /** Postura escolhida pelo jogador para o próximo debate. */
+  playerDebateStance: string | null;
 }
 
 /* --------------------------------------------------------------------- */
@@ -99,6 +181,8 @@ export interface Character {
   role: string;
   /** Assento de cargo formal ocupado (world.offices). */
   seatId: string | null;
+  /** Partido (id global `${país}.${partido}`) ou null. */
+  partyId: string | null;
   tier: number;
   career: CareerEntry[];
   /** Riqueza lícita em milhares de US$. */
@@ -281,4 +365,7 @@ export interface WorldState {
   /** Assentos de cargos formais do mundo inteiro, em ordem de criação. */
   offices: Record<string, OfficeSeat>;
   player: PlayerState | null;
+  /** Partidos do mundo inteiro (inclusive extintos), em ordem de fundação. */
+  parties: Record<string, PartyState>;
+  nextPartySeq: number;
 }

@@ -1,0 +1,75 @@
+{
+  "countryId": "USA",
+  "note": "Partidos reais (dados públicos). share = votação aproximada na última eleição nacional, só para calibrar o ponto de partida.",
+  "leaderSelection": "primary",
+  "parties": [
+    {
+      "id": "dem",
+      "name": "Partido Democrata",
+      "short": "D",
+      "ideology": {
+        "economic": -0.3,
+        "social": -0.5,
+        "national": -0.3
+      },
+      "share": 0.49,
+      "factions": [
+        {
+          "id": "progressive",
+          "name": "Progressistas",
+          "weight": 0.35
+        },
+        {
+          "id": "moderate",
+          "name": "Moderados",
+          "weight": 0.65
+        }
+      ]
+    },
+    {
+      "id": "rep",
+      "name": "Partido Republicano",
+      "short": "R",
+      "ideology": {
+        "economic": 0.5,
+        "social": 0.6,
+        "national": 0.5
+      },
+      "share": 0.49,
+      "factions": [
+        {
+          "id": "maga",
+          "name": "MAGA",
+          "weight": 0.65
+        },
+        {
+          "id": "establishment",
+          "name": "Establishment",
+          "weight": 0.35
+        }
+      ]
+    },
+    {
+      "id": "lib",
+      "name": "Partido Libertário",
+      "short": "L",
+      "ideology": {
+        "economic": 0.9,
+        "social": -0.2,
+        "national": 0.0
+      },
+      "share": 0.01
+    },
+    {
+      "id": "green",
+      "name": "Partido Verde",
+      "short": "G",
+      "ideology": {
+        "economic": -0.7,
+        "social": -0.7,
+        "national": -0.2
+      },
+      "share": 0.01
+    }
+  ]
+}

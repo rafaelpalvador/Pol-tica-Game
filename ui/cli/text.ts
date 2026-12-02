@@ -4,12 +4,15 @@
  * fica em tools/play.ts.
  */
 import {
-  characterView, countryView, playerDesk, recentEvents, type Registry, type WorldState, type CommandInput, type TimeMode,
+  characterView, countryView, playerDesk, politicsView, recentEvents, type Registry, type WorldState, type CommandInput, type TimeMode,
 } from '../../engine/index.ts';
 
 type Desk = NonNullable<ReturnType<typeof playerDesk>>;
 type CountryV = NonNullable<ReturnType<typeof countryView>>;
 type CharacterV = NonNullable<ReturnType<typeof characterView>>;
+type PoliticsV = NonNullable<ReturnType<typeof politicsView>>;
+const CYCLE_PT: Record<string, string> = { executive: 'presidencial', headOfState: 'chefe de Estado', lower: 'câmara baixa', upper: 'câmara alta' };
+const pc = (x: number) => `${(x * 100).toFixed(1)}%`;
 
 const ATTR_PT: Record<string, string> = {
   oratory: 'Oratória', articulation: 'Articulação', management: 'Gestão', emotionalIntelligence: 'Int. emocional',
@@ -35,6 +38,11 @@ export function renderDesk(d: Desk, registry: Registry): string {
   L.push(`Saúde ${bar(me.health)} ${me.health}  Estresse ${bar(me.stress)} ${me.stress}  Popularidade ${me.popularity}  Rejeição ${me.rejection}  Notoriedade ${me.notoriety}  Patrimônio US$${me.wealthK} mil`);
   L.push(`Atributos: ${Object.entries(me.attributes).map(([k, v]) => `${ATTR_PT[k] ?? k} ${v}`).join(' · ')}`);
   L.push(`Traços: ${me.traits.map((t) => t.name + (t.hidden ? '*' : '')).join(', ') || '—'}   Ideologia: econ ${signed(me.ideology.economic)} soc ${signed(me.ideology.social)} nac ${signed(me.ideology.national)}`);
+  L.push(`Partido: ${d.party ? `${d.party.name} (${d.party.short})${d.party.iAmLeader ? ' — você lidera' : d.party.leader ? ` — líder: ${d.party.leader.name}` : ''}` : 'sem filiação'}`);
+  if (d.myCampaign) {
+    const c = d.myCampaign;
+    L.push(`CAMPANHA (${CYCLE_PT[c.cycle] ?? c.cycle}): eleição em ${c.election} (${c.weeksLeft} sem.) · debate ${c.debatePrepared ? 'preparado' : 'sem preparo'} · rivais: ${c.rivals.map((r) => `${r.person?.name ?? '?'} (${r.short})`).join(', ')}`);
+  }
   const a = d.agenda;
   L.push('');
   L.push(`AGENDA: ${a.blocksLeft}/${a.blocksTotal} blocos livres até ${a.cycleEnds}` +
@@ -86,6 +94,29 @@ export function renderCountry(v: CountryV): string {
     const extra = [s.consecutiveTerms > 1 ? `${s.consecutiveTerms}º mandato` : '', s.termEnds ? `até ${s.termEnds}` : '', s.elect ? `eleito(a): ${s.elect.name}, posse ${s.inauguration}` : ''].filter(Boolean).join(', ');
     L.push(`  ${s.title.padEnd(40)} ${who}${extra ? ` [${extra}]` : ''}  ‹${s.seatId}›`);
   }
+  if (v.politics && v.politics.parties.length) L.push('', renderPolitics(v.politics));
+  return L.join('\n');
+}
+
+/** Partidos, câmaras, governo, campanhas e pesquisas de um país. */
+export function renderPolitics(p: PoliticsV): string {
+  const L: string[] = [];
+  L.push(`Governo: ${p.government.parties.map((x) => x.short).join(' + ') || '—'}${p.government.majority ? ' (maioria)' : ' (minoria)'}`);
+  for (const [nm, ch] of [['Câmara baixa', p.chambers.lower], ['Câmara alta', p.chambers.upper]] as const) {
+    if (!ch) continue;
+    L.push(`${nm} (${ch.total}, eleita em ${ch.elected}; governo ${ch.governmentSeats}): ${ch.seats.map((x) => `${x.short} ${x.seats}${x.inGovernment ? '*' : ''}`).join(' · ')}`);
+  }
+  L.push('Partidos:');
+  for (const x of p.parties.slice(0, 10)) L.push(`  ${x.short.padEnd(10)} ${x.name.padEnd(36)} ${pc(x.lastShare).padStart(6)}  líder: ${x.leader?.name ?? '—'}${x.isolated ? ' [isolado]' : ''}  ‹${x.id}›`);
+  for (const c of p.campaigns) {
+    L.push(`Campanha ${CYCLE_PT[c.cycle] ?? c.cycle}: eleição em ${c.election} (${c.weeksLeft} sem.), ${c.debates} debate(s)`);
+    for (const n of c.nominees) L.push(`  ${n.short.padEnd(10)} ${n.person?.name ?? '—'}${n.withdrawnFor ? ` → retirou-se, apoia ${n.withdrawnFor}` : ''}`);
+  }
+  if (p.polls.executive) L.push(`Pesquisas (Executivo, média de ${p.polls.executive.polls}, ±${pc(p.polls.executive.margin)}): ${Object.entries(p.polls.executive.shares).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${p.polls.executive!.names[k]} ${pc(v)}`).join(' · ')}`);
+  if (p.polls.party) L.push(`Pesquisas (partidos, ±${pc(p.polls.party.margin)}): ${Object.entries(p.polls.party.shares).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, v]) => `${p.parties.find((x) => x.id === k)?.short ?? k} ${pc(v)}`).join(' · ')}`);
+  for (const r of p.results.slice(0, 2)) {
+    L.push(`Resultado ${CYCLE_PT[r.cycle] ?? r.cycle} (${r.date}, ${r.system}, comparecimento ${pc(r.turnout)}): ${Object.entries(r.shares).slice(0, 6).map(([k, v]) => `${r.names[k]} ${pc(v)}`).join(' · ')}${r.winner ? ` → ${r.winner}${r.winnerParty ? ` (${r.winnerParty})` : ''}` : ''}`);
+  }
   return L.join('\n');
 }
 
@@ -114,12 +145,14 @@ export const HELP = `Comandos:
            fazer seek_office minister · fazer appoint BRA.minister.2 c55 · fazer dismiss BRA.minister.2
            fazer state_trip USA · fazer call_favor f12 · fazer change_track journalist
            fazer hire_chief_of_staff c77 · fazer press_response --delegar
+           fazer join_party PT · fazer leave_party · fazer found_party Movimento Amanhã
+           fazer negotiate_alliance PSB · fazer debate_prep · fazer campaign
   responder <cartão> <opção>   ex.: responder k3 accept
   ordem <tipo> <opção> [papéis]  ordem permanente, ex.: ordem invitation accept local_politician
   ordens · revogar <id>
   modo <cena|semana|mes|salto>  · pausas <cat,...>
   avancar (ou Enter)           anda até o próximo ponto de decisão
-  pais <ISO3> · pessoa <id> · eventos [ISO3]
+  pais <ISO3> · partidos [ISO3] · pessoa <id> · eventos [ISO3]
   salvar · sair`;
 
 export type Parsed =
@@ -149,6 +182,11 @@ export function parseLine(line: string, world: WorldState, registry: Registry): 
     case 'pais': case 'país': {
       const v = countryView(world, registry, (args[0] ?? '').toUpperCase());
       return v ? { kind: 'text', text: renderCountry(v) } : { kind: 'error', message: 'país desconhecido' };
+    }
+    case 'partidos': {
+      const me = world.playerId ? world.characters[world.playerId] : undefined;
+      const v = politicsView(world, registry, (args[0] ?? me?.countryId ?? '').toUpperCase());
+      return v && v.parties.length ? { kind: 'text', text: renderPolitics(v) } : { kind: 'error', message: 'país sem partidos (ou desconhecido)' };
     }
     case 'pessoa': {
       const v = characterView(world, registry, args[0] ?? '');
@@ -190,8 +228,16 @@ export function parseLine(line: string, world: WorldState, registry: Registry): 
         case 'office':
           if (def.id === 'appoint') { input.seatId = a[0]; input.targetId = a[1]; } else if (def.id === 'dismiss') input.seatId = a[0]; else input.officeId = a[0];
           break;
+        case 'party': {
+          const me = world.playerId ? world.characters[world.playerId] : undefined;
+          const q = (a[0] ?? '').toLowerCase();
+          const ids = me ? world.countries[me.countryId]?.partyIds ?? [] : [];
+          input.partyId = ids.find((id) => id.toLowerCase() === q || world.parties[id]!.short.toLowerCase() === q || id.toLowerCase().endsWith(`.${q}`)) ?? a[0];
+          break;
+        }
         default: break;
       }
+      if (def.id === 'found_party') input.name = a.join(' ') || undefined;
       for (const k of Object.keys(input)) if (input[k] === undefined) delete input[k];
       return { kind: 'commands', commands: [input as CommandInput] };
     }

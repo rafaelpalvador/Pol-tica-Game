@@ -1,0 +1,252 @@
+{
+  "note": "Modelo de voto (SPEC §12.3), regras padrão por sistema, pesquisas, campanha e partidos gerados. Pesos em unidades de utilidade antes do softmax.",
+  "vote": {
+    "ideologyWeight": 3.2,
+    "axisWeights": {
+      "economic": 1.0,
+      "social": 0.8,
+      "national": 0.6
+    },
+    "economyWeight": 6.0,
+    "imageWeight": 0.006,
+    "rejectionWeight": 0.005,
+    "machineWeight": 0.6,
+    "temperature": 1.0,
+    "leanScale": 1.2,
+    "classEconomicShift": {
+      "low": -0.25,
+      "middle": 0.0,
+      "high": 0.3
+    },
+    "classShares": {
+      "low": 0.45,
+      "middle": 0.4,
+      "high": 0.15
+    },
+    "districtNoise": 0.35,
+    "electionNoise": 0.12,
+    "brandDrift": 0.004,
+    "brandReversion": 0.01,
+    "calibrationIterations": 40,
+    "autocracyTilt": 2.5,
+    "theocraticFilterDistance": 0.9
+  },
+  "turnout": {
+    "base": 0.62,
+    "competitiveWeight": 0.15,
+    "closeRaceBonus": 0.05,
+    "min": 0.25,
+    "max": 0.92
+  },
+  "rules": {
+    "threshold": {
+      "open_list_pr": 0.0,
+      "closed_list_pr": 0.03,
+      "mixed_member_proportional": 0.05,
+      "parallel_mixed": 0.05
+    },
+    "method": {
+      "open_list_pr": "dhondt",
+      "closed_list_pr": "dhondt",
+      "mixed_member_proportional": "sainte_lague",
+      "parallel_mixed": "dhondt"
+    },
+    "districtShare": {
+      "mixed_member_proportional": 0.5,
+      "parallel_mixed": 0.6
+    },
+    "maxDistricts": 700,
+    "mmpOverhang": false
+  },
+  "polls": {
+    "pollstersByLod": {
+      "A": 3,
+      "B": 2,
+      "C": 0
+    },
+    "sample": [
+      800,
+      2500
+    ],
+    "houseEffect": 0.015,
+    "everyWeeks": 4,
+    "campaignEveryWeeks": 1,
+    "keep": 24,
+    "names": [
+      "Instituto Datavox",
+      "Pulso Pesquisas",
+      "Opinião & Mercado",
+      "Barômetro Cívico",
+      "Quaest-Sul",
+      "Meridiano"
+    ]
+  },
+  "campaign": {
+    "weeks": 12,
+    "debateWeeksBefore": [
+      3,
+      1
+    ],
+    "debateEffect": 0.15,
+    "lateEventWeeks": 2,
+    "lateEventChance": 0.35,
+    "lateEventEffect": 0.2,
+    "actionEffect": 0.08,
+    "swingMargin": 0.08,
+    "withdrawBelowShare": 0.04,
+    "withdrawChance": 0.5,
+    "allianceTransfer": 0.6,
+    "allianceFavorWeight": 6,
+    "npcEffort": 0.04,
+    "momentumDecay": 0.85
+  },
+  "parties": {
+    "countByFamily": {
+      "democracy": [
+        4,
+        7
+      ],
+      "hybrid": [
+        3,
+        5
+      ],
+      "autocracy": [
+        1,
+        2
+      ]
+    },
+    "countBySystem": {
+      "plurality": [
+        2,
+        4
+      ],
+      "two_round": [
+        4,
+        6
+      ],
+      "electoral_college": [
+        2,
+        3
+      ]
+    },
+    "noParties": [
+      "absolute_monarchy",
+      "military_junta"
+    ],
+    "politicianMembership": 0.9,
+    "civilMembership": 0.25,
+    "membershipRoles": [
+      "activist",
+      "union_leader",
+      "businessperson",
+      "lawyer",
+      "academic",
+      "journalist"
+    ],
+    "switchChancePerYear": 0.03,
+    "leaderReviewYears": 4,
+    "found": {
+      "notoriety": 30,
+      "wealthK": 200,
+      "blocks": 3,
+      "brand": -1.5
+    },
+    "join": {
+      "maxIdeologyDistance": 0.9
+    },
+    "dominantShare": 0.55,
+    "templates": [
+      {
+        "economic": -0.7,
+        "social": -0.5,
+        "national": 0.0,
+        "names": [
+          "Partido Socialista",
+          "Frente Popular",
+          "Partido dos Trabalhadores",
+          "União de Esquerda"
+        ]
+      },
+      {
+        "economic": -0.3,
+        "social": -0.3,
+        "national": -0.2,
+        "names": [
+          "Partido Social-Democrata",
+          "Aliança Progressista",
+          "Movimento Democrático"
+        ]
+      },
+      {
+        "economic": 0.0,
+        "social": -0.2,
+        "national": -0.4,
+        "names": [
+          "Partido Liberal",
+          "Centro Democrático",
+          "Movimento Cívico"
+        ]
+      },
+      {
+        "economic": -0.4,
+        "social": -0.8,
+        "national": -0.5,
+        "names": [
+          "Partido Verde",
+          "Rede Ecológica"
+        ]
+      },
+      {
+        "economic": 0.4,
+        "social": 0.3,
+        "national": 0.2,
+        "names": [
+          "Partido Conservador",
+          "União Democrata-Cristã",
+          "Partido Popular"
+        ]
+      },
+      {
+        "economic": 0.7,
+        "social": 0.0,
+        "national": 0.0,
+        "names": [
+          "Partido Novo",
+          "Aliança Liberal",
+          "Partido da Livre Iniciativa"
+        ]
+      },
+      {
+        "economic": 0.2,
+        "social": 0.7,
+        "national": 0.9,
+        "names": [
+          "Frente Nacional",
+          "Partido da Pátria",
+          "Movimento Soberania"
+        ]
+      },
+      {
+        "economic": -0.2,
+        "social": 0.4,
+        "national": 0.5,
+        "names": [
+          "Partido do Povo",
+          "Movimento Popular Nacional",
+          "União Patriótica"
+        ]
+      }
+    ],
+    "regionNames": [
+      "Capital",
+      "Norte",
+      "Sul",
+      "Leste",
+      "Oeste",
+      "Interior",
+      "Litoral",
+      "Planalto"
+    ],
+    "outsiderLeaderMinShare": 0.02
+  }
+}

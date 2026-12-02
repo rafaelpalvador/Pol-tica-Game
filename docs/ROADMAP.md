@@ -46,13 +46,14 @@ Legenda: 🟢 concluído · 🟡 em andamento · ⚪ a fazer
 
 ## Fase II — Política
 
-### M4 · Partidos e eleições 🟡
+### M4 · Partidos e eleições 🟢
 - Partidos (dados nos A; gerados nos B/C), facções, regras internas, fundar/trocar de partido.
 - Todos os sistemas eleitorais da SPEC §12.2 como funções puras testadas.
 - Modelo de voto por Pop e região; comparecimento; pesquisas com margem (base do M11).
 - Campanha (coligações, mapa de redutos, debate com munição, fato novo, voto útil, lista proporcional).
 - Seletorado partidário e sucessão em regimes não eleitorais.
 - Testes: propriedades de cada sistema (D'Hondt, colégio eleitoral etc.), eleições do mundo inteiro por 50 anos sem cargo vago.
+- **Entregue:** sistemas eleitorais como funções puras testadas (maioria simples, dois turnos, voto preferencial, D'Hondt/Sainte-Laguë com cláusula, maiores restos, lista aberta/fechada, distrital em dois turnos, misto compensatório com ou sem excedentes, misto paralelo, colégio eleitoral com desempate na Câmara, coalizão mínima conexa de Axelrod, seletorado; índices de Laakso–Taagepera e Gallagher). Partidos reais com votação aproximada nos 12 países A (com cordão sanitário onde existe) e ~840 gerados por espectro nos B/C; regiões reais (os 50 estados + DC dos EUA com 538 delegados). Modelo de voto por segmento região × renda (substituto dos Pops até o M6), marcas calibradas, economia premiando/punindo o governo, imagem do líder, ruído eleitoral. Câmaras iniciais pelo próprio sistema do país; governos parlamentares por coalizão, coabitação no semipresidencialismo, base presidencial. Campanhas de 12 semanas com candidatos escolhidos pela regra interna (primária, convenção, cúpula, politburo), embalo semanal, debates, fato novo, desistências por voto útil e alianças que viram favores; pesquisas com efeito de instituto e margem de erro (erro médio pesquisa × urna ~2 p.p.), ausentes em autocracias fechadas. Partidos vivos: deriva do eleitorado, troca e renovação de líderes, trocas de legenda, filiação de novos políticos. Jogador: filiar-se, trocar, desfiliar, fundar partido, negociar aliança, preparar debate, fazer campanha (embalo para o partido); candidatura exige legenda. Visões `politicsView` (câmaras, governo, pesquisas, campanhas, resultados), comando `partidos` na CLI e hemiciclo/pesquisas no painel web.
 
 ### M5 · Legislativo ⚪
 - Projetos com cláusulas, emendas e jabutis; etapas por regime; sanção, veto, derrubada.

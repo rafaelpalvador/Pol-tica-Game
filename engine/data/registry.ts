@@ -18,6 +18,8 @@ import {
   type CastEntry, type NameCulture as NameCultureT, type RoleDef, type TraitDef,
 } from '../schema/characters.ts';
 import { OfficeBalance, OfficesFile, type OfficeDef } from '../schema/offices.ts';
+import { ElectionBalance, PartiesFile, SubnationalFile, type LeaderSelection, type ResolvedParty, type ResolvedRegion } from '../schema/parties.ts';
+import { defaultLeaderSelection, generateParties, generateRegions } from '../elections/generate.ts';
 import { AgendaActionsFile, PlayerBalance, type AgendaActionDef } from '../schema/player.ts';
 import { DataValidationError, type DataIssue, type RawDataBundle, type Sourced } from './bundle.ts';
 import { resolveCountry } from './generate.ts';
@@ -40,7 +42,13 @@ export interface Registry {
     readonly favors: FavorBalance;
     readonly offices: OfficeBalance;
     readonly player: PlayerBalance;
+    readonly elections: ElectionBalance;
   };
+  /** Partidos iniciais de cada país (dados nos A, gerados nos demais). */
+  readonly partiesByCountry: ReadonlyMap<string, readonly ResolvedParty[]>;
+  /** Regiões eleitorais de cada país. */
+  readonly regionsByCountry: ReadonlyMap<string, readonly ResolvedRegion[]>;
+  readonly leaderSelectionByCountry: ReadonlyMap<string, LeaderSelection>;
   /** Cargos formais, por id (= id do papel ocupado). */
   readonly offices: ReadonlyMap<string, OfficeDef>;
   readonly officeByRole: ReadonlyMap<string, OfficeDef>;
@@ -90,6 +98,9 @@ export function buildRegistry(bundle: RawDataBundle): Registry {
   const actionsFile = parse(AgendaActionsFile, bundle.agendaActions, issues);
   const officeBalance = parse(OfficeBalance, bundle.balance.offices, issues);
   const playerBalance = parse(PlayerBalance, bundle.balance.player, issues);
+  const electionBalance = parse(ElectionBalance, bundle.balance.elections, issues);
+  const subnational = parse(SubnationalFile, bundle.subnational, issues);
+  const partyFiles = bundle.parties.map((s) => ({ s, v: parse(PartiesFile, s, issues) }));
   const rolesFile = parse(RolesFile, bundle.roles, issues);
   const cultureMap = parse(CultureMapFile, bundle.cultureMap, issues);
   const cultureList = bundle.nameCultures.map((s) => ({ s, v: parse(NameCulture, s, issues) }));
@@ -101,7 +112,7 @@ export function buildRegistry(bundle: RawDataBundle): Registry {
   // Sem esquema válido não dá para checar referências com segurança.
   if (issues.length > 0 || !world || !regionsFile || !normsFile || !traitsFile || !goodsFile || !table || !provisionalMacro
     || !characterBalance || !favorBalance || !traitsFileC || !ambitionsFile || !rolesFile || !cultureMap
-    || !officesFile || !actionsFile || !officeBalance || !playerBalance) {
+    || !officesFile || !actionsFile || !officeBalance || !playerBalance || !electionBalance || !subnational) {
     throw new DataValidationError(issues);
   }
 
@@ -281,14 +292,53 @@ export function buildRegistry(bundle: RawDataBundle): Registry {
   }
   organizations.sort((a, b) => a.id.localeCompare(b.id));
 
+  // Partidos e regiões: dados nos A, geração estruturada nos demais.
+  const partiesByCountry = new Map<string, ResolvedParty[]>();
+  const regionsByCountry = new Map<string, ResolvedRegion[]>();
+  const leaderSelectionByCountry = new Map<string, LeaderSelection>();
+  if (electionBalance && subnational && world) {
+    const partyData = new Map<string, NonNullable<(typeof partyFiles)[number]['v']>>();
+    for (const { s, v } of partyFiles) {
+      if (!v) continue;
+      if (!countryById.has(v.countryId)) { issues.push({ source: s.source, path: 'countryId', message: `país desconhecido: ${v.countryId}` }); continue; }
+      if (partyData.has(v.countryId)) issues.push({ source: s.source, path: 'countryId', message: `partidos duplicados para ${v.countryId}` });
+      checkUnique(v.parties.map((p) => p.id), s.source, 'partido', issues);
+      const sum = v.parties.reduce((a, p) => a + p.share, 0);
+      if (sum < 0.5 || sum > 1.05) issues.push({ source: s.source, path: 'parties', message: `soma das votações fora de [0,5; 1,05]: ${sum.toFixed(2)}` });
+      for (const p of v.parties) if (p.factions && Math.abs(p.factions.reduce((a, f) => a + f.weight, 0) - 1) > 0.02) issues.push({ source: s.source, path: `${p.id}.factions`, message: 'pesos das facções devem somar 1' });
+      partyData.set(v.countryId, v);
+    }
+    for (const [cid, rs] of Object.entries(subnational.countries)) {
+      const src = bundle.subnational.source;
+      if (!countryById.has(cid)) { issues.push({ source: src, path: cid, message: `país desconhecido: ${cid}` }); continue; }
+      checkUnique(rs.map((r) => r.id), src, `região de ${cid}`, issues);
+      const sum = rs.reduce((a, r) => a + r.populationShare, 0);
+      if (Math.abs(sum - 1) > 0.02) issues.push({ source: src, path: cid, message: `populações somam ${sum.toFixed(3)} (≠ 1)` });
+      if (rs.some((r) => r.electors !== undefined) && rs.some((r) => r.electors === undefined)) issues.push({ source: src, path: cid, message: 'delegados: ou todas as regiões têm, ou nenhuma' });
+    }
+    for (const def of countries) {
+      const regime = regimes.get(def.regime)!;
+      const pd = partyData.get(def.id);
+      partiesByCountry.set(def.id, pd
+        ? pd.parties.map((p) => ({ id: `${def.id}.${p.id}`, localId: p.id, countryId: def.id, name: p.name, short: p.short, ideology: p.ideology, share: p.share, factions: p.factions ?? [], isolated: p.isolated ?? false, generated: false }))
+        : generateParties(def, regime, electionBalance, world.contentSeed));
+      const rs = subnational.countries[def.id];
+      regionsByCountry.set(def.id, rs ? rs.map((r) => ({ ...r, electors: r.electors ?? null })) : generateRegions(def, electionBalance, world.contentSeed));
+      leaderSelectionByCountry.set(def.id, pd?.leaderSelection ?? defaultLeaderSelection(regime));
+      if (def.executiveElectoral === 'electoral_college' && !regionsByCountry.get(def.id)!.every((r) => r.electors !== null)) {
+        issues.push({ source: 'countries', path: def.id, message: 'colégio eleitoral exige delegados em todas as regiões (data/countries/subnational.json)' });
+      }
+    }
+  }
+
   if (issues.length > 0) throw new DataValidationError(issues);
 
   const goods = [...goodsFile.goods].sort((a, b) => a.id.localeCompare(b.id));
   const cultureByCountry = new Map(countries.map((c) => [c.id, cultureMap.countries[c.id] ?? cultureMap.regionDefaults[c.region]!]));
   const dataHash = hashValue({
     world, regions: regionsFile, regimes: [...regimes.values()], countries, organizations, goods, provisionalMacro,
-    characterBalance, favorBalance, officeBalance, playerBalance, offices: officesFile, actions: actionsFile, traits: traitsFileC, roles: rolesFile, cultures: [...cultures.values()], cultureMap,
-    cast: [...castPacks.entries()],
+    characterBalance, favorBalance, officeBalance, playerBalance, electionBalance, offices: officesFile, actions: actionsFile, traits: traitsFileC, roles: rolesFile, cultures: [...cultures.values()], cultureMap,
+    cast: [...castPacks.entries()], parties: [...partiesByCountry.entries()], subnationalRegions: [...regionsByCountry.entries()],
   });
 
   return {
@@ -302,7 +352,8 @@ export function buildRegistry(bundle: RawDataBundle): Registry {
     goods,
     norms,
     structuralTraits: traits,
-    balance: { provisionalMacro, characters: characterBalance, favors: favorBalance, offices: officeBalance, player: playerBalance },
+    balance: { provisionalMacro, characters: characterBalance, favors: favorBalance, offices: officeBalance, player: playerBalance, elections: electionBalance! },
+    partiesByCountry, regionsByCountry, leaderSelectionByCountry,
     offices: officeMap,
     officeByRole: new Map(officesFile.offices.map((o) => [o.role, o])),
     agendaActions: new Map(actionsFile.actions.map((a) => [a.id, a])),

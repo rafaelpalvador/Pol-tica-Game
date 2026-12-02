@@ -6,7 +6,7 @@ import { OfficePower } from './offices.ts';
 export const AGENDA_ACTION_IDS = [
   'study', 'rest', 'family_time', 'meet', 'network', 'speech', 'offer_help', 'call_favor', 'seek_office', 'declare_candidacy',
   'campaign', 'build_support', 'state_trip', 'cabinet_routine', 'press_response', 'youth_activism', 'internship', 'appoint',
-  'dismiss', 'change_track', 'hire_chief_of_staff',
+  'dismiss', 'change_track', 'hire_chief_of_staff', 'join_party', 'leave_party', 'found_party', 'negotiate_alliance', 'debate_prep',
 ] as const;
 export const AgendaActionId = z.enum(AGENDA_ACTION_IDS);
 export type AgendaActionId = z.infer<typeof AgendaActionId>;
@@ -20,7 +20,7 @@ export const AgendaActionDef = z.object({
   requiresPower: OfficePower.optional(),
   youthOnly: z.boolean().optional(),
   notForYouth: z.boolean().optional(),
-  target: z.enum(['none', 'character', 'country', 'office', 'favor', 'role', 'attribute']),
+  target: z.enum(['none', 'character', 'country', 'office', 'favor', 'role', 'attribute', 'party']),
   /** Onde a ação acontece: define o custo de deslocamento. */
   place: z.enum(['base', 'capital', 'target', 'any']),
   delegable: z.boolean(),

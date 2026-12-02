@@ -169,7 +169,11 @@ describe('carreira do jogador', () => {
     const { world, sim, me } = game(adult, 'candidato');
     strong(world, me.id);
     sim.enqueue({ type: 'agenda.do', actionId: 'declare_candidacy', officeId: 'legislator' });
+    expect(rejections(sim.step()).join()).toMatch(/filie-se/);
+    sim.enqueue({ type: 'agenda.do', actionId: 'join_party', partyId: 'BRA.pt' });
+    sim.enqueue({ type: 'agenda.do', actionId: 'declare_candidacy', officeId: 'legislator' });
     sim.step();
+    expect(me.partyId).toBe('BRA.pt');
     expect(world.player!.candidacies).toHaveLength(1);
     const until = world.countries.BRA!.elections.find((e) => e.id === 'lower')!.nextTurn + 12;
     let result: Record<string, unknown> | undefined;

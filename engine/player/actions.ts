@@ -14,7 +14,12 @@ import { adjustRelation, getRelation } from '../social/relations.ts';
 import { effectiveHolder, fallbackRole, installHolder, seatKey, vacateSeat } from '../offices/seats.ts';
 import type { Character, PlayerState } from '../state/types.ts';
 import type { SystemContext } from '../sim/pipeline.ts';
-import { blocksFor, checkAction, playerCharacter, type AgendaInput } from './agenda.ts';
+import { blocksFor, checkAction, playerCampaign, playerCharacter, type AgendaInput } from './agenda.ts';
+import { foundParty, joinParty } from '../elections/parties.ts';
+import { executiveOfficeForCycle } from '../elections/campaign.ts';
+import { expectedPartyShares } from '../elections/run.ts';
+import { ideologyDistance } from '../elections/vote.ts';
+import { ranking } from '../elections/systems.ts';
 
 interface ActionRun {
   ctx: SystemContext;
@@ -152,15 +157,109 @@ const HANDLERS: Record<AgendaActionId, Handler> = {
     const office = r.ctx.registry.offices.get(r.input.officeId!)!;
     r.p.candidacies.push({ officeId: office.id, sinceTurn: r.ctx.turn });
     bump(r.me, 'notoriety', 2);
+    // Campanha ao Executivo já em curso: o líder do partido (ou partido sem nome) assume a cabeça de chapa.
+    let note = '';
+    const w = r.ctx.world;
+    const def = r.ctx.registry.countryById.get(r.me.countryId)!;
+    for (const camp of w.countries[r.me.countryId]!.campaigns) {
+      if (executiveOfficeForCycle(def, camp.cycle) !== office.id || !r.me.partyId) continue;
+      const cur = camp.nominees[r.me.partyId];
+      const party = w.parties[r.me.partyId]!;
+      if (!cur || party.leaderId === r.me.id) { camp.nominees[r.me.partyId] = r.me.id; note = '; você é o(a) candidato(a) do partido nesta campanha'; }
+      else note = `; nesta campanha o partido já tem candidato(a): ${displayName(w.characters[cur]!)}`;
+    }
+    if (note) r.ctx.emit({ type: 'player.nominee', countryId: r.me.countryId, salience: 0.5, data: { characterId: r.me.id, officeId: office.id, note } });
     r.ctx.emit({ type: 'player.candidacy', countryId: r.me.countryId, salience: 0.6, data: { characterId: r.me.id, officeId: office.id } });
-    return `candidatura a ${office.name} registrada`;
+    return `candidatura a ${office.name} registrada${note}`;
   },
   campaign(r) {
     const skill = (r.me.attributes.charisma + r.me.attributes.oratory) / 100;
     bump(r.me, 'popularity', P(r, 'popularity') * skill);
     bump(r.me, 'notoriety', P(r, 'notoriety'));
     bump(r.me, 'stress', P(r, 'stress'));
-    return `campanha nas ruas (+${(P(r, 'popularity') * skill).toFixed(1)} de popularidade)`;
+    // Embalo para o partido nas campanhas em curso no país.
+    let push = '';
+    if (r.me.partyId) {
+      for (const camp of r.ctx.world.countries[r.me.countryId]!.campaigns) {
+        const m = P(r, 'momentum') * skill * (camp.nominees[r.me.partyId] === r.me.id ? 2 : 1);
+        camp.momentum[r.me.partyId] = round((camp.momentum[r.me.partyId] ?? 0) + m, 4);
+        push = '; embalo para o partido';
+      }
+    }
+    return `campanha nas ruas (+${(P(r, 'popularity') * skill).toFixed(1)} de popularidade)${push}`;
+  },
+  join_party(r) {
+    const w = r.ctx.world;
+    const to = w.parties[r.input.partyId!]!;
+    const from = r.me.partyId ? w.parties[r.me.partyId] : undefined;
+    if (from) {
+      const fl = from.leaderId ? w.characters[from.leaderId] : undefined;
+      if (fl?.alive && fl.id !== r.me.id) adjustRelation(r.ctx.registry, fl, r.me.id, { opinion: -P(r, 'grudge'), grudge: P(r, 'grudge') });
+      bump(r.me, 'popularity', P(r, 'switchPopularity'));
+    }
+    joinParty(w, r.me, to.id);
+    const leader = to.leaderId ? w.characters[to.leaderId] : undefined;
+    if (leader?.alive && leader.id !== r.me.id) mutual(r, leader, P(r, 'opinion'));
+    r.ctx.emit({ type: from ? 'party.switched' : 'party.joined', countryId: r.me.countryId, salience: 0.45, data: { characterId: r.me.id, name: displayName(r.me), from: from?.id ?? null, to: to.id, party: to.short } });
+    return from ? `trocou o ${from.short} pelo ${to.short}` : `filiado(a) ao ${to.name} (${to.short})`;
+  },
+  leave_party(r) {
+    const w = r.ctx.world;
+    const from = w.parties[r.me.partyId!]!;
+    const fl = from.leaderId ? w.characters[from.leaderId] : undefined;
+    if (fl?.alive && fl.id !== r.me.id) adjustRelation(r.ctx.registry, fl, r.me.id, { opinion: -P(r, 'grudge'), grudge: P(r, 'grudge') });
+    bump(r.me, 'popularity', P(r, 'popularity'));
+    joinParty(w, r.me, null);
+    // Sem legenda, candidaturas caem.
+    r.p.candidacies = [];
+    for (const camp of w.countries[r.me.countryId]!.campaigns) if (camp.nominees[from.id] === r.me.id) delete camp.nominees[from.id];
+    r.ctx.emit({ type: 'party.left', countryId: r.me.countryId, salience: 0.4, data: { characterId: r.me.id, name: displayName(r.me), from: from.id, party: from.short } });
+    return `deixou o ${from.short}`;
+  },
+  found_party(r) {
+    const fb = r.ctx.registry.balance.elections.parties.found;
+    r.me.wealth = round(r.me.wealth - fb.wealthK * 0.5, 1);
+    const old = r.me.partyId ? r.ctx.world.parties[r.me.partyId] : undefined;
+    if (old) {
+      const fl = old.leaderId ? r.ctx.world.characters[old.leaderId] : undefined;
+      if (fl?.alive && fl.id !== r.me.id) adjustRelation(r.ctx.registry, fl, r.me.id, { opinion: -15, grudge: 15 });
+    }
+    const p = foundParty(r.ctx.world, r.ctx.registry, r.me, r.input.name!, r.ctx.turn);
+    bump(r.me, 'notoriety', P(r, 'notoriety'));
+    r.ctx.emit({ type: 'party.founded', countryId: r.me.countryId, salience: 0.6, data: { characterId: r.me.id, name: displayName(r.me), partyId: p.id, party: p.short, partyName: p.name } });
+    return `fundou o ${p.name} (${p.short})`;
+  },
+  negotiate_alliance(r) {
+    const w = r.ctx.world;
+    const b = r.ctx.registry.balance.elections;
+    const target = w.parties[r.input.partyId!]!;
+    const mine = w.parties[r.me.partyId!]!;
+    const camp = playerCampaign(w, r.me)!;
+    const leader = target.leaderId ? w.characters[target.leaderId] : undefined;
+    const exp = expectedPartyShares(w, r.ctx.registry, w.countries[r.me.countryId]!);
+    const order = ranking(exp);
+    const owed = leader ? Object.values(w.favors).filter((f) => f.status === 'open' && f.creditorId === r.me.id && f.debtorId === leader.id).length : 0;
+    let chance = P(r, 'base') + (r.me.attributes.articulation - 50) * (r.def.params.articulation ?? 0)
+      - (r.def.params.distance ?? 0) * ideologyDistance(b, mine.ideology, target.ideology)
+      + owed * (r.def.params.favorBonus ?? 0) + (leader ? getRelation(leader, r.me.id).opinion / 400 : 0);
+    // Quem lidera ou está em segundo não desiste.
+    if (order.slice(0, 2).includes(target.id)) chance -= 0.5;
+    if ((exp[target.id] ?? 0) < (exp[mine.id] ?? 0)) chance += 0.15;
+    chance = clamp(chance, 0.02, 0.9);
+    if (!r.rng.chance(chance)) {
+      if (leader?.alive) mutual(r, leader, 2);
+      return `o ${target.short} recusou o apoio (chance era ${(chance * 100).toFixed(0)}%)`;
+    }
+    camp.alliances[target.id] = mine.id;
+    if (leader?.alive) createFavor(w, r.ctx.registry, r.ctx.turn, { creditorId: leader.id, debtorId: r.me.id, weight: 'large', origin: { type: 'aliança eleitoral', description: `apoio do ${target.short} na eleição` }, visibility: 'public' });
+    r.ctx.emit({ type: 'campaign.withdrawal', countryId: r.me.countryId, salience: 0.55, data: { partyId: target.id, to: mine.id, party: target.short, toParty: mine.short, byPlayer: true } });
+    return `o ${target.short} retirou a candidatura e apoia você${leader ? `; você deve um favor grande a ${displayName(leader)}` : ''}`;
+  },
+  debate_prep(r) {
+    const camp = playerCampaign(r.ctx.world, r.me)!;
+    camp.playerDebateStance = 'preparado';
+    bump(r.me, 'stress', P(r, 'stress'));
+    return 'equipe de debate a postos (vantagem no próximo debate)';
   },
   build_support(r) {
     const people = sample(r.rng, peopleHere(r, ['legislator', 'party_leader', 'governor']), Math.round(P(r, 'people', 1)) || 1);

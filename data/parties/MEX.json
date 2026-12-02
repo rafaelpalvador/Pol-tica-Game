@@ -1,0 +1,73 @@
+{
+  "countryId": "MEX",
+  "note": "Partidos reais (dados públicos). share = votação aproximada na última eleição nacional, só para calibrar o ponto de partida.",
+  "leaderSelection": "convention",
+  "parties": [
+    {
+      "id": "morena",
+      "name": "Movimento Regeneração Nacional",
+      "short": "Morena",
+      "ideology": {
+        "economic": -0.5,
+        "social": 0.0,
+        "national": 0.3
+      },
+      "share": 0.42
+    },
+    {
+      "id": "pan",
+      "name": "Partido Ação Nacional",
+      "short": "PAN",
+      "ideology": {
+        "economic": 0.5,
+        "social": 0.5,
+        "national": 0.1
+      },
+      "share": 0.17
+    },
+    {
+      "id": "pri",
+      "name": "Partido Revolucionário Institucional",
+      "short": "PRI",
+      "ideology": {
+        "economic": 0.1,
+        "social": 0.2,
+        "national": 0.2
+      },
+      "share": 0.11
+    },
+    {
+      "id": "mc",
+      "name": "Movimento Cidadão",
+      "short": "MC",
+      "ideology": {
+        "economic": 0.0,
+        "social": -0.4,
+        "national": -0.2
+      },
+      "share": 0.11
+    },
+    {
+      "id": "pvem",
+      "name": "Partido Verde Ecologista",
+      "short": "PVEM",
+      "ideology": {
+        "economic": 0.0,
+        "social": 0.1,
+        "national": 0.1
+      },
+      "share": 0.09
+    },
+    {
+      "id": "pt_mx",
+      "name": "Partido do Trabalho",
+      "short": "PT",
+      "ideology": {
+        "economic": -0.6,
+        "social": 0.0,
+        "national": 0.3
+      },
+      "share": 0.06
+    }
+  ]
+}

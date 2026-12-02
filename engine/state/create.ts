@@ -3,6 +3,7 @@ import { deriveRng } from '../core/rng.ts';
 import { dateToTurn } from '../core/time.ts';
 import { populateInitialCast, type CastOptions } from '../social/cast.ts';
 import { initializeOffices } from '../offices/init.ts';
+import { initializeParties } from '../elections/parties.ts';
 import { createPlayer, type PlayerSpecInput } from '../player/create.ts';
 import type { Registry } from '../data/registry.ts';
 import type { CountryDef } from '../schema/country.ts';
@@ -74,6 +75,13 @@ export function createCountryState(def: CountryDef, registry: Registry, seed: st
     },
     elections: initialElections(def, registry),
     zeitgeist: initialZeitgeist(def, registry, seed),
+    electorate: { economic: 0, social: 0, national: 0 },
+    partyIds: [],
+    chambers: { lower: null, upper: null },
+    government: { partyIds: [], majority: false },
+    polls: [],
+    results: [],
+    campaigns: [],
   };
 }
 
@@ -101,9 +109,12 @@ export function createWorld(registry: Registry, options: CreateWorldOptions = {}
     playerId: null,
     offices: {},
     player: null,
+    parties: {},
+    nextPartySeq: 0,
   };
   populateInitialCast(world, registry, options);
   initializeOffices(world, registry);
+  initializeParties(world, registry);
   if (options.player) createPlayer(world, registry, options.player, world.turn, deriveRng(seed, 'player.create'));
   return world;
 }

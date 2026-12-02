@@ -130,7 +130,7 @@
     {
       "id": "declare_candidacy",
       "name": "Lançar candidatura",
-      "description": "Registra candidatura ao próximo pleito para um cargo eletivo.",
+      "description": "Registra candidatura ao próximo pleito para um cargo eletivo. Onde há partidos, exige filiação.",
       "blocks": 1,
       "minTier": 0,
       "target": "office",
@@ -141,7 +141,7 @@
     {
       "id": "campaign",
       "name": "Campanha",
-      "description": "Corpo a corpo com o eleitorado (só com candidatura registrada).",
+      "description": "Corpo a corpo com o eleitorado (só com candidatura registrada). Dá embalo ao seu partido na campanha em curso.",
       "blocks": 2,
       "minTier": 0,
       "target": "none",
@@ -150,7 +150,8 @@
       "params": {
         "popularity": 2.5,
         "notoriety": 1.2,
-        "stress": 5
+        "stress": 5,
+        "momentum": 0.04
       }
     },
     {
@@ -295,6 +296,77 @@
       "delegable": false,
       "params": {
         "opinion": 10
+      }
+    },
+    {
+      "id": "join_party",
+      "name": "Filiar-se a um partido",
+      "description": "Entra num partido. Trocar de legenda custa popularidade e irrita a liderança antiga.",
+      "blocks": 1,
+      "minTier": 0,
+      "target": "party",
+      "place": "base",
+      "delegable": false,
+      "params": {
+        "opinion": 8,
+        "switchPopularity": -3,
+        "grudge": 15
+      }
+    },
+    {
+      "id": "leave_party",
+      "name": "Desfiliar-se",
+      "description": "Deixa o partido atual (sem legenda, não há candidatura).",
+      "blocks": 1,
+      "minTier": 0,
+      "target": "none",
+      "place": "base",
+      "delegable": false,
+      "params": {
+        "grudge": 10,
+        "popularity": -1
+      }
+    },
+    {
+      "id": "found_party",
+      "name": "Fundar um partido",
+      "description": "Cria uma legenda própria, com a sua ideologia, e você na liderança. Exige notoriedade e dinheiro; a marca começa fraca.",
+      "blocks": 3,
+      "minTier": 1,
+      "target": "none",
+      "place": "capital",
+      "delegable": false,
+      "params": {
+        "notoriety": 3
+      }
+    },
+    {
+      "id": "negotiate_alliance",
+      "name": "Negociar aliança",
+      "description": "Pede a um partido que retire seu candidato e apoie o seu. Se aceitar, você fica devendo um favor grande ao líder dele.",
+      "blocks": 2,
+      "minTier": 0,
+      "target": "party",
+      "place": "capital",
+      "delegable": true,
+      "params": {
+        "base": 0.35,
+        "articulation": 0.006,
+        "distance": 0.8,
+        "favorBonus": 0.15
+      }
+    },
+    {
+      "id": "debate_prep",
+      "name": "Preparar debate",
+      "description": "Ensaios, dossiês e mídia training para o próximo debate da sua campanha.",
+      "blocks": 1,
+      "minTier": 0,
+      "target": "none",
+      "place": "base",
+      "delegable": false,
+      "params": {
+        "stress": 3
       }
     }
   ]

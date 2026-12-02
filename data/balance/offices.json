@@ -20,7 +20,8 @@
     "notorietyWeight": 0.3,
     "favorWeight": 6,
     "noise": 15,
-    "candidacyBonus": 10
+    "candidacyBonus": 10,
+    "governmentPartyWeight": 14
   },
   "cabinet": {
     "keepBase": 0.45,
@@ -30,5 +31,8 @@
   },
   "reappointBase": 0.55,
   "reappointIndependenceWeight": 0.3,
-  "performance": { "start": 50, "driftHalfLifeWeeks": 26 }
+  "performance": {
+    "start": 50,
+    "driftHalfLifeWeeks": 26
+  }
 }

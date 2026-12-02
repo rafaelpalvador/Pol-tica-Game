@@ -8,6 +8,8 @@ import { commandsSystem } from './commands.ts';
 import { officePerformanceSystem, officeSystem } from '../../offices/system.ts';
 import { playerCardsSystem, playerCycleSystem } from '../../player/cards.ts';
 import { demographySystem } from './demography.ts';
+import { campaignSystem } from '../../elections/campaign.ts';
+import { partyLifeSystem } from '../../elections/parties.ts';
 import { lagQueueSystem } from './lagQueue.ts';
 import { provisionalMacroSystem } from './provisionalMacro.ts';
 
@@ -27,11 +29,15 @@ export function defaultSystems(): SimSystem[] {
     favorMaintenanceSystem,
     lifeSystem,
     graveyardSystem,
+    // M4 — campanha e pesquisas (antes dos cargos: a eleição do turno usa o embalo)
+    campaignSystem,
     // M3 — cargos, carreira e jogador
     officeSystem,
     officePerformanceSystem,
     playerCardsSystem,
     playerCycleSystem,
+    // M4 — vida partidária
+    partyLifeSystem,
     // núcleo — sempre por último
     bookkeepingSystem,
   ];

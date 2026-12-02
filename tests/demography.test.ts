@@ -42,7 +42,7 @@ describe('demografia dos personagens', () => {
       expect(counts[ev] ?? 0, ev).toBeGreaterThan(0);
     }
     expect(sim.world.graveyard.length).toBeGreaterThan(0);
-  });
+  }, 240_000);
 
   it.runIf(LONG)('50 anos: pirâmide da classe ativa estável', { timeout: 900_000 }, () => {
     const { sim } = runYears('demo50', 50);

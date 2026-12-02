@@ -1,0 +1,62 @@
+{
+  "countryId": "ARG",
+  "note": "Partidos reais (dados públicos). share = votação aproximada na última eleição nacional, só para calibrar o ponto de partida.",
+  "leaderSelection": "primary",
+  "parties": [
+    {
+      "id": "lla",
+      "name": "A Liberdade Avança",
+      "short": "LLA",
+      "ideology": {
+        "economic": 0.9,
+        "social": 0.4,
+        "national": 0.2
+      },
+      "share": 0.38
+    },
+    {
+      "id": "up",
+      "name": "União pela Pátria (peronismo)",
+      "short": "UxP",
+      "ideology": {
+        "economic": -0.5,
+        "social": 0.0,
+        "national": 0.4
+      },
+      "share": 0.33
+    },
+    {
+      "id": "pro",
+      "name": "Proposta Republicana",
+      "short": "PRO",
+      "ideology": {
+        "economic": 0.6,
+        "social": 0.1,
+        "national": -0.1
+      },
+      "share": 0.09
+    },
+    {
+      "id": "ucr",
+      "name": "União Cívica Radical",
+      "short": "UCR",
+      "ideology": {
+        "economic": 0.1,
+        "social": -0.2,
+        "national": -0.1
+      },
+      "share": 0.08
+    },
+    {
+      "id": "fit",
+      "name": "Frente de Esquerda",
+      "short": "FIT",
+      "ideology": {
+        "economic": -0.9,
+        "social": -0.6,
+        "national": 0.0
+      },
+      "share": 0.04
+    }
+  ]
+}

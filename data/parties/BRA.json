@@ -1,0 +1,134 @@
+{
+  "countryId": "BRA",
+  "note": "Partidos reais (dados públicos). share = votação aproximada na última eleição nacional, só para calibrar o ponto de partida.",
+  "leaderSelection": "convention",
+  "parties": [
+    {
+      "id": "pt",
+      "name": "Partido dos Trabalhadores",
+      "short": "PT",
+      "ideology": {
+        "economic": -0.6,
+        "social": -0.4,
+        "national": 0.1
+      },
+      "share": 0.22,
+      "factions": [
+        {
+          "id": "lula",
+          "name": "Construindo um Novo Brasil",
+          "weight": 0.55
+        },
+        {
+          "id": "esquerda",
+          "name": "Esquerda petista",
+          "weight": 0.25
+        },
+        {
+          "id": "pragmatica",
+          "name": "Pragmáticos",
+          "weight": 0.2
+        }
+      ]
+    },
+    {
+      "id": "pl",
+      "name": "Partido Liberal",
+      "short": "PL",
+      "ideology": {
+        "economic": 0.5,
+        "social": 0.7,
+        "national": 0.5
+      },
+      "share": 0.2
+    },
+    {
+      "id": "uniao",
+      "name": "União Brasil",
+      "short": "UNIÃO",
+      "ideology": {
+        "economic": 0.4,
+        "social": 0.3,
+        "national": 0.2
+      },
+      "share": 0.1
+    },
+    {
+      "id": "psd",
+      "name": "Partido Social Democrático",
+      "short": "PSD",
+      "ideology": {
+        "economic": 0.2,
+        "social": 0.2,
+        "national": 0.1
+      },
+      "share": 0.1
+    },
+    {
+      "id": "pp",
+      "name": "Progressistas",
+      "short": "PP",
+      "ideology": {
+        "economic": 0.4,
+        "social": 0.4,
+        "national": 0.2
+      },
+      "share": 0.09
+    },
+    {
+      "id": "mdb",
+      "name": "Movimento Democrático Brasileiro",
+      "short": "MDB",
+      "ideology": {
+        "economic": 0.1,
+        "social": 0.1,
+        "national": 0.0
+      },
+      "share": 0.09
+    },
+    {
+      "id": "republicanos",
+      "name": "Republicanos",
+      "short": "REP",
+      "ideology": {
+        "economic": 0.3,
+        "social": 0.7,
+        "national": 0.3
+      },
+      "share": 0.08
+    },
+    {
+      "id": "psb",
+      "name": "Partido Socialista Brasileiro",
+      "short": "PSB",
+      "ideology": {
+        "economic": -0.3,
+        "social": -0.2,
+        "national": 0.0
+      },
+      "share": 0.05
+    },
+    {
+      "id": "psol",
+      "name": "Partido Socialismo e Liberdade",
+      "short": "PSOL",
+      "ideology": {
+        "economic": -0.8,
+        "social": -0.8,
+        "national": -0.1
+      },
+      "share": 0.04
+    },
+    {
+      "id": "psdb",
+      "name": "Partido da Social Democracia Brasileira",
+      "short": "PSDB",
+      "ideology": {
+        "economic": 0.3,
+        "social": -0.1,
+        "national": -0.1
+      },
+      "share": 0.03
+    }
+  ]
+}

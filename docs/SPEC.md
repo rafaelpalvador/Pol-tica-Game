@@ -379,6 +379,8 @@ v(pop, cand) = a1·proximidade_ideologica + a2·Δrenda_real_12m(pop) · incumb�
 ```
 → softmax por região → agregação conforme o sistema eleitoral. Comparecimento depende de mobilização e obrigatoriedade.
 
+> **Implementação provisória (M4, até o M6):** sem Pops ainda, o eleitorado de cada país é dividido em segmentos região × renda (baixa/média/alta), com ideologia derivada do eleitorado nacional, da inclinação da região e da classe. Cada partido tem uma *marca* (intercepto) calibrada no início para que a votação esperada reproduza os dados; a economia (crescimento e desemprego vs. potencial) pesa para quem governa; a imagem do líder entra centrada num político típico; o embalo de campanha decai semanalmente. a5 (mídia) e a7 (promessas) entram no M9/M11. Quando os Pops chegarem (M6), os segmentos são trocados por eles sem mudar a interface `partyVotesByRegion`.
+
 ### 12.4 Campanha (herdada do v1.3)
 Coligações com conta para a posse, mapa de redutos/pêndulos/base adversária, debate com munição, fato novo na reta final, voto útil negociado, lista proporcional com rival do próprio partido.
 

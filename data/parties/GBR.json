@@ -1,0 +1,97 @@
+{
+  "countryId": "GBR",
+  "note": "Partidos reais (dados públicos). share = votação aproximada na última eleição nacional, só para calibrar o ponto de partida.",
+  "leaderSelection": "members",
+  "parties": [
+    {
+      "id": "lab",
+      "name": "Partido Trabalhista",
+      "short": "Lab",
+      "ideology": {
+        "economic": -0.3,
+        "social": -0.3,
+        "national": -0.2
+      },
+      "share": 0.34,
+      "factions": [
+        {
+          "id": "starmerite",
+          "name": "Centro-esquerda",
+          "weight": 0.65
+        },
+        {
+          "id": "socialist",
+          "name": "Campanha Socialista",
+          "weight": 0.35
+        }
+      ]
+    },
+    {
+      "id": "con",
+      "name": "Partido Conservador",
+      "short": "Con",
+      "ideology": {
+        "economic": 0.5,
+        "social": 0.3,
+        "national": 0.3
+      },
+      "share": 0.24,
+      "factions": [
+        {
+          "id": "one_nation",
+          "name": "Uma Nação",
+          "weight": 0.4
+        },
+        {
+          "id": "brexiteers",
+          "name": "Linha-dura",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "reform",
+      "name": "Reform UK",
+      "short": "Ref",
+      "ideology": {
+        "economic": 0.6,
+        "social": 0.6,
+        "national": 0.9
+      },
+      "share": 0.14
+    },
+    {
+      "id": "libdem",
+      "name": "Liberais Democratas",
+      "short": "LD",
+      "ideology": {
+        "economic": 0.0,
+        "social": -0.5,
+        "national": -0.6
+      },
+      "share": 0.12
+    },
+    {
+      "id": "green",
+      "name": "Partido Verde",
+      "short": "Grn",
+      "ideology": {
+        "economic": -0.7,
+        "social": -0.7,
+        "national": -0.4
+      },
+      "share": 0.07
+    },
+    {
+      "id": "snp",
+      "name": "Partido Nacional Escocês",
+      "short": "SNP",
+      "ideology": {
+        "economic": -0.3,
+        "social": -0.4,
+        "national": -0.3
+      },
+      "share": 0.03
+    }
+  ]
+}

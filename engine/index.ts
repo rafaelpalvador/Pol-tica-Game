@@ -41,4 +41,10 @@ export { AgendaInput, checkAction, agendaOverview, blocksFor, travelCost, appoin
 export { delegationOdds, executeAgenda, type DelegationOutcome } from './player/actions.ts';
 export { resolveCard, optionCost } from './player/cards.ts';
 export { GameSession, isRelevantToPlayer, type AdvanceResult, type StopReason, type Scene } from './session/session.ts';
-export { worldSummary, countryList, countryView, characterView, playerDesk, recentEvents, seatView, personRef, dateOf } from './query/views.ts';
+export { worldSummary, countryList, countryView, characterView, playerDesk, recentEvents, seatView, personRef, dateOf, politicsView } from './query/views.ts';
+// M4 — partidos e eleições
+export * as electoral from './elections/systems.ts';
+export { segmentsOf, partyVotesByRegion, nationalShares, candidateVotesByRegion, personalAppeal, economicMood } from './elections/vote.ts';
+export { partiesOf, foundParty, joinParty, bestPartyFor, partyLifeSystem } from './elections/parties.ts';
+export { holdElection, expectedPartyShares, isPopularCycle } from './elections/run.ts';
+export { campaignSystem, raceView, executiveOfficeForCycle } from './elections/campaign.ts';

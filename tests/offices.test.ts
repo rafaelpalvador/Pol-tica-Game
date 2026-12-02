@@ -124,7 +124,8 @@ describe('cargos: 20 anos de mundo', () => {
     expect(checkInvariants(w, reg)).toEqual([]);
     for (const k of ['office.elected', 'office.inaugurated', 'office.renewed', 'office.government_formed', 'office.interim']) expect(counts[k] ?? 0, k).toBeGreaterThan(0);
     const seats = Object.values(w.offices);
-    const vacantLong = seats.filter((s) => !s.holderId && !s.actingId && !s.electId && s.officeId !== 'vice_president');
+    // Vagas abertas depois do sistema de cargos no último turno são providas no turno seguinte.
+    const vacantLong = seats.filter((s) => !s.holderId && !s.actingId && !s.electId && s.officeId !== 'vice_president' && (s.vacantSinceTurn ?? 0) < w.turn - 1);
     expect(vacantLong).toEqual([]);
   }, 300_000);
 });

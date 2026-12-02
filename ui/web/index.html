@@ -187,6 +187,8 @@ fetch('roadmap.json').then((r) => r.json()).then((data) => {
 
 /* ---------- motor ---------- */
 const PT = {
+  cycle: { executive: 'presidencial', headOfState: 'chefe de Estado', lower: 'câmara baixa', upper: 'câmara alta' },
+  system: { plurality: 'distrital (maioria simples)', two_round: 'dois turnos', instant_runoff: 'voto preferencial', electoral_college: 'colégio eleitoral', open_list_pr: 'lista aberta', closed_list_pr: 'lista fechada', mixed_member_proportional: 'misto compensatório', parallel_mixed: 'misto paralelo', plurality_staggered: 'distrital renovação parcial', indirect: 'indireta', party_selectorate: 'seletorado partidário', appointed: 'nomeação' },
   attr: { oratory: 'Oratória', articulation: 'Articulação', management: 'Gestão', emotionalIntelligence: 'Int. emocional', coldness: 'Frieza', intellect: 'Intelecto', charisma: 'Carisma' },
   mode: { scene: 'Cena', week: 'Semana', month: 'Mês', leap: 'Salto' },
   card: { invitation: 'Convite', family_demand: 'Família', press_question: 'Imprensa', favor_request: 'Pedido de favor', graduation: 'Formatura' },
@@ -250,9 +252,62 @@ function evText(e) {
     case 'player.election_result': return d.won ? `Você venceu a eleição para ${office}!` : `Você perdeu a eleição para ${office}.`;
     case 'player.candidacy': return `Candidatura registrada: ${office}`;
     case 'card.created': return `Novo cartão: ${PT.card[d.kind] ?? d.kind}`;
+    case 'election.result': return `${cn}: resultado ${PT.cycle[d.cycle] ?? d.cycle}${d.winner ? ` — vence ${d.winner}` : ''}${d.seats ? ` — ${Object.entries(d.seats).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, n]) => `${partyShort(k)} ${n}`).join(', ')}` : ''}`;
+    case 'election.government_formed': return `${cn}: governo ${d.partyIds.map(partyShort).join(' + ')}${d.majority ? '' : ' (minoria)'} com ${d.name} à frente`;
+    case 'campaign.started': return `${cn}: começa a campanha ${PT.cycle[d.cycle] ?? d.cycle}${d.nominees ? ` — ${d.nominees}` : ''}`;
+    case 'campaign.debate': return `${cn}: debate — ${d.winner} se saiu melhor que ${d.loser}`;
+    case 'campaign.late_event': return `${cn}: fato novo na reta final (${d.what}) mexe com o ${d.party}`;
+    case 'campaign.withdrawal': return `${cn}: ${d.party} retira candidatura e apoia ${d.toParty}`;
+    case 'campaign.alliance_debt': return `${cn}: aliança eleitoral deixa uma dívida de favor`;
+    case 'party.leader_changed': return `${cn}: ${d.name} assume a liderança do ${partyShort(d.partyId)}`;
+    case 'party.joined': return `${d.name} filia-se ao ${d.party}`;
+    case 'party.switched': return `${cn}: ${d.name ?? who} troca de partido${d.party ? ` (agora ${d.party})` : ''}`;
+    case 'party.left': return `${d.name} deixa o ${d.party}`;
+    case 'party.founded': return `${cn}: ${d.name} funda o ${d.partyName} (${d.party})`;
+    case 'player.nominee': return `Campanha: ${d.note.replace(/^; /, '')}`;
     case 'card.auto_resolved': return `Ordem permanente respondeu um cartão (${PT.card[d.kind] ?? d.kind})`;
     default: return `${cn ? cn + ': ' : ''}${e.type}`;
   }
+}
+function partyShort(id) { return sim?.world.parties[id]?.short ?? id; }
+/* ---------- partidos, câmaras, pesquisas ---------- */
+function partyColor(p) {
+  const i = p.ideology ?? sim.world.parties[p.id ?? p.partyId]?.ideology ?? { economic: 0, national: 0 };
+  if (i.national > 0.6) return '#3d2f5c';
+  const e = Math.max(-1, Math.min(1, i.economic));
+  return e < -0.35 ? '#b3261e' : e < -0.1 ? '#d9534f' : e < 0.15 ? '#c98f1a' : e < 0.45 ? '#2f6fb0' : '#1d3f73';
+}
+function hemicycle(ch) {
+  const total = ch.total, rows = Math.max(3, Math.min(12, Math.round(Math.sqrt(total / 4))));
+  const pts = [];
+  const radii = Array.from({ length: rows }, (_, r) => 40 + (r * 55) / Math.max(1, rows - 1));
+  const len = radii.reduce((a, r) => a + r, 0);
+  radii.forEach((r) => { const n = Math.max(1, Math.round((total * r) / len)); for (let k = 0; k < n; k++) { const a = Math.PI - (Math.PI * (k + 0.5)) / n; pts.push({ x: 100 + r * Math.cos(a), y: 104 - r * Math.sin(a), a }); } });
+  pts.sort((p, q) => q.a - p.a);
+  const order = [...ch.seats].sort((a, b) => partyPos(a.partyId) - partyPos(b.partyId));
+  const colors = []; for (const x of order) for (let k = 0; k < x.seats; k++) colors.push({ c: partyColor(x), gov: x.inGovernment });
+  const dot = Math.max(1.4, Math.min(4, 90 / Math.sqrt(total) / 2.2));
+  return `<svg viewBox="0 0 200 110" role="img" aria-label="Composição: ${esc(ch.seats.map((x) => `${x.short} ${x.seats}`).join(', '))}" style="width:100%;max-width:360px;display:block">${pts.slice(0, colors.length).map((p, i) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${dot.toFixed(2)}" fill="${colors[i].c}" ${colors[i].gov ? '' : 'fill-opacity="0.45"'}/>`).join('')}<text x="100" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">${total}</text></svg>`;
+}
+function partyPos(id) { const i = sim.world.parties[id]?.ideology; return i ? i.economic + 0.5 * i.social + 0.3 * i.national : 0; }
+function bars(shares, label, margin) {
+  const rows = Object.entries(shares).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  return `<table class="small"><tbody>${rows.map(([k, v]) => `<tr><td style="width:40%">${esc(label(k))}</td><td><div class="meter" style="height:10px"><b style="width:${Math.min(100, v * 100 / Math.max(0.01, rows[0][1]))}%;background:${partyColor({ id: k })}"></b></div></td><td style="text-align:right;width:56px">${(v * 100).toFixed(1)}%</td></tr>`).join('')}</tbody></table>${margin ? `<p class="small muted" style="margin:2px 0 0">Margem de erro ±${(margin * 100).toFixed(1)} p.p.</p>` : ''}`;
+}
+function politicsHtml(pv, compact) {
+  if (!pv || !pv.parties.length) return '<p class="small muted">Sem partidos neste regime.</p>';
+  const pl = (k) => pv.parties.find((x) => x.id === k)?.short ?? k;
+  const ch = pv.chambers.lower;
+  let h = `<p class="small" style="margin:0 0 6px"><strong>Governo:</strong> ${esc(pv.government.parties.map((x) => x.short).join(' + ') || '—')} ${pv.government.majority ? '<span class="pill">maioria</span>' : '<span class="pill">minoria</span>'}</p>`;
+  if (ch) h += hemicycle(ch) + `<p class="small muted" style="margin:2px 0 8px">${esc(ch.seats.map((x) => `${x.short} ${x.seats}`).join(' · '))} — cores cheias: base do governo (${ch.governmentSeats})</p>`;
+  for (const c of pv.campaigns) h += `<p class="small" style="margin:6px 0 2px"><strong>Campanha ${esc(PT.cycle[c.cycle] ?? c.cycle)}</strong> · eleição ${esc(c.election)} (${c.weeksLeft} sem.)${c.nominees.length ? ': ' + esc(c.nominees.map((n) => `${n.person?.name ?? '?'} (${n.short})${n.withdrawnFor ? ' → apoia ' + n.withdrawnFor : ''}`).join(', ')) : ''}</p>`;
+  if (pv.polls.executive) h += `<p class="small" style="margin:8px 0 2px"><strong>Pesquisas · Executivo</strong></p>` + bars(pv.polls.executive.shares, (k) => pv.polls.executive.names[k] ?? k, pv.polls.executive.margin);
+  if (pv.polls.party) h += `<p class="small" style="margin:8px 0 2px"><strong>Pesquisas · partidos</strong></p>` + bars(pv.polls.party.shares, pl, pv.polls.party.margin);
+  if (!compact) {
+    for (const r of pv.results.slice(0, 3)) h += `<p class="small" style="margin:8px 0 2px"><strong>Resultado ${esc(PT.cycle[r.cycle] ?? r.cycle)}</strong> · ${esc(r.date)} · ${esc(PT.system[r.system] ?? r.system)} · comparecimento ${(r.turnout * 100).toFixed(0)}%${r.winner ? ` · vence <strong>${esc(r.winner)}</strong>` : ''}</p>` + bars(r.shares, (k) => r.names[k] ?? k);
+    h += `<div class="scroll"><table class="small"><thead><tr><th>Partido</th><th>Líder</th><th>Voto</th><th>Cadeiras</th></tr></thead><tbody>${pv.parties.map((x) => `<tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${partyColor(x)}"></span> ${esc(x.short)} <span class="muted">${esc(x.name)}</span>${x.isolated ? ' <span class="pill">isolado</span>' : ''}</td><td>${esc(x.leader?.name ?? '—')}</td><td>${(x.lastShare * 100).toFixed(1)}%</td><td>${x.lowerSeats}${x.upperSeats ? ' / ' + x.upperSeats : ''}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+  return h;
 }
 function pullEvents() {
   const me = sim.world.playerId ? sim.world.characters[sim.world.playerId] : null;
@@ -279,6 +334,8 @@ function render() {
     <h3 style="margin-top:16px">Atributos</h3><div class="stats">${Object.entries(me.attributes).map(([k, v]) => `<div><span>${PT.attr[k] ?? k}</span><strong>${v}</strong></div>`).join('')}</div>
     <p class="small muted" style="margin-top:12px">Traços: ${esc(me.traits.map((t) => t.name).join(', ') || '—')}</p>
     ${d.candidacies.length || d.bids.length ? `<p class="small">${d.candidacies.map((c) => `Candidatura: ${esc(reg.offices.get(c.officeId)?.name)}`).join('<br>')}${d.bids.map((b) => `<br>Pleito: ${esc(reg.offices.get(b.officeId)?.name)} até ${esc(b.until)}`).join('')}</p>` : ''}
+    <p class="small" style="margin-bottom:4px"><strong>Partido:</strong> ${d.party ? `${esc(d.party.name)} (${esc(d.party.short)})${d.party.iAmLeader ? ' · você lidera' : d.party.leader ? ` · líder: ${esc(d.party.leader.name)}` : ''}` : 'sem filiação'}</p>
+    ${d.myCampaign ? `<p class="small" style="margin-top:0"><strong>Sua campanha:</strong> eleição em ${esc(d.myCampaign.election)} (${d.myCampaign.weeksLeft} sem.) · debate ${d.myCampaign.debatePrepared ? 'preparado' : 'sem preparo'} · rivais: ${esc(d.myCampaign.rivals.map((r) => `${r.person?.name ?? '?'} (${r.short})`).join(', '))}</p>` : ''}
     <p class="small muted">Carreira: ${esc(me.career.map((c) => c.role).join(' → '))}</p>`;
   const a = d.agenda, queued = queue.reduce((s, q) => s + q.cost, 0), left = a.blocksLeft - queued;
   $('g-agenda').innerHTML = `<p style="margin:0"><strong>${left}</strong> de ${a.blocksTotal} blocos livres até ${esc(a.cycleEnds)}${a.delegation.chiefOfStaff ? ` · chefe de gabinete: ${esc(a.delegation.chiefOfStaff.name)} (${a.delegation.used}/${a.delegation.capacity} delegações)` : ''}</p>
@@ -292,7 +349,8 @@ function render() {
   $('g-pauses').innerHTML = cats.map((c) => `<label class="row" style="margin:0;color:var(--ink)"><input type="checkbox" style="width:20px;min-height:20px" data-pause="${esc(c)}" ${d.autoPause.includes(c) ? 'checked' : ''}> ${esc(PT.pause[c] ?? c)}</label>`).join('');
   const cv = M.countryView(sim.world, reg, me.countryId);
   $('g-country').innerHTML = `<p class="small" style="margin:0">${esc(cv.regime)}</p><p class="small muted">Próximos pleitos: ${esc(cv.elections.map((e) => `${e.id} ${e.next}`).join(' · ') || '—')}</p>` +
-    cv.seats.filter((s) => ['head_of_state', 'head_of_government', 'vice_president', 'central_banker'].includes(s.officeId)).map((s) => `<div class="small"><strong>${esc(s.title)}:</strong> ${esc(s.holder?.name ?? s.acting?.name ?? 'vago')}</div>`).join('');
+    cv.seats.filter((s) => ['head_of_state', 'head_of_government', 'vice_president', 'central_banker'].includes(s.officeId)).map((s) => `<div class="small"><strong>${esc(s.title)}:</strong> ${esc(s.holder?.name ?? s.acting?.name ?? 'vago')}${s.holder?.party ? ` <span class="muted">(${esc(s.holder.party)})</span>` : ''}</div>`).join('') +
+    `<div style="margin-top:10px">${politicsHtml(cv.politics, true)}</div>`;
   $('g-feed').innerHTML = feed.length ? feed.map((f) => `<div class="${f.cls}"><time>${esc(f.date)}</time>${esc(f.text)}</div>`).join('') : '<p class="muted small">Nada ainda. Agende ações e avance o tempo.</p>';
   $('g-people').innerHTML = `<table><thead><tr><th>Pessoa</th><th>Papel</th><th>Opinião sobre você</th></tr></thead><tbody>${d.people.map((p) => `<tr><td>${esc(p.name)} <span class="muted small">${p.age}</span></td><td>${esc(p.roleName)}</td><td>${p.opinionOfMe}</td></tr>`).join('')}</tbody></table>`;
 }
@@ -313,7 +371,11 @@ function choices(x, d) {
       if (x.id === 'appoint') return [{ key: 'seatId', label: 'Cargo', opts: d.appointable.map((s) => [s.seatId, `${s.title}: ${s.holder?.name ?? 'vago'}`]) }, choices({ target: 'character' }, d)[0]];
       if (x.id === 'dismiss') return [{ key: 'seatId', label: 'Cargo', opts: d.appointable.filter((s) => s.holder).map((s) => [s.seatId, `${s.title}: ${s.holder.name}`]) }];
       return [{ key: 'officeId', label: 'Cargo', opts: d.careerOptions.filter((o) => o.eligible && (x.id === 'declare_candidacy' ? o.popular : !o.popular)).map((o) => [o.officeId, o.name]) }];
-    default: return [];
+    case 'party': {
+      const opts = d.partyOptions.filter((p) => x.id !== 'join_party' || p.id !== d.party?.id).filter((p) => x.id !== 'negotiate_alliance' || (d.myCampaign && d.myCampaign.rivals.some((r) => r.partyId === p.id)));
+      return [{ key: 'partyId', label: 'Partido', opts: opts.map((p) => [p.id, `${p.short} — ${p.name} (${(p.lastShare * 100).toFixed(1)}%)`]) }];
+    }
+    default: return x.id === 'found_party' ? [{ key: 'name', label: 'Nome do partido', text: true, opts: [['', '']] }] : [];
   }
 }
 function schedule(actionId) {
@@ -322,7 +384,7 @@ function schedule(actionId) {
   const canDelegate = x.delegable && d.agenda.delegation.chiefOfStaff;
   if (!fields.length && !canDelegate) return enqueue({ type: 'agenda.do', actionId, delegate: false }, x.name, x.blocks);
   $('pk-title').textContent = x.name;
-  $('pk-body').innerHTML = fields.map((f, i) => `<label for="pk-${i}">${esc(f.label)}</label><select id="pk-${i}">${f.opts.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('')}</select>`).join('') +
+  $('pk-body').innerHTML = fields.map((f, i) => f.text ? `<label for="pk-${i}">${esc(f.label)}</label><input id="pk-${i}" maxlength="60" placeholder="Ex.: Movimento Amanhã">` : `<label for="pk-${i}">${esc(f.label)}</label><select id="pk-${i}">${f.opts.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('')}</select>`).join('') +
     (canDelegate ? `<label class="row" style="color:var(--ink)"><input type="checkbox" id="pk-del" style="width:20px;min-height:20px"> Delegar ao chefe de gabinete (não gasta blocos)</label>` : '');
   $('pk-ok').disabled = fields.some((f) => !f.opts.length);
   const dlg = $('pick');
@@ -330,7 +392,7 @@ function schedule(actionId) {
     if (dlg.returnValue !== 'ok') return;
     const cmd = { type: 'agenda.do', actionId, delegate: !!$('pk-del')?.checked };
     const labels = [];
-    fields.forEach((f, i) => { const s = $('pk-' + i); cmd[f.key] = s.value; labels.push(s.selectedOptions[0]?.textContent ?? ''); });
+    fields.forEach((f, i) => { const s = $('pk-' + i); cmd[f.key] = f.text ? s.value.trim() : s.value; labels.push(f.text ? s.value.trim() : s.selectedOptions[0]?.textContent ?? ''); });
     enqueue(cmd, `${x.name}${labels.length ? ': ' + labels.join(' / ') : ''}${cmd.delegate ? ' (delegada)' : ''}`, cmd.delegate ? 0 : x.blocks);
   };
   dlg.showModal();
@@ -394,7 +456,8 @@ function renderWorld() {
   const shown = v.seats.filter((x) => x.officeId !== 'legislator' || Number(x.seatId.split('.').pop()) < 5);
   $('w-view').innerHTML = `<h3>${esc(v.name)} · ${esc(v.regime)}</h3><p class="small muted">PIB US$ ${Math.round(e.gdpRealUsdBn).toLocaleString('pt-BR')} bi · crescimento ${pct(e.growth)} · inflação ${pct(e.inflation)} · desemprego ${pct(e.unemployment)} · população ${v.populationM.toFixed(1)} mi · próximos pleitos: ${esc(v.elections.map((x) => x.id + ' ' + x.next).join(', ') || '—')}</p>
     <div class="scroll"><table><thead><tr><th>Cargo</th><th>Ocupante</th><th>Até</th></tr></thead><tbody>${shown.map((x) => `<tr><td>${esc(x.title)}</td><td>${esc(x.holder ? `${x.holder.name} (${x.holder.age})` : x.acting ? x.acting.name + ' (interino)' : 'vago')}${x.elect ? `<div class="small muted">eleito: ${esc(x.elect.name)}</div>` : ''}</td><td class="small">${esc(x.termEnds ?? '—')}</td></tr>`).join('')}</tbody></table></div>
-    <p class="small muted">Parlamento: mostrando 5 cadeiras.</p>`;
+    <p class="small muted">Parlamento: mostrando 5 cadeiras.</p>
+    <h3 style="margin-top:18px">Partidos e eleições</h3>${politicsHtml(v.politics, false)}`;
 }
 $('w-country').addEventListener('change', renderWorld);
 

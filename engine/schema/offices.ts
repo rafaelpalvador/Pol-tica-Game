@@ -45,7 +45,7 @@ export const OfficeBalance = z.object({
   }).strict(),
   appointment: z.object({
     opinionWeight: z.number(), ideologyWeight: z.number(), competenceWeight: z.number(), notorietyWeight: z.number(),
-    favorWeight: z.number(), noise: z.number().min(0), candidacyBonus: z.number(),
+    favorWeight: z.number(), noise: z.number().min(0), candidacyBonus: z.number(), governmentPartyWeight: z.number(),
   }).strict(),
   cabinet: z.object({ keepBase: Unit, keepOpinionWeight: z.number(), annualReshuffleChance: Unit, performanceWeight: z.number() }).strict(),
   reappointBase: Unit,

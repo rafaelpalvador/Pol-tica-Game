@@ -1,0 +1,84 @@
+{
+  "countryId": "IND",
+  "note": "Partidos reais (dados públicos). share = votação aproximada na última eleição nacional, só para calibrar o ponto de partida.",
+  "leaderSelection": "leadership",
+  "parties": [
+    {
+      "id": "bjp",
+      "name": "Partido do Povo Indiano",
+      "short": "BJP",
+      "ideology": {
+        "economic": 0.3,
+        "social": 0.7,
+        "national": 0.8
+      },
+      "share": 0.37
+    },
+    {
+      "id": "inc",
+      "name": "Congresso Nacional Indiano",
+      "short": "INC",
+      "ideology": {
+        "economic": -0.2,
+        "social": -0.3,
+        "national": 0.0
+      },
+      "share": 0.21
+    },
+    {
+      "id": "sp",
+      "name": "Partido Samajwadi",
+      "short": "SP",
+      "ideology": {
+        "economic": -0.4,
+        "social": 0.0,
+        "national": 0.1
+      },
+      "share": 0.05
+    },
+    {
+      "id": "aitc",
+      "name": "Congresso de Toda a Índia Trinamool",
+      "short": "AITC",
+      "ideology": {
+        "economic": -0.3,
+        "social": -0.1,
+        "national": 0.1
+      },
+      "share": 0.04
+    },
+    {
+      "id": "dmk",
+      "name": "Dravida Munnetra Kazhagam",
+      "short": "DMK",
+      "ideology": {
+        "economic": -0.4,
+        "social": -0.4,
+        "national": 0.0
+      },
+      "share": 0.02
+    },
+    {
+      "id": "tdp",
+      "name": "Partido Telugu Desam",
+      "short": "TDP",
+      "ideology": {
+        "economic": 0.1,
+        "social": 0.0,
+        "national": 0.1
+      },
+      "share": 0.02
+    },
+    {
+      "id": "bsp",
+      "name": "Partido Bahujan Samaj",
+      "short": "BSP",
+      "ideology": {
+        "economic": -0.3,
+        "social": -0.2,
+        "national": 0.0
+      },
+      "share": 0.02
+    }
+  ]
+}
