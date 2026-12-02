@@ -1,0 +1,38 @@
+{
+  "id": "WB",
+  "acronym": "BM",
+  "name": "Banco Mundial",
+  "kind": "financial",
+  "founded": 1944,
+  "members": {
+    "universe": "UN",
+    "exclude": [
+      "PRK",
+      "CUB",
+      "MCO",
+      "AND"
+    ],
+    "include": [
+      "XKX"
+    ]
+  },
+  "bodies": [
+    {
+      "id": "WB_BOARD",
+      "name": "Diretoria Executiva",
+      "kind": "council",
+      "decisionRule": "weighted"
+    }
+  ],
+  "offices": [
+    {
+      "id": "wb_pres",
+      "title": "Presidente do Banco Mundial",
+      "termYears": 5,
+      "access": "eleicao_por_estados",
+      "selectionBody": "WB_BOARD",
+      "convention": "Tradicionalmente um norte-americano."
+    }
+  ],
+  "description": "Empréstimos e doações para projetos de desenvolvimento; afeta capacidade estatal."
+}

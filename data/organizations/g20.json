@@ -1,0 +1,47 @@
+{
+  "id": "G20",
+  "acronym": "G20",
+  "name": "Grupo dos Vinte",
+  "kind": "forum",
+  "founded": 1999,
+  "members": {
+    "list": [
+      "ARG",
+      "AUS",
+      "BRA",
+      "CAN",
+      "CHN",
+      "FRA",
+      "DEU",
+      "IND",
+      "IDN",
+      "ITA",
+      "JPN",
+      "MEX",
+      "RUS",
+      "SAU",
+      "ZAF",
+      "KOR",
+      "TUR",
+      "GBR",
+      "USA"
+    ]
+  },
+  "bodies": [
+    {
+      "id": "G20_SUMMIT",
+      "name": "Cúpula",
+      "kind": "summit",
+      "decisionRule": "consensus"
+    }
+  ],
+  "offices": [
+    {
+      "id": "g20_presidency",
+      "title": "Presidência rotativa",
+      "termYears": 1,
+      "access": "rotacao"
+    }
+  ],
+  "description": "Principal fórum econômico global (inclui também UE e UA como membros-bloco)."
+}

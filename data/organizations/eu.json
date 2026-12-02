@@ -1,0 +1,159 @@
+{
+  "id": "EU",
+  "acronym": "UE",
+  "name": "União Europeia",
+  "kind": "regional_bloc",
+  "founded": 1993,
+  "members": {
+    "list": [
+      "AUT",
+      "BEL",
+      "BGR",
+      "HRV",
+      "CYP",
+      "CZE",
+      "DNK",
+      "EST",
+      "FIN",
+      "FRA",
+      "DEU",
+      "GRC",
+      "HUN",
+      "IRL",
+      "ITA",
+      "LVA",
+      "LTU",
+      "LUX",
+      "MLT",
+      "NLD",
+      "POL",
+      "PRT",
+      "ROU",
+      "SVK",
+      "SVN",
+      "ESP",
+      "SWE"
+    ]
+  },
+  "bodies": [
+    {
+      "id": "EU_COM",
+      "name": "Comissão Europeia",
+      "kind": "commission",
+      "decisionRule": "collegial"
+    },
+    {
+      "id": "EU_COUNCIL",
+      "name": "Conselho da UE",
+      "kind": "council",
+      "decisionRule": "qualified_majority",
+      "note": "Maioria qualificada: 55% dos Estados com 65% da população; unanimidade em política externa e fiscal."
+    },
+    {
+      "id": "EU_EUCO",
+      "name": "Conselho Europeu",
+      "kind": "summit",
+      "decisionRule": "consensus"
+    },
+    {
+      "id": "EU_PARL",
+      "name": "Parlamento Europeu",
+      "kind": "parliament",
+      "decisionRule": "majority",
+      "seats": 720
+    },
+    {
+      "id": "ECB",
+      "name": "Banco Central Europeu",
+      "kind": "central_bank",
+      "decisionRule": "majority",
+      "scope": [
+        "AUT",
+        "BEL",
+        "BGR",
+        "HRV",
+        "CYP",
+        "EST",
+        "FIN",
+        "FRA",
+        "DEU",
+        "GRC",
+        "IRL",
+        "ITA",
+        "LVA",
+        "LTU",
+        "LUX",
+        "MLT",
+        "NLD",
+        "PRT",
+        "SVK",
+        "SVN",
+        "ESP"
+      ]
+    }
+  ],
+  "offices": [
+    {
+      "id": "eu_com_pres",
+      "title": "Presidente da Comissão Europeia",
+      "termYears": 5,
+      "access": "indicacao_com_sabatina",
+      "selectionBody": "EU_EUCO"
+    },
+    {
+      "id": "eu_euco_pres",
+      "title": "Presidente do Conselho Europeu",
+      "termYears": 2.5,
+      "access": "eleicao_por_estados",
+      "selectionBody": "EU_EUCO"
+    },
+    {
+      "id": "eu_commissioner",
+      "title": "Comissário(a) Europeu(eia)",
+      "termYears": 5,
+      "access": "indicacao_com_sabatina",
+      "selectionBody": "EU_PARL",
+      "perMember": true
+    },
+    {
+      "id": "eu_parl_pres",
+      "title": "Presidente do Parlamento Europeu",
+      "termYears": 2.5,
+      "access": "voto_parlamentar",
+      "selectionBody": "EU_PARL"
+    },
+    {
+      "id": "ecb_pres",
+      "title": "Presidente do BCE",
+      "termYears": 8,
+      "access": "eleicao_por_estados",
+      "selectionBody": "EU_EUCO"
+    }
+  ],
+  "subgroups": {
+    "eurozone": [
+      "AUT",
+      "BEL",
+      "BGR",
+      "HRV",
+      "CYP",
+      "EST",
+      "FIN",
+      "FRA",
+      "DEU",
+      "GRC",
+      "IRL",
+      "ITA",
+      "LVA",
+      "LTU",
+      "LUX",
+      "MLT",
+      "NLD",
+      "PRT",
+      "SVK",
+      "SVN",
+      "ESP"
+    ]
+  },
+  "description": "Mercado único, regras fiscais, fundos de coesão, política comercial comum e moeda única (zona do euro)."
+}

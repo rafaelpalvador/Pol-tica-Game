@@ -1,0 +1,141 @@
+# MANDATO — Roadmap até a v1.0
+
+Princípios:
+- **Nada é cortado**: todos os países, regimes e sistemas da [`SPEC.md`](SPEC.md) entram na v1.0. Os módulos só definem a **ordem** de construção.
+- **Cada módulo termina verde**: testes unitários + validação de dados + simulação headless longa sem quebrar invariantes. Um módulo não começa com o anterior vermelho.
+- **Sistemas se somam, não se reescrevem**: cada módulo registra novos sistemas no pipeline (SPEC §3.5) e novos dados em `/data`.
+- **Mundo inteiro desde o Módulo 1**: todos os países existem e rodam desde o início; cada módulo aprofunda o que todos eles simulam.
+- **Observatório cedo, interface final tarde**: a partir do M3 existe uma tela de debug para ver o mundo rodando; a interface jogável completa vem depois dos sistemas estabilizarem.
+
+Legenda: 🟢 concluído · 🟡 em andamento · ⚪ a fazer
+
+---
+
+## Fase I — Fundação
+
+### M1 · Núcleo global 🟢
+**Entrega:** esquema global, carregador de dados, motor de turnos.
+- Esquemas `zod` para países, regimes, organizações, bens globais, configuração do mundo.
+- Tabela mundial com **todos os Estados-membros da ONU** (LOD C), dados aprofundados dos países A, arquétipos de todos os regimes, organizações (ONU, OMC, FMI, BM, UE, Mercosul, OTAN, BRICS, UA, ASEAN, OEA, G7, G20).
+- Carregador de dados (Node), validação por esquema + referências cruzadas, **geração estruturada** de campos ausentes por LOD.
+- RNG determinístico com subfluxos e estado serializável; relógio semanal com calendário.
+- Pipeline de fases + registro de sistemas + fila de atraso (`EffectSpec`) + log de eventos + Comandos.
+- Sistemas-base: calendário institucional (próximas eleições por regime), demografia agregada, macro agregada provisória (substituída no M6).
+- Snapshot JSON versionado + hash; persistência SQLite (`node:sqlite`).
+- Testes: esquema/dados, RNG, fila, determinismo (replay), headless 260 turnos com invariantes, regra de arquitetura.
+
+### M2 · Personagens, vida e demografia ⚪
+- Entidade `Character` completa (atributos, recursos, traços, saúde, família, relações).
+- Elenco inicial: chefes de Estado/governo e figuras-chave em dados (modo Inspirado por padrão), geração procedural para o resto.
+- Envelhecimento, saúde, estresse, morte; nascimentos e "viveiros" de talentos (universidades, sindicatos, quartéis, empresas, igrejas, movimentos) com ideologia moldada pelas crises.
+- Framework de **Utility AI** (considerações, pesos por traço, top-k).
+- **Livro de Favores** (criação, esfriamento, cobrança, transferência).
+- Testes: pirâmide etária estável em 50 anos, ninguém com idade negativa, favores esfriam corretamente.
+
+### M3 · Regimes, cargos e carreira ⚪
+- `OfficeDef` por regime/instituição; máquina de estados de carreira (Tier 0 → 3) e trilhas.
+- Ocupação de todos os cargos obrigatórios do mundo (inclusive por NPCs), posses, mandatos, interinidade.
+- **Agenda por blocos** (3–5), deslocamento só em viagens relevantes, **delegação** ao chefe de gabinete, ordens permanentes.
+- **Tempo flexível** (Cena / Semana / Mês / Salto) e pausa automática.
+- Criação de personagem e juventude jogável (modo Mês).
+- **Observatório** (UI de debug) e CLI de jogo em texto.
+
+---
+
+## Fase II — Política
+
+### M4 · Partidos e eleições ⚪
+- Partidos (dados nos A; gerados nos B/C), facções, regras internas, fundar/trocar de partido.
+- Todos os sistemas eleitorais da SPEC §12.2 como funções puras testadas.
+- Modelo de voto por Pop e região; comparecimento; pesquisas com margem (base do M11).
+- Campanha (coligações, mapa de redutos, debate com munição, fato novo, voto útil, lista proporcional).
+- Seletorado partidário e sucessão em regimes não eleitorais.
+- Testes: propriedades de cada sistema (D'Hondt, colégio eleitoral etc.), eleições do mundo inteiro por 50 anos sem cargo vago.
+
+### M5 · Legislativo ⚪
+- Projetos com cláusulas, emendas e jabutis; etapas por regime; sanção, veto, derrubada.
+- **Fórmula de voto** completa (SPEC §13.2) com parlamentares individuais/representativos.
+- Negociação pré-votação (cargos, verbas, emendas, favores, Kompromat, pressão).
+- Testes: fórmula com casos de borda; disciplina UK > BRA medida em simulação.
+
+### M6 · Executivo e economia nacional ⚪
+- Ministérios, orçamento granular com rigidez, proposta orçamentária anual.
+- Macro completa (produto, inflação, BC, fiscal, câmbio, risco) substituindo a provisória do M1.
+- Pops (por LOD) e renda; Grupos de Interesse com influência, lealdade, demandas e linhas vermelhas.
+- Testes: 50 anos sem explosão em todos os países; respostas de sinal correto (choque de juros reduz inflação etc.).
+
+### M7 · Rede causal, fila de atraso e implementação ⚪
+- Catálogo de políticas parametrizadas e a rede causal (SPEC §16) com atrasos.
+- Funil decisão → regulamentação → implementação; capacidade estatal por área; judicialização; federalismo.
+- Gabinete: cartões de pressão cotidiana, reforma ministerial, fritura.
+- Sobrevivência: moção de desconfiança, eleição antecipada, impeachment, desafio de liderança, golpe palaciano.
+- Crises imediatas em modo Cena.
+
+---
+
+## Fase III — Mundo
+
+### M8 · Mercado global e contágio ⚪
+- Bens globais, produção/consumo por país, preços, comércio bilateral agregado, tarifas, sanções.
+- Contágio financeiro e de demanda; choques globais.
+
+### M9 · Geopolítica, inteligência e guerra ⚪
+- Relações, tratados, ajuda, sanções, reconhecimento, financiamento de oposições.
+- Agências de inteligência e operações; contrainteligência.
+- Guerra por teatros; refugiados; efeitos econômicos e políticos.
+- Utility AI de países.
+
+### M10 · Instituições supranacionais ⚪
+- ONU (AG, CS com veto do P5, SG, agências), OMC (rodadas e painéis), FMI (programas e condicionalidades), BM, blocos (UE completa, Mercosul, OTAN, BRICS, UA, ASEAN, OEA, G7/G20).
+- Carreira supranacional e campanha entre Estados-membros.
+
+---
+
+## Fase IV — Bastidores e percepção
+
+### M11 · Informação imperfeita, mídia e Holofote ⚪
+- Camada `information`: `Estimate` por ator, revisões, fontes com viés, investimento em precisão.
+- Veículos, jornalistas, Holofote, "o outro lado", termômetro digital, institutos de pesquisa.
+
+### M12 · Corrupção, escândalos e justiça ⚪
+- `EvidenceNode`, ações ilícitas, escândalo em etapas, delação, instituições de controle, CPIs em turnos.
+- Imagem × Registro, Lacuna de Coerência, Promessas.
+
+### M13 · Normas e precedentes ⚪
+- Estoque de normas por país, quebra, precedentes liberados para NPCs, erosão de `checks`, transições de regime, reconstrução.
+
+---
+
+## Fase V — Narrativa, interface e conteúdo
+
+### M14 · Camada narrativa (templates) ⚪
+- Templates determinísticos para todo texto do jogo; assessores com viés; Modo Didático.
+- Enciclopédia histórica por template.
+
+### M15 · IA generativa híbrida ⚪
+- Adaptador LLM (Claude e outros provedores, como no v1.3), roteador por tipo, orçamento de chamadas, cache, contrato JSON estrito e fallback.
+- Entrevistas/CPIs com memória, reuniões de bastidores, crises, verbetes.
+
+### M16 · Interface jogável ⚪
+- Todas as telas da SPEC §29; mapa mundial; hemiciclo; rede causal; grafo de pessoas.
+
+### M17 · Conteúdo e profundidade ⚪
+- Aprofundar países A (partidos reais, regiões, mídia, normas), ampliar o grupo A, eventos históricos plausíveis, pacote `real-names`, cenários.
+
+### M18 · Legado, sucessão, calibragem e lançamento ⚪
+- Ambições, legado, herdeiros, Veredito da História.
+- Calibragem estatística em massa; desempenho (meta: 1 ano de jogo do mundo inteiro em < 5 s no desktop).
+- Saves com migração, mods, empacotamento web/Android/desktop.
+- **v1.0**.
+
+---
+
+## Dependências
+
+```
+M1 → M2 → M3 → M4 → M5 → M6 → M7 ──┐
+                         M6 → M8 → M9 → M10
+                                M7 → M11 → M12 → M13
+           M3..M13 → M14 → M15
+                     M14 → M16 → M17 → M18
+```

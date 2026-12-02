@@ -1,0 +1,56 @@
+{
+  "id": "military_junta",
+  "name": "Junta militar",
+  "family": "autocracy",
+  "description": "Conselho militar no poder com promessa de transição; facções nas Forças Armadas, sanções e insurgências.",
+  "headOfState": {
+    "title": "Presidente da Junta",
+    "selection": "cooptacao",
+    "termYears": null
+  },
+  "headOfGovernment": {
+    "title": "Primeiro-Ministro de transição",
+    "selection": "nomeacao",
+    "termYears": null,
+    "sameAsHeadOfState": false
+  },
+  "executive": {
+    "reelectionLimit": null,
+    "confidence": "none",
+    "impeachment": false,
+    "dissolution": true,
+    "decreePower": 1.0
+  },
+  "legislature": {
+    "chambers": 1,
+    "lower": {
+      "name": "Conselho Nacional de Transição",
+      "electoral": "appointed",
+      "termYears": null,
+      "fixedTerm": false
+    }
+  },
+  "executiveElectoral": "junta_cooptation",
+  "electoralCompetitiveness": 0.0,
+  "selectorate": {
+    "body": "Alto comando",
+    "cycleYears": null
+  },
+  "defaultChecks": {
+    "centralBankIndependence": 0.3,
+    "judiciaryAutonomy": 0.1,
+    "pressFreedom": 0.1,
+    "militaryCivilianControl": 0.0,
+    "federalism": 0.1,
+    "partyDiscipline": 0.9
+  },
+  "defaultNorms": [
+    "statistics_integrity"
+  ],
+  "mechanics": [
+    "transition_promise",
+    "counter_coup",
+    "insurgency",
+    "sanctions"
+  ]
+}

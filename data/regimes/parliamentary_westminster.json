@@ -1,0 +1,70 @@
+{
+  "id": "parliamentary_westminster",
+  "name": "Parlamentarismo de Westminster",
+  "family": "democracy",
+  "description": "Distritos uninominais, maioria de um partido, disciplina alta, moção de desconfiança e eleição antecipada.",
+  "headOfState": {
+    "title": "Chefe de Estado",
+    "selection": "heranca",
+    "termYears": null
+  },
+  "headOfGovernment": {
+    "title": "Primeiro-Ministro",
+    "selection": "voto_parlamentar",
+    "termYears": null,
+    "sameAsHeadOfState": false
+  },
+  "executive": {
+    "reelectionLimit": null,
+    "confidence": "simple",
+    "impeachment": false,
+    "dissolution": true,
+    "decreePower": 0.2
+  },
+  "legislature": {
+    "chambers": 2,
+    "lower": {
+      "name": "Câmara Baixa",
+      "electoral": "plurality",
+      "termYears": 5,
+      "fixedTerm": false
+    },
+    "upper": {
+      "name": "Câmara Alta",
+      "electoral": "appointed",
+      "termYears": null,
+      "fixedTerm": false
+    }
+  },
+  "executiveElectoral": "indirect_parliamentary",
+  "electoralCompetitiveness": 0.9,
+  "defaultChecks": {
+    "centralBankIndependence": 0.85,
+    "judiciaryAutonomy": 0.85,
+    "pressFreedom": 0.8,
+    "militaryCivilianControl": 0.9,
+    "federalism": 0.2,
+    "partyDiscipline": 0.85
+  },
+  "defaultNorms": [
+    "peaceful_transfer",
+    "elections_on_schedule",
+    "court_size_fixed",
+    "police_not_partisan",
+    "central_bank_autonomy",
+    "statistics_integrity",
+    "press_access",
+    "opposition_respected",
+    "emergency_powers_limited",
+    "civilian_control",
+    "term_limits_respected",
+    "judicial_rulings_obeyed"
+  ],
+  "mechanics": [
+    "no_confidence",
+    "snap_election",
+    "leadership_challenge",
+    "official_opposition",
+    "whips"
+  ]
+}

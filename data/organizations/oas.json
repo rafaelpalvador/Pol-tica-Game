@@ -1,0 +1,44 @@
+{
+  "id": "OAS",
+  "acronym": "OEA",
+  "name": "Organização dos Estados Americanos",
+  "kind": "regional_bloc",
+  "founded": 1948,
+  "members": {
+    "regions": [
+      "america_north",
+      "america_central",
+      "caribbean",
+      "america_south"
+    ],
+    "exclude": [
+      "CUB",
+      "NIC",
+      "VEN"
+    ]
+  },
+  "bodies": [
+    {
+      "id": "OAS_GA",
+      "name": "Assembleia Geral",
+      "kind": "assembly",
+      "decisionRule": "majority"
+    },
+    {
+      "id": "OAS_PC",
+      "name": "Conselho Permanente",
+      "kind": "council",
+      "decisionRule": "majority"
+    }
+  ],
+  "offices": [
+    {
+      "id": "oas_sg",
+      "title": "Secretário(a)-Geral da OEA",
+      "termYears": 5,
+      "access": "eleicao_por_estados",
+      "selectionBody": "OAS_GA"
+    }
+  ],
+  "description": "Democracia, observação eleitoral e direitos humanos nas Américas."
+}

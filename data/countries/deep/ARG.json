@@ -1,0 +1,75 @@
+{
+  "id": "ARG",
+  "name": "Argentina",
+  "capital": "Buenos Aires",
+  "currency": "ARS",
+  "regime": "presidential_dominant",
+  "populationM": 46,
+  "federal": true,
+  "headOfState": {
+    "title": "Presidente da Nação",
+    "selection": "eleicao_direta",
+    "termYears": 4
+  },
+  "reelectionLimit": 1,
+  "legislature": {
+    "lower": {
+      "name": "Câmara dos Deputados",
+      "seats": 257,
+      "electoral": "closed_list_pr",
+      "termYears": 4,
+      "staggerYears": 2
+    },
+    "upper": {
+      "name": "Senado da Nação",
+      "seats": 72,
+      "electoral": "plurality_staggered",
+      "termYears": 6,
+      "fixedTerm": true
+    }
+  },
+  "checks": {
+    "centralBankIndependence": 0.4,
+    "judiciaryAutonomy": 0.6,
+    "pressFreedom": 0.7,
+    "militaryCivilianControl": 0.85,
+    "federalism": 0.6,
+    "partyDiscipline": 0.5
+  },
+  "structuralTraits": [
+    "commodity_export_dependent",
+    "chronic_inflation",
+    "dollarization_pressure",
+    "federal_state",
+    "high_public_debt"
+  ],
+  "economy": {
+    "gdpUsdBn": 640,
+    "debtToGdp": 0.8,
+    "inflation": 0.3,
+    "inflationTarget": 0.05,
+    "policyRate": 0.3,
+    "unemployment": 0.075,
+    "gini": 0.42,
+    "potentialGrowth": 0.02,
+    "primaryBalance": 0.015,
+    "popGrowth": 0.008
+  },
+  "calendar": {
+    "executive": {
+      "last": 2023,
+      "month": 10
+    },
+    "lower": {
+      "last": 2025,
+      "month": 10,
+      "staggerYears": 2
+    },
+    "upper": {
+      "last": 2025,
+      "month": 10,
+      "staggerYears": 2
+    }
+  },
+  "lod": "A"
+}

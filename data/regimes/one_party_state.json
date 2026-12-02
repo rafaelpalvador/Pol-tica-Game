@@ -1,0 +1,60 @@
+{
+  "id": "one_party_state",
+  "name": "Estado de partido único",
+  "family": "autocracy",
+  "description": "Sem eleição competitiva: a carreira avança por facções, desempenho e lealdade dentro do partido; congresso partidário periódico, expurgos e risco de colapso por falta de transparência.",
+  "headOfState": {
+    "title": "Secretário-Geral / Presidente",
+    "selection": "selecao_partidaria",
+    "termYears": 5
+  },
+  "headOfGovernment": {
+    "title": "Primeiro-Ministro",
+    "selection": "selecao_partidaria",
+    "termYears": 5,
+    "sameAsHeadOfState": false
+  },
+  "executive": {
+    "reelectionLimit": null,
+    "confidence": "none",
+    "impeachment": false,
+    "dissolution": false,
+    "decreePower": 0.9
+  },
+  "legislature": {
+    "chambers": 1,
+    "lower": {
+      "name": "Assembleia Popular",
+      "electoral": "party_selectorate",
+      "termYears": 5,
+      "fixedTerm": true
+    }
+  },
+  "executiveElectoral": "party_selectorate",
+  "electoralCompetitiveness": 0.0,
+  "selectorate": {
+    "body": "Comitê Central",
+    "cycleYears": 5
+  },
+  "defaultChecks": {
+    "centralBankIndependence": 0.3,
+    "judiciaryAutonomy": 0.1,
+    "pressFreedom": 0.05,
+    "militaryCivilianControl": 0.6,
+    "federalism": 0.25,
+    "partyDiscipline": 0.95
+  },
+  "defaultNorms": [
+    "collective_leadership",
+    "term_limits_respected",
+    "statistics_integrity",
+    "civilian_control"
+  ],
+  "mechanics": [
+    "factions",
+    "purges",
+    "party_congress",
+    "performance_legitimacy",
+    "censorship"
+  ]
+}

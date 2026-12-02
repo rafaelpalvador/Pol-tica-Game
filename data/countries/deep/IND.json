@@ -1,0 +1,68 @@
+{
+  "id": "IND",
+  "name": "Índia",
+  "capital": "Nova Délhi",
+  "currency": "INR",
+  "regime": "parliamentary_westminster",
+  "populationM": 1460,
+  "federal": true,
+  "headOfState": {
+    "title": "Presidente da República",
+    "selection": "eleicao_indireta",
+    "termYears": 5
+  },
+  "legislature": {
+    "lower": {
+      "name": "Lok Sabha",
+      "seats": 543
+    },
+    "upper": {
+      "name": "Rajya Sabha",
+      "seats": 245,
+      "electoral": "indirect",
+      "termYears": 6,
+      "fixedTerm": true
+    }
+  },
+  "checks": {
+    "centralBankIndependence": 0.65,
+    "judiciaryAutonomy": 0.6,
+    "pressFreedom": 0.45,
+    "militaryCivilianControl": 0.9,
+    "federalism": 0.6,
+    "partyDiscipline": 0.85
+  },
+  "structuralTraits": [
+    "nuclear_power",
+    "demographic_dividend",
+    "federal_state",
+    "large_informal_sector",
+    "energy_importer",
+    "regional_power",
+    "dominant_party",
+    "great_power"
+  ],
+  "economy": {
+    "gdpUsdBn": 4200,
+    "debtToGdp": 0.82,
+    "inflation": 0.03,
+    "inflationTarget": 0.04,
+    "policyRate": 0.055,
+    "unemployment": 0.05,
+    "gini": 0.33,
+    "potentialGrowth": 0.065,
+    "primaryBalance": -0.03,
+    "popGrowth": 0.009
+  },
+  "calendar": {
+    "lower": {
+      "last": 2024,
+      "month": 5
+    },
+    "headOfState": {
+      "last": 2022,
+      "month": 7
+    }
+  },
+  "lod": "A"
+}

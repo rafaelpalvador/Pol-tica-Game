@@ -1,0 +1,37 @@
+{
+  "id": "MERCOSUR",
+  "acronym": "Mercosul",
+  "name": "Mercado Comum do Sul",
+  "kind": "regional_bloc",
+  "founded": 1991,
+  "members": {
+    "list": [
+      "ARG",
+      "BRA",
+      "PRY",
+      "URY",
+      "BOL",
+      "VEN"
+    ]
+  },
+  "suspended": [
+    "VEN"
+  ],
+  "bodies": [
+    {
+      "id": "CMC",
+      "name": "Conselho do Mercado Comum",
+      "kind": "council",
+      "decisionRule": "consensus"
+    }
+  ],
+  "offices": [
+    {
+      "id": "mercosur_ppt",
+      "title": "Presidência Pro Tempore",
+      "termYears": 0.5,
+      "access": "rotacao"
+    }
+  ],
+  "description": "União aduaneira imperfeita: tarifa externa comum e negociações comerciais em bloco."
+}

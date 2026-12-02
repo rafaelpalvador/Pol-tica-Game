@@ -1,0 +1,69 @@
+{
+  "id": "parliamentary_consensus",
+  "name": "Parlamentarismo de consenso",
+  "family": "democracy",
+  "description": "Representação proporcional, coalizões negociadas com contrato de governo e, em alguns países, desconfiança construtiva.",
+  "headOfState": {
+    "title": "Presidente / Monarca",
+    "selection": "eleicao_indireta",
+    "termYears": 5
+  },
+  "headOfGovernment": {
+    "title": "Primeiro-Ministro / Chanceler",
+    "selection": "voto_parlamentar",
+    "termYears": null,
+    "sameAsHeadOfState": false
+  },
+  "executive": {
+    "reelectionLimit": null,
+    "confidence": "simple",
+    "impeachment": false,
+    "dissolution": true,
+    "decreePower": 0.2
+  },
+  "legislature": {
+    "chambers": 2,
+    "lower": {
+      "name": "Parlamento",
+      "electoral": "closed_list_pr",
+      "termYears": 4,
+      "fixedTerm": false
+    },
+    "upper": {
+      "name": "Câmara Alta",
+      "electoral": "indirect",
+      "termYears": null,
+      "fixedTerm": false
+    }
+  },
+  "executiveElectoral": "indirect_parliamentary",
+  "electoralCompetitiveness": 0.9,
+  "defaultChecks": {
+    "centralBankIndependence": 0.85,
+    "judiciaryAutonomy": 0.8,
+    "pressFreedom": 0.8,
+    "militaryCivilianControl": 0.9,
+    "federalism": 0.4,
+    "partyDiscipline": 0.75
+  },
+  "defaultNorms": [
+    "peaceful_transfer",
+    "elections_on_schedule",
+    "court_size_fixed",
+    "police_not_partisan",
+    "central_bank_autonomy",
+    "statistics_integrity",
+    "press_access",
+    "opposition_respected",
+    "emergency_powers_limited",
+    "civilian_control",
+    "term_limits_respected",
+    "judicial_rulings_obeyed"
+  ],
+  "mechanics": [
+    "coalition_contract",
+    "no_confidence",
+    "snap_election",
+    "electoral_threshold"
+  ]
+}

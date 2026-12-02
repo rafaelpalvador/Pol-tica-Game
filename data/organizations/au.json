@@ -1,0 +1,48 @@
+{
+  "id": "AU",
+  "acronym": "UA",
+  "name": "União Africana",
+  "kind": "regional_bloc",
+  "founded": 2002,
+  "members": {
+    "regions": [
+      "africa_north",
+      "africa_west",
+      "africa_east",
+      "africa_central",
+      "africa_south"
+    ]
+  },
+  "suspended": [
+    "BFA",
+    "MLI",
+    "NER",
+    "GIN",
+    "SDN"
+  ],
+  "bodies": [
+    {
+      "id": "AU_ASSEMBLY",
+      "name": "Assembleia",
+      "kind": "summit",
+      "decisionRule": "consensus"
+    },
+    {
+      "id": "AU_PSC",
+      "name": "Conselho de Paz e Segurança",
+      "kind": "council",
+      "decisionRule": "majority",
+      "seats": 15
+    }
+  ],
+  "offices": [
+    {
+      "id": "au_com_chair",
+      "title": "Presidente da Comissão da União Africana",
+      "termYears": 4,
+      "access": "eleicao_por_estados",
+      "selectionBody": "AU_ASSEMBLY"
+    }
+  ],
+  "description": "Integração africana, mediação de conflitos e suspensão de membros após golpes."
+}

@@ -1,0 +1,132 @@
+{
+  "structuralTraits": [
+    {
+      "id": "commodity_export_dependent",
+      "description": "Exportações concentradas em commodities: termos de troca mandam no ciclo."
+    },
+    {
+      "id": "fragmented_multiparty_congress",
+      "description": "Congresso com muitos partidos efetivos: maiorias são caras."
+    },
+    {
+      "id": "high_regional_inequality",
+      "description": "Desigualdade regional alta: transferências e bancadas regionais pesam."
+    },
+    {
+      "id": "complex_tax_system",
+      "description": "Sistema tributário complexo: reforma é difícil e cheia de grupos afetados."
+    },
+    {
+      "id": "reserve_currency_issuer",
+      "description": "Emite moeda de reserva: financia déficits com mais facilidade e exporta seus juros."
+    },
+    {
+      "id": "nuclear_power",
+      "description": "Potência nuclear."
+    },
+    {
+      "id": "un_security_council_p5",
+      "description": "Membro permanente do Conselho de Segurança (veto)."
+    },
+    {
+      "id": "aging_population",
+      "description": "População envelhecendo: pressão previdenciária e de saúde."
+    },
+    {
+      "id": "demographic_dividend",
+      "description": "População jovem crescendo: oportunidade de crescimento ou desemprego juvenil."
+    },
+    {
+      "id": "energy_importer",
+      "description": "Importador líquido de energia."
+    },
+    {
+      "id": "energy_exporter",
+      "description": "Exportador líquido de energia."
+    },
+    {
+      "id": "manufacturing_hub",
+      "description": "Centro manufatureiro global."
+    },
+    {
+      "id": "tech_leader",
+      "description": "Liderança tecnológica."
+    },
+    {
+      "id": "high_public_debt",
+      "description": "Dívida pública alta."
+    },
+    {
+      "id": "chronic_inflation",
+      "description": "Histórico de inflação crônica: expectativas desancoram com facilidade."
+    },
+    {
+      "id": "dollarization_pressure",
+      "description": "Pressão por dolarização e fuga da moeda local."
+    },
+    {
+      "id": "federal_state",
+      "description": "Estado federal: governadores e estados têm poder real."
+    },
+    {
+      "id": "strong_judiciary",
+      "description": "Judiciário forte e ativo na política."
+    },
+    {
+      "id": "polarized_two_party",
+      "description": "Bipartidarismo polarizado."
+    },
+    {
+      "id": "eurozone_member",
+      "description": "Membro da zona do euro: sem política monetária própria."
+    },
+    {
+      "id": "sanctioned_economy",
+      "description": "Economia sob sanções internacionais amplas."
+    },
+    {
+      "id": "large_informal_sector",
+      "description": "Grande setor informal: arrecadação e políticas sociais chegam mal."
+    },
+    {
+      "id": "export_led_growth",
+      "description": "Crescimento puxado por exportações."
+    },
+    {
+      "id": "financial_center",
+      "description": "Centro financeiro global."
+    },
+    {
+      "id": "regional_power",
+      "description": "Potência regional."
+    },
+    {
+      "id": "great_power",
+      "description": "Grande potência global."
+    },
+    {
+      "id": "coalition_politics",
+      "description": "Governos de coalizão são a regra."
+    },
+    {
+      "id": "dominant_party",
+      "description": "Partido dominante há muito tempo no poder."
+    },
+    {
+      "id": "war_economy",
+      "description": "Economia mobilizada para guerra."
+    },
+    {
+      "id": "monarchy_ceremonial",
+      "description": "Monarquia cerimonial (chefe de Estado hereditário sem poder político)."
+    },
+    {
+      "id": "tourism_dependent",
+      "description": "Turismo pesa muito no PIB e no emprego."
+    },
+    {
+      "id": "remittance_dependent",
+      "description": "Remessas de emigrantes pesam na renda nacional."
+    }
+  ]
+}

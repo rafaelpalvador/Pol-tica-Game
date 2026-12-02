@@ -1,0 +1,65 @@
+{
+  "id": "BRA",
+  "name": "Brasil",
+  "capital": "Brasília",
+  "currency": "BRL",
+  "regime": "presidential_coalition",
+  "populationM": 213,
+  "federal": true,
+  "legislature": {
+    "lower": {
+      "name": "Câmara dos Deputados",
+      "seats": 513
+    },
+    "upper": {
+      "name": "Senado Federal",
+      "seats": 81
+    }
+  },
+  "checks": {
+    "centralBankIndependence": 0.75,
+    "judiciaryAutonomy": 0.8,
+    "pressFreedom": 0.7,
+    "militaryCivilianControl": 0.75,
+    "federalism": 0.65,
+    "partyDiscipline": 0.35
+  },
+  "structuralTraits": [
+    "commodity_export_dependent",
+    "fragmented_multiparty_congress",
+    "high_regional_inequality",
+    "complex_tax_system",
+    "federal_state",
+    "strong_judiciary",
+    "large_informal_sector",
+    "regional_power"
+  ],
+  "economy": {
+    "gdpUsdBn": 2170,
+    "debtToGdp": 0.78,
+    "inflation": 0.05,
+    "inflationTarget": 0.03,
+    "policyRate": 0.15,
+    "unemployment": 0.06,
+    "gini": 0.516,
+    "potentialGrowth": 0.02,
+    "primaryBalance": -0.005,
+    "popGrowth": 0.004
+  },
+  "calendar": {
+    "executive": {
+      "last": 2026,
+      "month": 10
+    },
+    "lower": {
+      "last": 2026,
+      "month": 10
+    },
+    "upper": {
+      "last": 2026,
+      "month": 10,
+      "staggerYears": 4
+    }
+  },
+  "lod": "A"
+}

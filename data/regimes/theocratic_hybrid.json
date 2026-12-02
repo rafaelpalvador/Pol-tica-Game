@@ -1,0 +1,56 @@
+{
+  "id": "theocratic_hybrid",
+  "name": "Híbrido teocrático",
+  "family": "hybrid",
+  "description": "Autoridade religiosa suprema acima de presidente e parlamento eleitos; candidaturas filtradas por conselho de guardiões.",
+  "headOfState": {
+    "title": "Líder Supremo",
+    "selection": "eleicao_indireta",
+    "termYears": null
+  },
+  "headOfGovernment": {
+    "title": "Presidente",
+    "selection": "eleicao_direta",
+    "termYears": 4,
+    "sameAsHeadOfState": false
+  },
+  "executive": {
+    "reelectionLimit": 1,
+    "confidence": "none",
+    "impeachment": true,
+    "dissolution": false,
+    "decreePower": 0.5
+  },
+  "legislature": {
+    "chambers": 1,
+    "lower": {
+      "name": "Assembleia Consultiva",
+      "electoral": "two_round",
+      "termYears": 4,
+      "fixedTerm": true
+    }
+  },
+  "executiveElectoral": "two_round",
+  "electoralCompetitiveness": 0.35,
+  "selectorate": {
+    "body": "Assembleia de Especialistas",
+    "cycleYears": 8
+  },
+  "defaultChecks": {
+    "centralBankIndependence": 0.3,
+    "judiciaryAutonomy": 0.2,
+    "pressFreedom": 0.1,
+    "militaryCivilianControl": 0.4,
+    "federalism": 0.1,
+    "partyDiscipline": 0.6
+  },
+  "defaultNorms": [
+    "elections_on_schedule",
+    "statistics_integrity"
+  ],
+  "mechanics": [
+    "candidate_vetting",
+    "clerical_authority",
+    "revolutionary_guard"
+  ]
+}

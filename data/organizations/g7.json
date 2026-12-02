@@ -1,0 +1,35 @@
+{
+  "id": "G7",
+  "acronym": "G7",
+  "name": "Grupo dos Sete",
+  "kind": "forum",
+  "founded": 1975,
+  "members": {
+    "list": [
+      "USA",
+      "JPN",
+      "DEU",
+      "GBR",
+      "FRA",
+      "ITA",
+      "CAN"
+    ]
+  },
+  "bodies": [
+    {
+      "id": "G7_SUMMIT",
+      "name": "Cúpula",
+      "kind": "summit",
+      "decisionRule": "consensus"
+    }
+  ],
+  "offices": [
+    {
+      "id": "g7_presidency",
+      "title": "Presidência rotativa",
+      "termYears": 1,
+      "access": "rotacao"
+    }
+  ],
+  "description": "Coordenação das grandes economias avançadas."
+}

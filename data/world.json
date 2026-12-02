@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "name": "Mundo 2027",
+  "description": "Cenário padrão: começa na 1ª semana de janeiro de 2027. Dados econômicos aproximados de 2025 (FMI WEO, Banco Mundial, ONU WPP), arredondados. contentSeed fixa a geração estruturada dos países B/C (igual em toda partida); a semente da partida controla só o acaso do jogo.",
+  "start": {
+    "year": 2027,
+    "week": 1
+  },
+  "weeksPerYear": 52,
+  "defaultSeed": "mandato-2027",
+  "contentSeed": "mandato-content-v1"
+}

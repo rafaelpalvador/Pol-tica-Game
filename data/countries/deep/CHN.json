@@ -1,0 +1,67 @@
+{
+  "id": "CHN",
+  "name": "China",
+  "capital": "Pequim",
+  "currency": "CNY",
+  "regime": "one_party_state",
+  "populationM": 1408,
+  "federal": false,
+  "headOfState": {
+    "title": "Presidente da República / Secretário-Geral do PCC",
+    "selection": "selecao_partidaria",
+    "termYears": 5
+  },
+  "headOfGovernment": {
+    "title": "Premiê do Conselho de Estado",
+    "selection": "selecao_partidaria",
+    "termYears": 5,
+    "sameAsHeadOfState": false
+  },
+  "legislature": {
+    "lower": {
+      "name": "Assembleia Popular Nacional",
+      "seats": 2977
+    }
+  },
+  "checks": {
+    "centralBankIndependence": 0.3,
+    "judiciaryAutonomy": 0.1,
+    "pressFreedom": 0.02,
+    "militaryCivilianControl": 0.65,
+    "federalism": 0.3,
+    "partyDiscipline": 0.98
+  },
+  "structuralTraits": [
+    "nuclear_power",
+    "un_security_council_p5",
+    "manufacturing_hub",
+    "export_led_growth",
+    "energy_importer",
+    "aging_population",
+    "great_power",
+    "tech_leader"
+  ],
+  "economy": {
+    "gdpUsdBn": 19400,
+    "debtToGdp": 0.96,
+    "inflation": 0.0,
+    "inflationTarget": 0.02,
+    "policyRate": 0.03,
+    "unemployment": 0.05,
+    "gini": 0.37,
+    "potentialGrowth": 0.042,
+    "primaryBalance": -0.06,
+    "popGrowth": -0.001
+  },
+  "calendar": {
+    "selectorate": {
+      "last": 2022,
+      "month": 10
+    },
+    "lower": {
+      "last": 2023,
+      "month": 3
+    }
+  },
+  "lod": "A"
+}

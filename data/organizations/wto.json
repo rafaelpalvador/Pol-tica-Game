@@ -1,0 +1,77 @@
+{
+  "id": "WTO",
+  "acronym": "OMC",
+  "name": "Organização Mundial do Comércio",
+  "kind": "trade",
+  "founded": 1995,
+  "members": {
+    "universe": "UN",
+    "exclude": [
+      "DZA",
+      "ETH",
+      "IRN",
+      "IRQ",
+      "LBY",
+      "LBN",
+      "SYR",
+      "SOM",
+      "SSD",
+      "SDN",
+      "UZB",
+      "TKM",
+      "AZE",
+      "BLR",
+      "BTN",
+      "BIH",
+      "SRB",
+      "GNQ",
+      "AND",
+      "SMR",
+      "MCO",
+      "ERI",
+      "PRK",
+      "PLW",
+      "MHL",
+      "FSM",
+      "NRU",
+      "KIR",
+      "TUV",
+      "BHS",
+      "STP"
+    ],
+    "include": [
+      "TWN"
+    ]
+  },
+  "bodies": [
+    {
+      "id": "WTO_MC",
+      "name": "Conferência Ministerial",
+      "kind": "assembly",
+      "decisionRule": "consensus"
+    },
+    {
+      "id": "WTO_DSB",
+      "name": "Órgão de Solução de Controvérsias",
+      "kind": "court",
+      "decisionRule": "panel"
+    },
+    {
+      "id": "WTO_AB",
+      "name": "Órgão de Apelação",
+      "kind": "court",
+      "decisionRule": "panel",
+      "note": "Paralisado desde 2019 por falta de quórum; pode ser reativado em jogo."
+    }
+  ],
+  "offices": [
+    {
+      "id": "wto_dg",
+      "title": "Diretor(a)-Geral da OMC",
+      "termYears": 4,
+      "access": "eleicao_por_estados",
+      "selectionBody": "WTO_MC"
+    }
+  ],
+  "description": "Regras do comércio, rodadas de negociação por consenso e painéis de disputa com retaliação autorizada."
+}

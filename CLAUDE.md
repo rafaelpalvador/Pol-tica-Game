@@ -1,0 +1,33 @@
+# MANDATO — instruções para o Claude
+
+Simulador político-RPG global. **Leia antes de mexer:** `docs/SPEC.md` (fonte da verdade do design) e `docs/ROADMAP.md` (módulo atual e próximos).
+
+## Regras invioláveis
+1. **Camadas:** `/engine` é lógica pura e determinística. Nunca importa `ai/`, `ui/`, `platform/`, `tools/` nem módulos `node:`. Nunca usa `Math.random`, `Date`, `performance`, `process`. (Há teste que garante.)
+2. **Acaso:** só via `ctx.rng(...chaves)` (fluxo derivado da semente + turno + chaves). Nunca guarde RNG no estado.
+3. **Conteúdo é dado:** países, regimes, organizações, bens, normas e parâmetros de balanceamento ficam em `/data` (JSON), validados por esquemas `zod` em `engine/schema`. Nada de `if (país === 'BRA')` no motor.
+4. **Mudanças de estado** só por sistemas do pipeline (`engine/sim/systems`) ou por `Command`s validados. Efeitos futuros são `EffectSpec` serializáveis na fila de atraso — nunca closures.
+5. **Iteração estável:** percorra países via `ctx.countries()` (ordem por id). Não dependa da ordem de chaves de objetos montados em tempo de execução.
+6. **Sistemas novos se somam:** registre em `engine/sim/systems/index.ts` com a fase certa (SPEC §5.3). Não reescreva sistemas de outros módulos sem atualizar a SPEC.
+7. **IA generativa nunca decide números** (SPEC §26): devolve texto + classificação em enums; o motor calcula.
+8. **Pessoas reais:** só dados públicos; traços ocultos sorteados por partida; nada de crimes roteirizados (SPEC §27).
+
+## Antes de cada commit
+```bash
+npm run check        # typecheck + validação de /data + testes
+npm run sim -- --turns 2600   # 50 anos do mundo inteiro, invariantes no fim
+```
+Um módulo só termina com tudo verde e com a seção correspondente do ROADMAP marcada.
+
+## Mapa do código
+- `engine/core` — rng, tempo, hash, matemática
+- `engine/schema` — esquemas zod (dados) e tipos resolvidos
+- `engine/data` — registro: valida, cruza referências, gera campos B/C (`generate.ts`)
+- `engine/state` — estado de runtime, criação do mundo, saves
+- `engine/sim` — pipeline, fila de atraso, comandos, invariantes, sistemas
+- `platform/node` — leitura de `/data` e persistência SQLite (`node:sqlite`)
+- `tools` — CLIs (`validate`, `sim`)
+- `tests` — vitest (headless longo com `MANDATO_LONG=1`)
+
+## Idioma
+Código e identificadores em inglês; textos do jogo, comentários de design e docs em português do Brasil.

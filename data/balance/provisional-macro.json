@@ -1,0 +1,43 @@
+{
+  "note": "Parâmetros da macro agregada provisória do Módulo 1. Será substituída pela macro completa no Módulo 6.",
+  "growthHalfLifeWeeks": 26,
+  "growthShockAnnualSd": 0.012,
+  "inflationHalfLifeWeeksMin": 13,
+  "inflationHalfLifeWeeksMaxExtra": 104,
+  "inflationShockAnnualSd": 0.006,
+  "unemploymentHalfLifeWeeks": 52,
+  "okunCoefficient": 0.4,
+  "policyRateSmoothingHalfLifeWeeks": 8,
+  "neutralRealRate": 0.015,
+  "taylorInflationWeight": 0.5,
+  "taylorGapWeight": 0.5,
+  "primaryBalanceHalfLifeWeeks": 104,
+  "implicitRateHalfLifeWeeks": 156,
+  "popGrowthDriftHalfLifeYears": 40,
+  "popGrowthLongRun": 0.002,
+  "bounds": {
+    "growth": [
+      -0.15,
+      0.15
+    ],
+    "inflation": [
+      -0.05,
+      50
+    ],
+    "policyRate": [
+      0,
+      2
+    ],
+    "unemployment": [
+      0.005,
+      0.5
+    ],
+    "debtToGdp": [
+      0,
+      5
+    ]
+  },
+  "fiscalDebtResponse": 0.06,
+  "potentialGrowthLongRun": 0.018,
+  "potentialGrowthDriftHalfLifeYears": 30
+}

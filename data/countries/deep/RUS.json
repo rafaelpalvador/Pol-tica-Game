@@ -1,0 +1,64 @@
+{
+  "id": "RUS",
+  "name": "Rússia",
+  "capital": "Moscou",
+  "currency": "RUB",
+  "regime": "competitive_autocracy",
+  "populationM": 144,
+  "federal": true,
+  "reelectionLimit": 1,
+  "legislature": {
+    "lower": {
+      "name": "Duma Estatal",
+      "seats": 450,
+      "electoral": "parallel_mixed",
+      "termYears": 5
+    },
+    "upper": {
+      "name": "Conselho da Federação",
+      "seats": 170,
+      "electoral": "appointed"
+    }
+  },
+  "checks": {
+    "centralBankIndependence": 0.45,
+    "judiciaryAutonomy": 0.1,
+    "pressFreedom": 0.05,
+    "militaryCivilianControl": 0.6,
+    "federalism": 0.25,
+    "partyDiscipline": 0.95
+  },
+  "structuralTraits": [
+    "nuclear_power",
+    "un_security_council_p5",
+    "energy_exporter",
+    "commodity_export_dependent",
+    "sanctioned_economy",
+    "war_economy",
+    "great_power",
+    "federal_state"
+  ],
+  "economy": {
+    "gdpUsdBn": 2100,
+    "debtToGdp": 0.2,
+    "inflation": 0.08,
+    "inflationTarget": 0.04,
+    "policyRate": 0.165,
+    "unemployment": 0.025,
+    "gini": 0.36,
+    "potentialGrowth": 0.012,
+    "primaryBalance": -0.015,
+    "popGrowth": -0.002
+  },
+  "calendar": {
+    "executive": {
+      "last": 2024,
+      "month": 3
+    },
+    "lower": {
+      "last": 2026,
+      "month": 9
+    }
+  },
+  "lod": "A"
+}

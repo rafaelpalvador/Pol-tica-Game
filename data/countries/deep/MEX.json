@@ -1,0 +1,75 @@
+{
+  "id": "MEX",
+  "name": "México",
+  "capital": "Cidade do México",
+  "currency": "MXN",
+  "regime": "presidential_dominant",
+  "populationM": 132,
+  "federal": true,
+  "headOfState": {
+    "title": "Presidente da República",
+    "selection": "eleicao_direta",
+    "termYears": 6
+  },
+  "executiveElectoral": "plurality",
+  "reelectionLimit": 0,
+  "legislature": {
+    "lower": {
+      "name": "Câmara dos Deputados",
+      "seats": 500,
+      "electoral": "parallel_mixed",
+      "termYears": 3
+    },
+    "upper": {
+      "name": "Senado da República",
+      "seats": 128,
+      "electoral": "parallel_mixed",
+      "termYears": 6,
+      "fixedTerm": true
+    }
+  },
+  "checks": {
+    "centralBankIndependence": 0.75,
+    "judiciaryAutonomy": 0.45,
+    "pressFreedom": 0.5,
+    "militaryCivilianControl": 0.65,
+    "federalism": 0.55,
+    "partyDiscipline": 0.75
+  },
+  "structuralTraits": [
+    "manufacturing_hub",
+    "federal_state",
+    "dominant_party",
+    "large_informal_sector",
+    "regional_power",
+    "energy_exporter",
+    "export_led_growth"
+  ],
+  "economy": {
+    "gdpUsdBn": 1850,
+    "debtToGdp": 0.58,
+    "inflation": 0.04,
+    "inflationTarget": 0.03,
+    "policyRate": 0.075,
+    "unemployment": 0.027,
+    "gini": 0.43,
+    "potentialGrowth": 0.02,
+    "primaryBalance": 0.005,
+    "popGrowth": 0.007
+  },
+  "calendar": {
+    "executive": {
+      "last": 2024,
+      "month": 6
+    },
+    "lower": {
+      "last": 2024,
+      "month": 6
+    },
+    "upper": {
+      "last": 2024,
+      "month": 6
+    }
+  },
+  "lod": "A"
+}

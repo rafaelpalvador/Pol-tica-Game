@@ -1,0 +1,59 @@
+{
+  "id": "GBR",
+  "name": "Reino Unido",
+  "capital": "Londres",
+  "currency": "GBP",
+  "regime": "parliamentary_westminster",
+  "populationM": 69.5,
+  "federal": false,
+  "headOfState": {
+    "title": "Monarca",
+    "selection": "heranca",
+    "termYears": null
+  },
+  "legislature": {
+    "lower": {
+      "name": "Câmara dos Comuns",
+      "seats": 650
+    },
+    "upper": {
+      "name": "Câmara dos Lordes",
+      "seats": 800
+    }
+  },
+  "checks": {
+    "centralBankIndependence": 0.9,
+    "judiciaryAutonomy": 0.9,
+    "pressFreedom": 0.85,
+    "militaryCivilianControl": 0.95,
+    "federalism": 0.3,
+    "partyDiscipline": 0.85
+  },
+  "structuralTraits": [
+    "nuclear_power",
+    "un_security_council_p5",
+    "financial_center",
+    "monarchy_ceremonial",
+    "high_public_debt",
+    "great_power"
+  ],
+  "economy": {
+    "gdpUsdBn": 3900,
+    "debtToGdp": 1.01,
+    "inflation": 0.035,
+    "inflationTarget": 0.02,
+    "policyRate": 0.04,
+    "unemployment": 0.048,
+    "gini": 0.35,
+    "potentialGrowth": 0.013,
+    "primaryBalance": -0.02,
+    "popGrowth": 0.006
+  },
+  "calendar": {
+    "lower": {
+      "last": 2024,
+      "month": 7
+    }
+  },
+  "lod": "A"
+}

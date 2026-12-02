@@ -1,0 +1,56 @@
+{
+  "id": "absolute_monarchy",
+  "name": "Monarquia absoluta",
+  "family": "autocracy",
+  "description": "O monarca governa; a família real é o seletorado, a renda vem de recursos naturais e a sucessão é a grande disputa.",
+  "headOfState": {
+    "title": "Monarca",
+    "selection": "heranca",
+    "termYears": null
+  },
+  "headOfGovernment": {
+    "title": "Primeiro-Ministro / Príncipe herdeiro",
+    "selection": "nomeacao",
+    "termYears": null,
+    "sameAsHeadOfState": false
+  },
+  "executive": {
+    "reelectionLimit": null,
+    "confidence": "none",
+    "impeachment": false,
+    "dissolution": true,
+    "decreePower": 1.0
+  },
+  "legislature": {
+    "chambers": 1,
+    "lower": {
+      "name": "Conselho Consultivo",
+      "electoral": "appointed",
+      "termYears": 4,
+      "fixedTerm": true
+    }
+  },
+  "executiveElectoral": "royal_succession",
+  "electoralCompetitiveness": 0.0,
+  "selectorate": {
+    "body": "Família real",
+    "cycleYears": null
+  },
+  "defaultChecks": {
+    "centralBankIndependence": 0.4,
+    "judiciaryAutonomy": 0.15,
+    "pressFreedom": 0.1,
+    "militaryCivilianControl": 0.7,
+    "federalism": 0.1,
+    "partyDiscipline": 1.0
+  },
+  "defaultNorms": [
+    "royal_consensus",
+    "statistics_integrity"
+  ],
+  "mechanics": [
+    "succession_crisis",
+    "rentier_state",
+    "royal_family_factions"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "presidential_bipartisan_federal",
+  "name": "Presidencialismo federal bipartidário",
+  "family": "democracy",
+  "description": "Colégio eleitoral, estados-pêndulo, primárias internas ferozes, lobby legal e judiciário forte.",
+  "headOfState": {
+    "title": "Presidente",
+    "selection": "eleicao_indireta",
+    "termYears": 4
+  },
+  "headOfGovernment": {
+    "sameAsHeadOfState": true
+  },
+  "executive": {
+    "reelectionLimit": 1,
+    "confidence": "none",
+    "impeachment": true,
+    "dissolution": false,
+    "decreePower": 0.4
+  },
+  "legislature": {
+    "chambers": 2,
+    "lower": {
+      "name": "Câmara dos Representantes",
+      "electoral": "plurality",
+      "termYears": 2,
+      "fixedTerm": true
+    },
+    "upper": {
+      "name": "Senado",
+      "electoral": "plurality_staggered",
+      "termYears": 6,
+      "fixedTerm": true
+    }
+  },
+  "executiveElectoral": "electoral_college",
+  "electoralCompetitiveness": 0.9,
+  "defaultChecks": {
+    "centralBankIndependence": 0.85,
+    "judiciaryAutonomy": 0.85,
+    "pressFreedom": 0.8,
+    "militaryCivilianControl": 0.9,
+    "federalism": 0.85,
+    "partyDiscipline": 0.6
+  },
+  "defaultNorms": [
+    "peaceful_transfer",
+    "elections_on_schedule",
+    "court_size_fixed",
+    "police_not_partisan",
+    "central_bank_autonomy",
+    "statistics_integrity",
+    "press_access",
+    "opposition_respected",
+    "emergency_powers_limited",
+    "civilian_control",
+    "term_limits_respected",
+    "judicial_rulings_obeyed"
+  ],
+  "mechanics": [
+    "primaries",
+    "swing_states",
+    "pacs",
+    "filibuster",
+    "midterms",
+    "supreme_court_appointments"
+  ]
+}

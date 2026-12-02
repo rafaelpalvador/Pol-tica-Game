@@ -1,0 +1,74 @@
+{
+  "id": "DEU",
+  "name": "Alemanha",
+  "capital": "Berlim",
+  "currency": "EUR",
+  "regime": "parliamentary_consensus",
+  "populationM": 83.5,
+  "federal": true,
+  "headOfState": {
+    "title": "Presidente Federal",
+    "selection": "eleicao_indireta",
+    "termYears": 5
+  },
+  "headOfGovernment": {
+    "title": "Chanceler Federal",
+    "selection": "voto_parlamentar",
+    "termYears": null,
+    "sameAsHeadOfState": false
+  },
+  "confidence": "constructive",
+  "legislature": {
+    "lower": {
+      "name": "Bundestag",
+      "seats": 630,
+      "electoral": "mixed_member_proportional"
+    },
+    "upper": {
+      "name": "Bundesrat",
+      "seats": 69,
+      "electoral": "indirect"
+    }
+  },
+  "checks": {
+    "centralBankIndependence": 0.9,
+    "judiciaryAutonomy": 0.9,
+    "pressFreedom": 0.9,
+    "militaryCivilianControl": 0.95,
+    "federalism": 0.85,
+    "partyDiscipline": 0.85
+  },
+  "structuralTraits": [
+    "manufacturing_hub",
+    "export_led_growth",
+    "eurozone_member",
+    "federal_state",
+    "aging_population",
+    "energy_importer",
+    "coalition_politics",
+    "strong_judiciary"
+  ],
+  "economy": {
+    "gdpUsdBn": 5000,
+    "debtToGdp": 0.64,
+    "inflation": 0.022,
+    "inflationTarget": 0.02,
+    "policyRate": 0.02,
+    "unemployment": 0.035,
+    "gini": 0.31,
+    "potentialGrowth": 0.008,
+    "primaryBalance": -0.01,
+    "popGrowth": 0.001
+  },
+  "calendar": {
+    "lower": {
+      "last": 2025,
+      "month": 2
+    },
+    "headOfState": {
+      "last": 2022,
+      "month": 2
+    }
+  },
+  "lod": "A"
+}

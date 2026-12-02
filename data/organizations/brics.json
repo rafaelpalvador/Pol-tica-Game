@@ -1,0 +1,44 @@
+{
+  "id": "BRICS",
+  "acronym": "BRICS",
+  "name": "BRICS",
+  "kind": "forum",
+  "founded": 2009,
+  "members": {
+    "list": [
+      "BRA",
+      "RUS",
+      "IND",
+      "CHN",
+      "ZAF",
+      "EGY",
+      "ETH",
+      "IRN",
+      "ARE",
+      "IDN"
+    ]
+  },
+  "bodies": [
+    {
+      "id": "BRICS_SUMMIT",
+      "name": "Cúpula",
+      "kind": "summit",
+      "decisionRule": "consensus"
+    },
+    {
+      "id": "NDB",
+      "name": "Novo Banco de Desenvolvimento",
+      "kind": "bank",
+      "decisionRule": "weighted"
+    }
+  ],
+  "offices": [
+    {
+      "id": "ndb_pres",
+      "title": "Presidente do Novo Banco de Desenvolvimento",
+      "termYears": 5,
+      "access": "rotacao"
+    }
+  ],
+  "description": "Fórum de grandes emergentes; banco de desenvolvimento próprio e agenda de pagamentos fora do dólar."
+}

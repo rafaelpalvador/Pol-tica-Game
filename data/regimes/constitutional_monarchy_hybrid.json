@@ -1,0 +1,60 @@
+{
+  "id": "constitutional_monarchy_hybrid",
+  "name": "Monarquia constitucional híbrida",
+  "family": "hybrid",
+  "description": "Monarca com poderes reais convive com parlamento eleito e primeiro-ministro; o palácio arbitra.",
+  "headOfState": {
+    "title": "Monarca",
+    "selection": "heranca",
+    "termYears": null
+  },
+  "headOfGovernment": {
+    "title": "Primeiro-Ministro",
+    "selection": "nomeacao",
+    "termYears": null,
+    "sameAsHeadOfState": false
+  },
+  "executive": {
+    "reelectionLimit": null,
+    "confidence": "simple",
+    "impeachment": false,
+    "dissolution": true,
+    "decreePower": 0.6
+  },
+  "legislature": {
+    "chambers": 2,
+    "lower": {
+      "name": "Câmara dos Representantes",
+      "electoral": "closed_list_pr",
+      "termYears": 5,
+      "fixedTerm": false
+    },
+    "upper": {
+      "name": "Câmara dos Conselheiros",
+      "electoral": "appointed",
+      "termYears": null,
+      "fixedTerm": false
+    }
+  },
+  "executiveElectoral": "indirect_parliamentary",
+  "electoralCompetitiveness": 0.5,
+  "defaultChecks": {
+    "centralBankIndependence": 0.5,
+    "judiciaryAutonomy": 0.4,
+    "pressFreedom": 0.35,
+    "militaryCivilianControl": 0.6,
+    "federalism": 0.2,
+    "partyDiscipline": 0.6
+  },
+  "defaultNorms": [
+    "peaceful_transfer",
+    "elections_on_schedule",
+    "royal_consensus",
+    "statistics_integrity",
+    "civilian_control"
+  ],
+  "mechanics": [
+    "palace_arbiter",
+    "no_confidence"
+  ]
+}

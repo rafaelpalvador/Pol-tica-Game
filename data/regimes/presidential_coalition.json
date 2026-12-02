@@ -1,0 +1,67 @@
+{
+  "id": "presidential_coalition",
+  "name": "Presidencialismo de coalizão",
+  "family": "democracy",
+  "description": "Presidente com mandato fixo e congresso fragmentado: governar exige distribuir ministérios e verbas; a base que se esfarela abre caminho ao impeachment.",
+  "headOfState": {
+    "title": "Presidente da República",
+    "selection": "eleicao_direta",
+    "termYears": 4
+  },
+  "headOfGovernment": {
+    "sameAsHeadOfState": true
+  },
+  "executive": {
+    "reelectionLimit": 1,
+    "confidence": "none",
+    "impeachment": true,
+    "dissolution": false,
+    "decreePower": 0.5
+  },
+  "legislature": {
+    "chambers": 2,
+    "lower": {
+      "name": "Câmara dos Deputados",
+      "electoral": "open_list_pr",
+      "termYears": 4,
+      "fixedTerm": true
+    },
+    "upper": {
+      "name": "Senado",
+      "electoral": "plurality_staggered",
+      "termYears": 8,
+      "fixedTerm": true
+    }
+  },
+  "executiveElectoral": "two_round",
+  "electoralCompetitiveness": 0.9,
+  "defaultChecks": {
+    "centralBankIndependence": 0.7,
+    "judiciaryAutonomy": 0.75,
+    "pressFreedom": 0.7,
+    "militaryCivilianControl": 0.75,
+    "federalism": 0.5,
+    "partyDiscipline": 0.35
+  },
+  "defaultNorms": [
+    "peaceful_transfer",
+    "elections_on_schedule",
+    "court_size_fixed",
+    "police_not_partisan",
+    "central_bank_autonomy",
+    "statistics_integrity",
+    "press_access",
+    "opposition_respected",
+    "emergency_powers_limited",
+    "civilian_control",
+    "term_limits_respected",
+    "judicial_rulings_obeyed"
+  ],
+  "mechanics": [
+    "coalition_ministries",
+    "budget_amendments",
+    "impeachment",
+    "fragmented_congress",
+    "provisional_decrees"
+  ]
+}

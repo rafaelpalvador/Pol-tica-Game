@@ -1,0 +1,39 @@
+{
+  "id": "ASEAN",
+  "acronym": "ASEAN",
+  "name": "Associação de Nações do Sudeste Asiático",
+  "kind": "regional_bloc",
+  "founded": 1967,
+  "members": {
+    "list": [
+      "BRN",
+      "KHM",
+      "IDN",
+      "LAO",
+      "MYS",
+      "MMR",
+      "PHL",
+      "SGP",
+      "THA",
+      "VNM",
+      "TLS"
+    ]
+  },
+  "bodies": [
+    {
+      "id": "ASEAN_SUMMIT",
+      "name": "Cúpula",
+      "kind": "summit",
+      "decisionRule": "consensus"
+    }
+  ],
+  "offices": [
+    {
+      "id": "asean_sg",
+      "title": "Secretário(a)-Geral da ASEAN",
+      "termYears": 5,
+      "access": "rotacao"
+    }
+  ],
+  "description": "Consenso e não interferência; área de livre comércio."
+}

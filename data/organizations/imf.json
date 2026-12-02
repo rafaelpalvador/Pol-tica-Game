@@ -1,0 +1,38 @@
+{
+  "id": "IMF",
+  "acronym": "FMI",
+  "name": "Fundo Monetário Internacional",
+  "kind": "financial",
+  "founded": 1944,
+  "members": {
+    "universe": "UN",
+    "exclude": [
+      "PRK",
+      "CUB",
+      "MCO"
+    ],
+    "include": [
+      "XKX"
+    ]
+  },
+  "bodies": [
+    {
+      "id": "IMF_BOARD",
+      "name": "Diretoria Executiva",
+      "kind": "council",
+      "decisionRule": "weighted",
+      "note": "Votos ponderados por cotas; decisões-chave exigem 85% (veto de fato dos EUA)."
+    }
+  ],
+  "offices": [
+    {
+      "id": "imf_md",
+      "title": "Diretor(a)-Gerente do FMI",
+      "termYears": 5,
+      "access": "eleicao_por_estados",
+      "selectionBody": "IMF_BOARD",
+      "convention": "Tradicionalmente um europeu."
+    }
+  ],
+  "description": "Programas de resgate com condicionalidades, supervisão macroeconômica e cotas."
+}

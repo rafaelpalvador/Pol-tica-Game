@@ -1,0 +1,68 @@
+{
+  "id": "USA",
+  "name": "Estados Unidos",
+  "capital": "Washington, D.C.",
+  "currency": "USD",
+  "regime": "presidential_bipartisan_federal",
+  "populationM": 342,
+  "federal": true,
+  "legislature": {
+    "lower": {
+      "name": "Câmara dos Representantes",
+      "seats": 435
+    },
+    "upper": {
+      "name": "Senado",
+      "seats": 100
+    }
+  },
+  "checks": {
+    "centralBankIndependence": 0.85,
+    "judiciaryAutonomy": 0.8,
+    "pressFreedom": 0.75,
+    "militaryCivilianControl": 0.9,
+    "federalism": 0.85,
+    "partyDiscipline": 0.7
+  },
+  "structuralTraits": [
+    "reserve_currency_issuer",
+    "nuclear_power",
+    "un_security_council_p5",
+    "tech_leader",
+    "financial_center",
+    "federal_state",
+    "strong_judiciary",
+    "polarized_two_party",
+    "great_power",
+    "energy_exporter",
+    "high_public_debt"
+  ],
+  "economy": {
+    "gdpUsdBn": 30300,
+    "debtToGdp": 1.22,
+    "inflation": 0.028,
+    "inflationTarget": 0.02,
+    "policyRate": 0.04,
+    "unemployment": 0.043,
+    "gini": 0.41,
+    "potentialGrowth": 0.02,
+    "primaryBalance": -0.035,
+    "popGrowth": 0.005
+  },
+  "calendar": {
+    "executive": {
+      "last": 2024,
+      "month": 11
+    },
+    "lower": {
+      "last": 2026,
+      "month": 11
+    },
+    "upper": {
+      "last": 2026,
+      "month": 11,
+      "staggerYears": 2
+    }
+  },
+  "lod": "A"
+}

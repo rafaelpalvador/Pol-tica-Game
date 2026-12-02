@@ -1,0 +1,62 @@
+{
+  "id": "NATO",
+  "acronym": "OTAN",
+  "name": "Organização do Tratado do Atlântico Norte",
+  "kind": "military",
+  "founded": 1949,
+  "members": {
+    "list": [
+      "ALB",
+      "BEL",
+      "BGR",
+      "CAN",
+      "HRV",
+      "CZE",
+      "DNK",
+      "EST",
+      "FIN",
+      "FRA",
+      "DEU",
+      "GRC",
+      "HUN",
+      "ISL",
+      "ITA",
+      "LVA",
+      "LTU",
+      "LUX",
+      "MNE",
+      "NLD",
+      "MKD",
+      "NOR",
+      "POL",
+      "PRT",
+      "ROU",
+      "SVK",
+      "SVN",
+      "ESP",
+      "SWE",
+      "TUR",
+      "GBR",
+      "USA"
+    ]
+  },
+  "bodies": [
+    {
+      "id": "NAC",
+      "name": "Conselho do Atlântico Norte",
+      "kind": "council",
+      "decisionRule": "unanimity"
+    }
+  ],
+  "offices": [
+    {
+      "id": "nato_sg",
+      "title": "Secretário(a)-Geral da OTAN",
+      "termYears": 4,
+      "access": "eleicao_por_estados",
+      "selectionBody": "NAC",
+      "convention": "Tradicionalmente um europeu."
+    }
+  ],
+  "description": "Defesa coletiva (artigo 5), metas de gasto militar e expansão por unanimidade."
+}

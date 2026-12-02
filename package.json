@@ -1,0 +1,28 @@
+{
+  "name": "mandato",
+  "version": "0.1.0",
+  "description": "MANDATO — simulador político-RPG global",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "validate": "tsx tools/validate-data.ts",
+    "sim": "tsx tools/headless.ts",
+    "check": "npm run typecheck && npm run validate && npm test"
+  },
+  "dependencies": {
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

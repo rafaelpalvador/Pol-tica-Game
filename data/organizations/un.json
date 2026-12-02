@@ -1,0 +1,53 @@
+{
+  "id": "UN",
+  "acronym": "ONU",
+  "name": "Organização das Nações Unidas",
+  "kind": "universal",
+  "founded": 1945,
+  "members": {
+    "universe": "UN"
+  },
+  "bodies": [
+    {
+      "id": "UNGA",
+      "name": "Assembleia Geral",
+      "kind": "assembly",
+      "decisionRule": "majority",
+      "note": "1 país = 1 voto; questões importantes exigem 2/3; resoluções não vinculantes."
+    },
+    {
+      "id": "UNSC",
+      "name": "Conselho de Segurança",
+      "kind": "council",
+      "decisionRule": "qualified_majority",
+      "seats": 15,
+      "permanentMembers": [
+        "USA",
+        "GBR",
+        "FRA",
+        "RUS",
+        "CHN"
+      ],
+      "veto": true,
+      "electedTermYears": 2,
+      "note": "9 votos favoráveis e nenhum veto do P5; resoluções vinculantes."
+    },
+    {
+      "id": "UNSEC",
+      "name": "Secretariado",
+      "kind": "secretariat",
+      "decisionRule": "appointment"
+    }
+  ],
+  "offices": [
+    {
+      "id": "un_sg",
+      "title": "Secretário(a)-Geral da ONU",
+      "termYears": 5,
+      "access": "eleicao_por_estados",
+      "selectionBody": "UNSC",
+      "convention": "Não pode ser cidadão do P5; rotação regional informal."
+    }
+  ],
+  "description": "Paz e segurança, direitos humanos, desenvolvimento. Não tem exército próprio: missões de paz dependem de tropas dos membros."
+}

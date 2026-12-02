@@ -1,0 +1,116 @@
+{
+  "goods": [
+    {
+      "id": "oil",
+      "name": "Petróleo (Brent)",
+      "category": "energy",
+      "unit": "US$/barril",
+      "basePrice": 75,
+      "annualVolatility": 0.3
+    },
+    {
+      "id": "gas",
+      "name": "Gás natural",
+      "category": "energy",
+      "unit": "US$/MMBtu",
+      "basePrice": 10,
+      "annualVolatility": 0.45
+    },
+    {
+      "id": "coal",
+      "name": "Carvão",
+      "category": "energy",
+      "unit": "US$/t",
+      "basePrice": 110,
+      "annualVolatility": 0.35
+    },
+    {
+      "id": "wheat",
+      "name": "Trigo",
+      "category": "agriculture",
+      "unit": "US$/t",
+      "basePrice": 230,
+      "annualVolatility": 0.25
+    },
+    {
+      "id": "corn",
+      "name": "Milho",
+      "category": "agriculture",
+      "unit": "US$/t",
+      "basePrice": 190,
+      "annualVolatility": 0.25
+    },
+    {
+      "id": "soy",
+      "name": "Soja",
+      "category": "agriculture",
+      "unit": "US$/t",
+      "basePrice": 380,
+      "annualVolatility": 0.22
+    },
+    {
+      "id": "beef",
+      "name": "Carne bovina",
+      "category": "agriculture",
+      "unit": "US$/t",
+      "basePrice": 5500,
+      "annualVolatility": 0.15
+    },
+    {
+      "id": "fertilizers",
+      "name": "Fertilizantes",
+      "category": "agriculture",
+      "unit": "US$/t",
+      "basePrice": 350,
+      "annualVolatility": 0.35
+    },
+    {
+      "id": "iron_ore",
+      "name": "Minério de ferro",
+      "category": "metals",
+      "unit": "US$/t",
+      "basePrice": 100,
+      "annualVolatility": 0.3
+    },
+    {
+      "id": "copper",
+      "name": "Cobre",
+      "category": "metals",
+      "unit": "US$/t",
+      "basePrice": 9500,
+      "annualVolatility": 0.25
+    },
+    {
+      "id": "lithium",
+      "name": "Lítio",
+      "category": "metals",
+      "unit": "US$/t",
+      "basePrice": 11000,
+      "annualVolatility": 0.5
+    },
+    {
+      "id": "gold",
+      "name": "Ouro",
+      "category": "metals",
+      "unit": "US$/oz",
+      "basePrice": 3000,
+      "annualVolatility": 0.15
+    },
+    {
+      "id": "semiconductors",
+      "name": "Semicondutores",
+      "category": "industry",
+      "unit": "índice",
+      "basePrice": 100,
+      "annualVolatility": 0.2
+    },
+    {
+      "id": "manufactures",
+      "name": "Manufaturados",
+      "category": "industry",
+      "unit": "índice",
+      "basePrice": 100,
+      "annualVolatility": 0.08
+    }
+  ]
+}

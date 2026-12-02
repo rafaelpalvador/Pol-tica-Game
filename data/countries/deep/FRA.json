@@ -1,0 +1,62 @@
+{
+  "id": "FRA",
+  "name": "França",
+  "capital": "Paris",
+  "currency": "EUR",
+  "regime": "semi_presidential",
+  "populationM": 66.6,
+  "federal": false,
+  "legislature": {
+    "lower": {
+      "name": "Assembleia Nacional",
+      "seats": 577,
+      "electoral": "two_round",
+      "termYears": 5
+    },
+    "upper": {
+      "name": "Senado",
+      "seats": 348,
+      "electoral": "indirect",
+      "termYears": 6
+    }
+  },
+  "checks": {
+    "centralBankIndependence": 0.9,
+    "judiciaryAutonomy": 0.8,
+    "pressFreedom": 0.8,
+    "militaryCivilianControl": 0.9,
+    "federalism": 0.2,
+    "partyDiscipline": 0.75
+  },
+  "structuralTraits": [
+    "nuclear_power",
+    "un_security_council_p5",
+    "eurozone_member",
+    "high_public_debt",
+    "great_power",
+    "aging_population"
+  ],
+  "economy": {
+    "gdpUsdBn": 3300,
+    "debtToGdp": 1.16,
+    "inflation": 0.012,
+    "inflationTarget": 0.02,
+    "policyRate": 0.02,
+    "unemployment": 0.076,
+    "gini": 0.3,
+    "potentialGrowth": 0.011,
+    "primaryBalance": -0.035,
+    "popGrowth": 0.002
+  },
+  "calendar": {
+    "executive": {
+      "last": 2022,
+      "month": 4
+    },
+    "lower": {
+      "last": 2024,
+      "month": 7
+    }
+  },
+  "lod": "A"
+}

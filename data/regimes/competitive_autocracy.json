@@ -1,0 +1,55 @@
+{
+  "id": "competitive_autocracy",
+  "name": "Autocracia competitiva",
+  "family": "hybrid",
+  "description": "Há eleições, mas o campo é inclinado: mídia controlada, oposição perseguida, cooptação; o risco vem de protestos, elites e golpes palacianos.",
+  "headOfState": {
+    "title": "Presidente",
+    "selection": "eleicao_direta",
+    "termYears": 6
+  },
+  "headOfGovernment": {
+    "sameAsHeadOfState": true
+  },
+  "executive": {
+    "reelectionLimit": null,
+    "confidence": "none",
+    "impeachment": false,
+    "dissolution": true,
+    "decreePower": 0.85
+  },
+  "legislature": {
+    "chambers": 1,
+    "lower": {
+      "name": "Assembleia",
+      "electoral": "parallel_mixed",
+      "termYears": 5,
+      "fixedTerm": true
+    }
+  },
+  "executiveElectoral": "two_round",
+  "electoralCompetitiveness": 0.3,
+  "defaultChecks": {
+    "centralBankIndependence": 0.35,
+    "judiciaryAutonomy": 0.25,
+    "pressFreedom": 0.2,
+    "militaryCivilianControl": 0.45,
+    "federalism": 0.2,
+    "partyDiscipline": 0.85
+  },
+  "defaultNorms": [
+    "peaceful_transfer",
+    "elections_on_schedule",
+    "central_bank_autonomy",
+    "statistics_integrity",
+    "civilian_control"
+  ],
+  "mechanics": [
+    "tilted_field",
+    "media_control",
+    "elite_cooptation",
+    "palace_coup",
+    "mass_protest",
+    "election_fraud"
+  ]
+}

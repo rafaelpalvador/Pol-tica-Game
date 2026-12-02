@@ -1,0 +1,41 @@
+{
+  "id": "OPEC",
+  "acronym": "OPEP",
+  "name": "Organização dos Países Exportadores de Petróleo",
+  "kind": "cartel",
+  "founded": 1960,
+  "members": {
+    "list": [
+      "DZA",
+      "COG",
+      "GNQ",
+      "GAB",
+      "IRN",
+      "IRQ",
+      "KWT",
+      "LBY",
+      "NGA",
+      "SAU",
+      "ARE",
+      "VEN"
+    ]
+  },
+  "bodies": [
+    {
+      "id": "OPEC_CONF",
+      "name": "Conferência",
+      "kind": "summit",
+      "decisionRule": "consensus"
+    }
+  ],
+  "offices": [
+    {
+      "id": "opec_sg",
+      "title": "Secretário(a)-Geral da OPEP",
+      "termYears": 3,
+      "access": "eleicao_por_estados",
+      "selectionBody": "OPEC_CONF"
+    }
+  ],
+  "description": "Cotas de produção de petróleo (com aliados da OPEP+)."
+}

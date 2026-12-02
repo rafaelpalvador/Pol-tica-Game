@@ -1,0 +1,18 @@
+{
+  "norms": [
+    { "id": "peaceful_transfer",        "name": "Transferência pacífica do poder",        "description": "Quem perde a eleição reconhece a derrota e entrega o cargo." },
+    { "id": "elections_on_schedule",    "name": "Eleições no calendário",                 "description": "Eleições não são adiadas por conveniência do governo." },
+    { "id": "court_size_fixed",         "name": "Tamanho da corte intocável",             "description": "Não se muda o número de juízes da corte suprema para mudar a maioria." },
+    { "id": "police_not_partisan",      "name": "Polícia não é arma partidária",          "description": "Órgãos de investigação não são usados contra adversários políticos." },
+    { "id": "central_bank_autonomy",    "name": "Autonomia do banco central",             "description": "O governo não demite a diretoria do BC por discordar dos juros." },
+    { "id": "statistics_integrity",     "name": "Estatísticas oficiais íntegras",         "description": "O governo não maquia dados do instituto de estatística." },
+    { "id": "press_access",             "name": "Imprensa tem acesso",                    "description": "O governo não cassa concessões nem persegue jornalistas críticos." },
+    { "id": "opposition_respected",     "name": "Oposição legítima",                      "description": "A oposição é tratada como adversária, não como inimiga a ser presa." },
+    { "id": "emergency_powers_limited", "name": "Poderes de emergência limitados",        "description": "Estados de exceção são curtos, justificados e controlados pelo parlamento." },
+    { "id": "civilian_control",         "name": "Militares fora da política",             "description": "As Forças Armadas não opinam publicamente nem arbitram disputas políticas." },
+    { "id": "term_limits_respected",    "name": "Limites de mandato respeitados",         "description": "Ninguém muda a constituição para permanecer no poder." },
+    { "id": "judicial_rulings_obeyed",  "name": "Decisões judiciais cumpridas",           "description": "O governo cumpre decisões judiciais, mesmo quando discorda." },
+    { "id": "collective_leadership",    "name": "Liderança coletiva",                     "description": "Em regimes de partido único: decisões no colegiado e sucessão por regras internas." },
+    { "id": "royal_consensus",          "name": "Consenso da família real",               "description": "Em monarquias: a sucessão e as grandes decisões respeitam o conselho da família real." }
+  ]
+}
