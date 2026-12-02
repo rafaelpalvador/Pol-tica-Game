@@ -1,4 +1,7 @@
-import { clamp } from '../core/math.ts';
+import { clamp, round } from '../core/math.ts';
+import { initializePops } from '../economy/pops.ts';
+import { initializeBudget } from '../economy/budget.ts';
+import { initializeGroups } from '../economy/groups.ts';
 import { deriveRng } from '../core/rng.ts';
 import { dateToTurn } from '../core/time.ts';
 import { populateInitialCast, type CastOptions } from '../social/cast.ts';
@@ -44,7 +47,7 @@ function initialZeitgeist(def: CountryDef, registry: Registry, seed: string) {
 export function createCountryState(def: CountryDef, registry: Registry, seed: string): CountryState {
   const e = def.economy;
   // Juro real neutro: metade do neutro global, metade do juro real atual do país (prêmio de risco).
-  const globalNeutral = registry.balance.provisionalMacro.neutralRealRate;
+  const globalNeutral = registry.balance.economy.monetary.neutralRealRate;
   const neutralRealRate = 0.5 * globalNeutral + 0.5 * clamp(e.policyRate - e.inflation, 0.005, 0.08);
   const normStrength: Record<string, number> = {};
   for (const n of [...def.norms].sort()) normStrength[n] = 1;
@@ -73,7 +76,27 @@ export function createCountryState(def: CountryDef, registry: Registry, seed: st
       primaryBalance: e.primaryBalance,
       baselinePrimaryBalance: e.primaryBalance,
       gini: e.gini,
+      potentialLongRun: e.potentialGrowth,
+      outputGap: 0,
+      expectedInflation: e.inflation,
+      riskPremium: round(clamp(e.policyRate - e.inflation - globalNeutral, 0, 0.1), 5),
+      baseRiskPremium: round(clamp(e.policyRate - e.inflation - globalNeutral, 0, 0.1), 5),
+      exchangeRate: 1,
+      depreciation: 0,
+      tradeBalance: 0,
+      baseTradeBalance: 0,
+      reservesMonths: 4,
+      realWageIndex: 1,
+      poverty: 0,
+      primaryTrend: e.primaryBalance,
+      revenue: 0,
+      primarySpending: 0,
+      interestBill: round((0.5 * e.policyRate + 0.5 * (Math.max(e.inflation, 0) + 0.02)) * e.debtToGdp, 6),
     },
+    budget: { payroll: 0, payrollBase: 0, pensionBase: 0, pensionAging: 1, pensionAgeRef: 62, other: 0, taxBase: {}, reference: {}, lastConsumptionTax: 0, execution: 1, supplements: {}, lastBudgetYear: 0, lastBudgetBillId: null },
+    pops: [],
+    groups: {},
+    approval: 0.5,
     elections: initialElections(def, registry),
     zeitgeist: initialZeitgeist(def, registry, seed),
     electorate: { economic: 0, social: 0, national: 0 },
@@ -123,6 +146,9 @@ export function createWorld(registry: Registry, options: CreateWorldOptions = {}
   initializeOffices(world, registry);
   initializeParties(world, registry);
   initializePolicies(world, registry);
+  initializePops(world, registry);
+  initializeBudget(world, registry);
+  initializeGroups(world, registry);
   if (options.player) createPlayer(world, registry, options.player, world.turn, deriveRng(seed, 'player.create'));
   return world;
 }

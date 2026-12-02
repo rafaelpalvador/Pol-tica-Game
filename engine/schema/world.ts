@@ -49,31 +49,4 @@ export const GoodDef = z.object({
 export const GoodsFile = z.object({ goods: z.array(GoodDef) }).strict();
 export type GoodDef = z.infer<typeof GoodDef>;
 
-const Bounds = z.tuple([z.number(), z.number()]).refine(([a, b]) => a < b, 'limite inferior deve ser menor que o superior');
 
-export const ProvisionalMacroBalance = z.object({
-  note: z.string().optional(),
-  growthHalfLifeWeeks: z.number().positive(),
-  growthShockAnnualSd: z.number().min(0),
-  inflationHalfLifeWeeksMin: z.number().positive(),
-  inflationHalfLifeWeeksMaxExtra: z.number().min(0),
-  inflationShockAnnualSd: z.number().min(0),
-  unemploymentHalfLifeWeeks: z.number().positive(),
-  okunCoefficient: z.number().min(0),
-  policyRateSmoothingHalfLifeWeeks: z.number().positive(),
-  neutralRealRate: z.number(),
-  taylorInflationWeight: z.number().min(0),
-  taylorGapWeight: z.number().min(0),
-  primaryBalanceHalfLifeWeeks: z.number().positive(),
-  implicitRateHalfLifeWeeks: z.number().positive(),
-  popGrowthDriftHalfLifeYears: z.number().positive(),
-  popGrowthLongRun: z.number(),
-  /** Regra de Bohn: quanto o superávit primário reage a cada ponto de dívida/PIB acima da referência. */
-  fiscalDebtResponse: z.number().min(0),
-  potentialGrowthLongRun: z.number(),
-  potentialGrowthDriftHalfLifeYears: z.number().positive(),
-  bounds: z.object({
-    growth: Bounds, inflation: Bounds, policyRate: Bounds, unemployment: Bounds, debtToGdp: Bounds,
-  }).strict(),
-}).strict();
-export type ProvisionalMacroBalance = z.infer<typeof ProvisionalMacroBalance>;

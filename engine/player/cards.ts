@@ -15,13 +15,14 @@ import { Phase, type SimSystem, type SystemContext } from '../sim/pipeline.ts';
 import { playerCharacter } from './agenda.ts';
 import { professionOptions } from './create.ts';
 import { openCycle } from './actions.ts';
+import { resolveCabinetCard } from '../economy/cabinet.ts';
 
 /** Custo em blocos de cada resposta. */
 const OPTION_COST: Record<string, number> = { accept: 1, attend: 1, answer: 1, grant: 1 };
 
 export function optionCost(option: string): number { return OPTION_COST[option] ?? 0; }
 
-const OPTIONS: Record<Exclude<CardKind, 'graduation' | 'bill_vote' | 'bill_sanction'>, string[]> = {
+const OPTIONS: Record<Exclude<CardKind, 'graduation' | 'bill_vote' | 'bill_sanction' | 'budget_proposal' | 'minister_request'>, string[]> = {
   invitation: ['decline', 'accept'],
   family_demand: ['ignore', 'attend'],
   press_question: ['ignore', 'answer', 'no_comment'],
@@ -80,6 +81,7 @@ export function resolveCard(ctx: SystemContext, card: CardState, option: string,
       // Legislativo (M5): a escolha vale na hora da votação/sanção.
       if (card.kind === 'bill_vote') p.billVotes[String(card.data.billId)] = option as 'follow' | 'yes' | 'no' | 'abstain';
       if (card.kind === 'bill_sanction') p.billSanctions[String(card.data.billId)] = option as 'sign' | 'veto' | 'veto_partial';
+      if (card.kind === 'budget_proposal' || card.kind === 'minister_request') resolveCabinetCard(ctx, card, option);
       if (card.kind === 'graduation') {
         setRole(ctx.world, reg, me, option, ctx.turn);
         ctx.emit({ type: 'player.graduated', countryId: me.countryId, salience: 0.8, data: { characterId: me.id, role: option } });

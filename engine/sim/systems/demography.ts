@@ -10,7 +10,7 @@ export const demographySystem: SimSystem = {
   id: 'm1.demography',
   phase: Phase.Society,
   run(ctx) {
-    const b = ctx.registry.balance.provisionalMacro;
+    const b = ctx.registry.balance.economy.demography;
     const W = ctx.registry.world.weeksPerYear;
     const k = halfLifeFactor(b.popGrowthDriftHalfLifeYears * W);
     for (const { state } of ctx.countries()) {

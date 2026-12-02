@@ -12,7 +12,11 @@ import { campaignSystem } from '../../elections/campaign.ts';
 import { partyLifeSystem } from '../../elections/parties.ts';
 import { legislatureSystem } from '../../legislature/bills.ts';
 import { lagQueueSystem } from './lagQueue.ts';
-import { provisionalMacroSystem } from './provisionalMacro.ts';
+import { macroSystem } from '../../economy/macro.ts';
+import { popSystem } from '../../economy/pops.ts';
+import { groupSystem } from '../../economy/groups.ts';
+import { budgetLawSystem } from '../../economy/budgetLaw.ts';
+import { cabinetSystem } from '../../economy/cabinet.ts';
 
 /** Sistemas registrados, por módulo. A ordem de execução vem da fase (SPEC §5.3). */
 export function defaultSystems(): SimSystem[] {
@@ -20,9 +24,13 @@ export function defaultSystems(): SimSystem[] {
     // M1 — núcleo
     commandsSystem,
     lagQueueSystem,
-    provisionalMacroSystem,
     demographySystem,
     calendarSystem,
+    // M6 — economia nacional
+    macroSystem,
+    popSystem,
+    groupSystem,
+    cabinetSystem,
     // M2 — personagens, vida e favores
     npcDecisionSystem,
     zeitgeistSystem,
@@ -33,6 +41,8 @@ export function defaultSystems(): SimSystem[] {
     // M4 — campanha e pesquisas (antes dos cargos: a eleição do turno usa o embalo)
     campaignSystem,
     // M5 — Legislativo (fase 3, instituições)
+    // M6 — lei orçamentária anual (antes da tramitação)
+    budgetLawSystem,
     legislatureSystem,
     // M3 — cargos, carreira e jogador
     officeSystem,
@@ -46,4 +56,4 @@ export function defaultSystems(): SimSystem[] {
   ];
 }
 
-export { bookkeepingSystem, calendarSystem, commandsSystem, demographySystem, lagQueueSystem, provisionalMacroSystem };
+export { bookkeepingSystem, calendarSystem, commandsSystem, demographySystem, lagQueueSystem };

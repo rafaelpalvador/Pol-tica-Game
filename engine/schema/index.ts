@@ -7,3 +7,4 @@ export * from './characters.ts';
 export * from './offices.ts';
 export * from './player.ts';
 export * from './legislature.ts';
+export * from './economy.ts';

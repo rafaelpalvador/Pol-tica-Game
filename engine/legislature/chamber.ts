@@ -165,7 +165,12 @@ export function billContext(world: WorldState, registry: Registry, bill: BillSta
     if (c.jabuti) sectorPositions[c.jabuti] = (sectorPositions[c.jabuti] ?? 0) + 1;
     oversight += d.oversight * sign;
   }
-  for (const k of Object.keys(sectorPositions)) sectorPositions[k] = clamp(sectorPositions[k]!, -1, 1);
+  // Peso de cada grupo na pressão sobre os parlamentares: sua influência atual (M6).
+  const ref = registry.balance.economy.groups.groupInfluenceOnVote;
+  for (const k of Object.keys(sectorPositions)) {
+    const g = state.groups?.[k];
+    sectorPositions[k] = clamp(sectorPositions[k]! * (g ? g.influence / ref : 1), -1, 1);
+  }
   const axisWeights = registry.balance.elections.vote.axisWeights;
   const shiftScale = registry.balance.legislature.policy.shiftScale;
   return {

@@ -454,7 +454,7 @@ abstém se |U_i − θ_i| < banda_abstenção_i;  ausente com P(ausência_i)
 - `F_ideo` é ganho espacial: `(dist(ideal, status quo) − dist(ideal, status quo + projeto)) / max(deslocamento, escala)`, onde a escala é o deslocamento de uma "reforma grande" (`policy.shiftScale`); projetos pequenos pesam pouco. A posição do país sai das 26 políticas do catálogo (`/data/policies/catalog.json`).
 - `F_base` usa o ideal misto partido/eleitorado do país (substituto dos Pops até o M6) × proximidade da eleição.
 - A disciplina do país entra **só** no peso: `w_party × (disciplina/referência)^expoente`; `F_party` = orientação × lealdade ao líder × expectativa de punição.
-- `F_group` usa **setores** (agro, indústria, finanças, servidores, sindicatos, igrejas, militares, meio ambiente) como substitutos dos Grupos de Interesse até o M6; dependência vem da carreira e de um setor patrono sorteado.
+- `F_group` usa os **Grupos de Interesse** (§15.2): a posição de cada grupo no projeto é multiplicada pela sua influência atual (M6); a dependência do parlamentar vem da carreira e de um grupo patrono sorteado.
 - `F_risk` = exposição por traço (corruptível/honesto) × efeito do projeto na fiscalização, até as investigações do M12; `C_i` = 0 até o Kompromat (M12).
 - Câmara alta e bancadas sem parlamentares nomeados votam em bloco representativo; cada cadeira representada sorteia seu voto.
 - O governo conta votos antes de propor (projeção da câmara baixa): desidrata para um passo por cláusula e, se ainda não passa, costuma engavetar.
@@ -504,6 +504,7 @@ Modelo (resumo; detalhes no Módulo 6):
 - **BC:** regra de Taylor com independência como peso (BC capturado segue o governo).
 - **Fiscal:** receitas por base tributária, despesas por função, dinâmica da dívida `Δd = (r − g)/(1 + g) · d − superávit_primário`.
 - **Câmbio e risco:** prêmio de risco por dívida, inflação, instituições e contágio (§18).
+- **Implementação (M6):** `engine/economy/macro.ts` (passo puro, choques vêm de fora), `budget.ts` (contas e LOA), `pops.ts`, `groups.ts`, `cabinet.ts`, `budgetLaw.ts`; parâmetros em `data/balance/economy.json`, Pops/grupos/orçamento em `data/economy/`. A âncora fiscal (`baselinePrimaryBalance`) parte do primário observado e converge, em anos, ao primário que estabiliza a dívida no potencial e na meta; o impulso de demanda mede o primário estrutural contra sua própria média móvel.
 - **Estabilidade (MUST):** respostas por funções saturantes (`tanh`), reversão à média, limites físicos (desemprego ∈ [0, 0.6], etc.). Crises extremas (hiperinflação, calote) **existem**, mas acontecem por trajetória mecânica explícita (emissão, calote declarado), nunca por instabilidade numérica.
 
 ---

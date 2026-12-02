@@ -1,0 +1,44 @@
+{
+  "note": "Orçamento por função (SPEC §14.1). Funções ligadas a uma política do catálogo têm o nível dela (% do PIB); folha, previdência e 'demais' são calculadas. Rigidez = parcela vinculada ou obrigatória que o contingenciamento não alcança e que a lei orçamentária só corta devagar. Receitas: cada tributo rende base × (alíquota/referência) × (1 − elasticidade·(alíquota/referência − 1)); as bases são calibradas para fechar o resultado primário inicial de cada país.",
+  "revenueShare": { "poor": 0.16, "rich": 0.38 },
+  "pensionShare": { "poor": 0.015, "rich": 0.09 },
+  "payrollShareOfRevenue": 0.24,
+  "otherMinShare": 0.01,
+  "functions": [
+    { "id": "health", "name": "Saúde", "policyId": "health_spending", "rigidity": 0.6, "ministry": "health" },
+    { "id": "education", "name": "Educação", "policyId": "education_spending", "rigidity": 0.6, "ministry": "education" },
+    { "id": "defense", "name": "Defesa", "policyId": "defense_spending", "rigidity": 0.4, "ministry": "defense" },
+    { "id": "security", "name": "Segurança pública", "policyId": "security_spending", "rigidity": 0.5, "ministry": "security" },
+    { "id": "social_assistance", "name": "Assistência social", "policyId": "cash_transfers", "rigidity": 0.3, "ministry": "social" },
+    { "id": "agriculture", "name": "Crédito rural", "policyId": "farm_credit", "rigidity": 0.2, "ministry": "agriculture" },
+    { "id": "infrastructure", "name": "Infraestrutura", "policyId": "infrastructure_spending", "rigidity": 0.1, "ministry": "infrastructure" },
+    { "id": "payroll", "name": "Folha do funcionalismo", "policyId": null, "rigidity": 1, "ministry": "planning" },
+    { "id": "pensions", "name": "Previdência", "policyId": null, "rigidity": 1, "ministry": "social" },
+    { "id": "other", "name": "Demais despesas", "policyId": null, "rigidity": 0.5, "ministry": "finance" }
+  ],
+  "revenues": [
+    { "id": "income", "name": "Imposto de renda", "policyId": "income_tax_top", "reference": 35, "weight": 0.32, "elasticity": 0.25 },
+    { "id": "corporate", "name": "Imposto sobre empresas", "policyId": "corporate_tax", "reference": 25, "weight": 0.14, "elasticity": 0.35 },
+    { "id": "consumption", "name": "Impostos sobre consumo", "policyId": "consumption_tax", "reference": 15, "weight": 0.42, "elasticity": 0.1 },
+    { "id": "trade", "name": "Tarifas de importação", "policyId": "import_tariff", "reference": 8, "weight": 0.04, "elasticity": 0.4 },
+    { "id": "carbon", "name": "Imposto de carbono", "policyId": "carbon_tax", "reference": 50, "weight": 0.02, "elasticity": 0.2 }
+  ],
+  "ministries": [
+    { "id": "finance", "name": "Fazenda", "groups": ["finance"] },
+    { "id": "foreign", "name": "Relações Exteriores", "groups": [] },
+    { "id": "health", "name": "Saúde", "groups": ["public_servants"] },
+    { "id": "education", "name": "Educação", "groups": ["students", "public_servants"] },
+    { "id": "defense", "name": "Defesa", "groups": ["military"] },
+    { "id": "security", "name": "Justiça e Segurança", "groups": [] },
+    { "id": "social", "name": "Previdência e Assistência", "groups": ["unions"] },
+    { "id": "agriculture", "name": "Agricultura", "groups": ["agro"] },
+    { "id": "industry", "name": "Indústria e Comércio", "groups": ["industry"] },
+    { "id": "infrastructure", "name": "Infraestrutura", "groups": ["industry"] },
+    { "id": "planning", "name": "Planejamento e Gestão", "groups": ["public_servants"] },
+    { "id": "labor", "name": "Trabalho", "groups": ["unions"] },
+    { "id": "environment", "name": "Meio Ambiente", "groups": ["environment"] },
+    { "id": "communications", "name": "Comunicações", "groups": ["media", "big_tech"] },
+    { "id": "science", "name": "Ciência e Tecnologia", "groups": ["big_tech"] },
+    { "id": "culture", "name": "Cultura", "groups": [] }
+  ]
+}

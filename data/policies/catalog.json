@@ -1,5 +1,5 @@
 {
-  "note": "Catálogo de políticas (alavancas) usado pelos projetos de lei (SPEC §13.1). `ideology` = para onde subir o nível empurra a posição do país; `sectors` = quem ganha (+) ou perde (−) com a alta. Efeitos econômicos e sociais chegam com a rede causal (M7). Setores são substitutos dos Grupos de Interesse até o M6.",
+  "note": "Catálogo de políticas (alavancas) usado pelos projetos de lei (SPEC §13.1). `ideology` = para onde subir o nível empurra a posição do país; `sectors` = quem ganha (+) ou perde (−) com a alta. Efeitos econômicos e sociais chegam com a rede causal (M7). Setores são substitutos dos Grupos de Interesse até o M6. As chaves de 'sectors' em cada política são ids de Grupos de Interesse (data/economy/interest-groups.json).",
   "areas": {
     "tax": {
       "name": "Tributação",
@@ -90,70 +90,14 @@
         "Lei de transparência",
         "Proposta de emenda à Constituição"
       ]
+    },
+    "budget": {
+      "name": "Orçamento",
+      "titles": [
+        "Lei Orçamentária Anual"
+      ]
     }
   },
-  "sectors": [
-    {
-      "id": "agro",
-      "name": "agronegócio",
-      "roles": [
-        "businessperson"
-      ]
-    },
-    {
-      "id": "industry",
-      "name": "indústria",
-      "roles": [
-        "businessperson"
-      ]
-    },
-    {
-      "id": "finance",
-      "name": "setor financeiro",
-      "roles": [
-        "businessperson",
-        "central_banker"
-      ]
-    },
-    {
-      "id": "public_servants",
-      "name": "funcionalismo",
-      "roles": [
-        "civil_servant",
-        "academic"
-      ]
-    },
-    {
-      "id": "unions",
-      "name": "sindicatos",
-      "roles": [
-        "union_leader",
-        "activist"
-      ]
-    },
-    {
-      "id": "churches",
-      "name": "igrejas",
-      "roles": [
-        "clergy"
-      ]
-    },
-    {
-      "id": "military",
-      "name": "militares",
-      "roles": [
-        "military_officer"
-      ]
-    },
-    {
-      "id": "environment",
-      "name": "ambientalistas",
-      "roles": [
-        "activist",
-        "academic"
-      ]
-    }
-  ],
   "policies": [
     {
       "id": "income_tax_top",
@@ -195,7 +139,8 @@
       "sectors": {
         "industry": -1,
         "finance": -0.6,
-        "agro": -0.4
+        "agro": -0.4,
+        "big_tech": -0.6
       },
       "constitutional": false,
       "oversight": 0
@@ -336,7 +281,7 @@
       "name": "Gasto público com saúde",
       "area": "social",
       "unit": "% do PIB",
-      "min": 2,
+      "min": 0.5,
       "max": 10,
       "step": 0.25,
       "default": 5,
@@ -357,7 +302,7 @@
       "name": "Gasto público com educação",
       "area": "social",
       "unit": "% do PIB",
-      "min": 2,
+      "min": 1,
       "max": 8,
       "step": 0.25,
       "default": 4.5,
@@ -368,7 +313,8 @@
       },
       "salience": 0.5,
       "sectors": {
-        "public_servants": 0.5
+        "public_servants": 0.5,
+        "students": 1
       },
       "constitutional": false,
       "oversight": 0
@@ -378,7 +324,7 @@
       "name": "Gasto com defesa",
       "area": "defense",
       "unit": "% do PIB",
-      "min": 0.5,
+      "min": 0.2,
       "max": 5,
       "step": 0.1,
       "default": 1.8,
@@ -434,7 +380,8 @@
       "sectors": {
         "environment": 1,
         "agro": -0.8,
-        "industry": -0.3
+        "industry": -0.3,
+        "students": 0.2
       },
       "constitutional": false,
       "oversight": 0
@@ -502,7 +449,8 @@
       "salience": 0.35,
       "sectors": {
         "finance": -0.6,
-        "industry": 0.3
+        "industry": 0.3,
+        "big_tech": -0.5
       },
       "constitutional": false,
       "oversight": 0
@@ -546,7 +494,8 @@
       },
       "salience": 0.35,
       "sectors": {
-        "finance": -1
+        "finance": -1,
+        "big_tech": -0.2
       },
       "constitutional": false,
       "oversight": 0
@@ -568,7 +517,9 @@
       "salience": 0.55,
       "sectors": {
         "military": 0.3,
-        "churches": 0.2
+        "churches": 0.2,
+        "organized_crime": -0.8,
+        "students": -0.3
       },
       "constitutional": false,
       "oversight": 0
@@ -589,7 +540,9 @@
       },
       "salience": 0.5,
       "sectors": {
-        "churches": -0.8
+        "churches": -0.8,
+        "organized_crime": -0.5,
+        "students": 0.3
       },
       "constitutional": false,
       "oversight": 0
@@ -631,7 +584,8 @@
       },
       "salience": 0.5,
       "sectors": {
-        "churches": -0.7
+        "churches": -0.7,
+        "students": 0.4
       },
       "constitutional": false,
       "oversight": 0
@@ -673,7 +627,10 @@
         "national": 0.4
       },
       "salience": 0.4,
-      "sectors": {},
+      "sectors": {
+        "media": -1,
+        "big_tech": -0.6
+      },
       "constitutional": true,
       "oversight": -0.4
     },
@@ -692,7 +649,10 @@
         "national": 0
       },
       "salience": 0.45,
-      "sectors": {},
+      "sectors": {
+        "organized_crime": -0.6,
+        "media": 0.3
+      },
       "constitutional": false,
       "oversight": 1
     },
@@ -714,6 +674,50 @@
       "sectors": {},
       "constitutional": true,
       "oversight": -0.3
+    },
+    {
+      "id": "infrastructure_spending",
+      "name": "Investimento em infraestrutura",
+      "area": "economy",
+      "unit": "% do PIB",
+      "min": 0.2,
+      "max": 6,
+      "step": 0.25,
+      "default": 2,
+      "ideology": {
+        "economic": -0.3,
+        "social": 0,
+        "national": 0.3
+      },
+      "salience": 0.4,
+      "sectors": {
+        "industry": 0.6,
+        "agro": 0.4
+      },
+      "constitutional": false,
+      "oversight": -0.1
+    },
+    {
+      "id": "security_spending",
+      "name": "Gasto com segurança pública",
+      "area": "security",
+      "unit": "% do PIB",
+      "min": 0.3,
+      "max": 4,
+      "step": 0.25,
+      "default": 1.2,
+      "ideology": {
+        "economic": 0,
+        "social": 0.5,
+        "national": 0.3
+      },
+      "salience": 0.45,
+      "sectors": {
+        "military": 0.3,
+        "organized_crime": -0.5
+      },
+      "constitutional": false,
+      "oversight": 0
     }
   ]
 }

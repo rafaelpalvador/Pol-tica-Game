@@ -6,7 +6,7 @@ import type { AgendaActionId, CardKind, TimeMode } from '../schema/player.ts';
 import type { Command } from '../sim/commands.ts';
 import type { ScheduledEffect } from '../sim/effects.ts';
 
-export const STATE_SCHEMA_VERSION = 5;
+export const STATE_SCHEMA_VERSION = 6;
 
 export interface EconomyState {
   /** PIB real em US$ bilhões constantes de 2025. */
@@ -32,6 +32,85 @@ export interface EconomyState {
   primaryBalance: number;
   baselinePrimaryBalance: number;
   gini: number;
+  // --- M6: macro completa ---
+  /** Crescimento potencial de longo prazo do país (para onde o potencial converge). */
+  potentialLongRun: number;
+  /** Hiato do produto (fração do PIB potencial; + = economia aquecida). */
+  outputGap: number;
+  /** Expectativa de inflação (âncora: meta × credibilidade + inércia). */
+  expectedInflation: number;
+  /** Prêmio de risco soberano (a.a.) e o do início (referência). */
+  riskPremium: number;
+  baseRiskPremium: number;
+  /** Câmbio real (índice; 1 = início; > 1 = moeda mais fraca) e depreciação anualizada recente. */
+  exchangeRate: number;
+  depreciation: number;
+  /** Saldo comercial (% do PIB), o de referência e reservas (meses de importação). */
+  tradeBalance: number;
+  baseTradeBalance: number;
+  reservesMonths: number;
+  /** Salário real (índice; 1 = início). */
+  realWageIndex: number;
+  /** Fração da população na extrema pobreza. */
+  poverty: number;
+  /** Média móvel do primário estrutural (referência do impulso fiscal). */
+  primaryTrend: number;
+  /** Receita, despesa primária executada e juros (% do PIB, anualizados). */
+  revenue: number;
+  primarySpending: number;
+  interestBill: number;
+}
+
+/** Contas públicas (SPEC §14.1). Níveis em fração do PIB. */
+export interface BudgetState {
+  payroll: number;
+  payrollBase: number;
+  pensionBase: number;
+  /** Fator de envelhecimento (cresce devagar, satura). */
+  pensionAging: number;
+  pensionAgeRef: number;
+  other: number;
+  /** Base de cada tributo (receita na alíquota de referência). */
+  taxBase: Record<string, number>;
+  /** Níveis das políticas no início da partida (referência dos efeitos estruturais). */
+  reference: Record<string, number>;
+  /** Alíquota do imposto sobre consumo na semana anterior (choque de preços). */
+  lastConsumptionTax: number;
+  /** Fração executada da despesa discricionária (contingenciamento). */
+  execution: number;
+  /** Reforços temporários por função (cartões do gabinete), decaem em um ano. */
+  supplements: Record<string, number>;
+  /** Última lei orçamentária (ano) e o desfecho. */
+  lastBudgetYear: number;
+  lastBudgetBillId: string | null;
+}
+
+export interface PopState {
+  id: string;
+  cls: string;
+  /** null em países C (só classes). */
+  sector: string | null;
+  share: number;
+  /** Renda relativa à média do país. */
+  income: number;
+  ideology: Ideology;
+  /** 0–1. */
+  satisfaction: number;
+  /** 0–1: disposição para protesto e voto antissistema. */
+  radicalization: number;
+}
+
+export interface GroupState {
+  /** 0–100. */
+  influence: number;
+  /** −100 a +100 (lealdade ao governo). */
+  loyalty: number;
+  /** Política que o grupo mais quer mudar e em que direção. */
+  demand: { policyId: string; direction: 1 | -1 } | null;
+  /** Linha vermelha cruzada agora (nome), se houver. */
+  redLine: string | null;
+  cooldownUntil: number;
+  lastCrisisTurn: number | null;
 }
 
 export interface ElectionCycleState {
@@ -76,6 +155,12 @@ export interface CountryState {
   patronage: Record<string, { value: number; turn: number }>;
   /** Verba que o Executivo ainda pode liberar a parlamentares (unidades de patronagem). */
   verbaPool: number;
+  // --- M6 ---
+  budget: BudgetState;
+  pops: PopState[];
+  groups: Record<string, GroupState>;
+  /** Aprovação do governo (0–1): média da satisfação dos Pops. */
+  approval: number;
 }
 
 /* --------------------------------------------------------------------- */
@@ -417,6 +502,8 @@ export interface PlayerState {
   billVotes: Record<string, 'follow' | 'yes' | 'no' | 'abstain'>;
   /** Decisão do jogador chefe do Executivo na sanção. */
   billSanctions: Record<string, 'sign' | 'veto' | 'veto_partial'>;
+  /** Orientação do jogador-chefe de governo para a próxima lei orçamentária. */
+  budgetStance: 'austere' | 'balanced' | 'expansionary';
 }
 
 export interface GameEvent {

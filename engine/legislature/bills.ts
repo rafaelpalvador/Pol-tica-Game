@@ -15,6 +15,7 @@ import type { CountryDef } from '../schema/country.ts';
 import { effectiveHolder, seatKey, seatsOf } from '../offices/seats.ts';
 import { displayName } from '../social/characters.ts';
 import { settleFavorCall } from '../social/favors.ts';
+import { clausesPrimaryEffect, desiredPrimary, fiscalAccounts } from '../economy/budget.ts';
 import { Phase, type SimSystem, type SystemContext } from '../sim/pipeline.ts';
 import { pushCard } from '../player/cards.ts';
 import type {
@@ -113,6 +114,8 @@ export interface NewBill {
   clauses: BillClause[];
   title?: string;
   urgency?: boolean;
+  /** Área temática (padrão: a da primeira cláusula). */
+  area?: string;
 }
 
 /** Protocola um projeto (de NPC ou do jogador). */
@@ -120,7 +123,7 @@ export function introduceBill(ctx: SystemContext, state: CountryState, input: Ne
   const { world: w, registry: r, turn: t } = ctx;
   const b = r.balance.legislature.bills;
   const proc = procedureOf(r, state);
-  const area = r.policies.get(input.clauses[0]!.policyId)!.area;
+  const area = input.area ?? r.policies.get(input.clauses[0]!.policyId)!.area;
   const seq = ++w.nextBillSeq;
   const bill: BillState = {
     id: `b${seq}`, countryId: state.id, title: input.title ?? titleFor(ctx, area, rng, seq), area,
@@ -160,6 +163,10 @@ function npcBill(ctx: SystemContext, def: CountryDef, state: CountryState, gover
     ideal = sponsor.ideology;
   }
   let clauses = draftClauses(ctx.registry, state, ideal, rng);
+  // Responsabilidade fiscal (M6): com o primário abaixo do desejado, o governo não manda cláusula que piore as contas.
+  if (government && desiredPrimary(ctx.registry, state) - fiscalAccounts(ctx.registry, state).primary > ctx.registry.balance.economy.fiscal.deficitTolerance) {
+    clauses = clauses.filter((c) => clausesPrimaryEffect(ctx.registry, state, [c]) >= -1e-5);
+  }
   if (!clauses.length) return;
   if (government && !viable(ctx, state, sponsor, clauses)) {
     // Articulação prévia: o governo desidrata a proposta antes de mandá-la;

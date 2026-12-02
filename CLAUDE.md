@@ -30,6 +30,7 @@ Um módulo só termina com tudo verde e com a seção correspondente do ROADMAP 
 - `engine/offices` — assentos, acesso/mandato por regime, vacância, sucessão, gabinete (eleições populares delegadas a `engine/elections`)
 - `engine/elections` — sistemas eleitorais puros (`systems.ts`), modelo de voto (`vote.ts`), partidos vivos (`parties.ts`), eleições e coalizões (`run.ts`), campanhas e pesquisas (`campaign.ts`)
 - `engine/legislature` — políticas e posição do país (`policy.ts`), fórmula de voto §13.2 pura (`formula.ts`), câmaras, orientação e apuração (`chamber.ts`), tramitação/rito/veto (`bills.ts`), ações do jogador (`player.ts`)
+- `engine/economy` — macro completa como passo puro (`macro.ts`), contas públicas e LOA (`budget.ts`, `budgetLaw.ts`), Pops (`pops.ts`), Grupos de Interesse (`groups.ts`), gabinete e cartões do Executivo (`cabinet.ts`)
 - `engine/player` — criação do personagem, agenda por blocos, ações, delegação, cartões e ordens permanentes
 - `engine/session` — `GameSession`: tempo flexível (Cena/Semana/Mês/Salto) e pausa automática
 - `engine/query` — visões somente leitura para CLI/Observatório (escondem traços ocultos do jogador)

@@ -1,0 +1,27 @@
+{
+  "note": "Macroeconomia completa (SPEC §15.3, M6), Pops, Grupos de Interesse e orçamento. Tudo reverte à média com meia-vida explícita; respostas saturam por tanh; os limites de 'bounds' são rede de segurança contada em diagnostics.clampHits.",
+  "growth": { "halfLifeWeeks": 26, "shockAnnualSd": 0.011, "gapPullPerYear": 0.5 },
+  "potential": { "longRun": 0.018, "driftHalfLifeYears": 30, "education": 0.004, "infrastructure": 0.004, "institutions": 0.006, "risk": -0.1, "max": 0.08 },
+  "demand": { "fiscal": 0.5, "rate": 0.45, "fx": 0.04, "confidence": 0.012, "max": 0.06 },
+  "inflation": { "halfLifeWeeksMin": 13, "halfLifeWeeksMaxExtra": 104, "shockAnnualSd": 0.006, "phillips": 0.35, "passThrough": 0.12, "anchorHalfLifeWeeks": 520, "consumptionTax": 0.4 },
+  "monetary": { "neutralRealRate": 0.015, "taylorInflation": 0.5, "taylorGap": 0.5, "smoothingHalfLifeWeeks": 8, "capturedRealRate": -0.01, "riskToNeutral": 0.2 },
+  "risk": { "halfLifeWeeks": 13, "debt": 0.03, "debtScale": 0.6, "inflation": 0.12, "inflationThreshold": 0.1, "deficit": 0.4, "institutions": 0.015, "max": 0.3 },
+  "fx": { "halfLifeWeeks": 26, "risk": 3, "rate": 1.5, "inflationDiff": 1, "maxLog": 2 },
+  "trade": { "halfLifeWeeks": 52, "fx": 0.04, "gap": 0.3, "tariff": -0.01, "reservesHalfLifeWeeks": 104 },
+  "labor": { "unemploymentHalfLifeWeeks": 52, "okun": 0.4, "flexibility": -0.01, "minimumWage": 0.012 },
+  "fiscal": { "implicitRateHalfLifeWeeks": 156, "cyclicalRevenue": 0.6, "executionMin": 0.85, "executionHalfLifeWeeks": 13, "bohn": 0.06, "riskResponse": 0.6, "executionGain": 6, "payrollReversionYears": 10, "pensionAgingPerYear": 0.005, "pensionAgeEffect": 0.04, "maxAnnualCut": 0.25, "budgetWeek": 36, "budgetSteps": 4, "deficitTolerance": 0.005, "baselineDriftYears": 6, "impulseHalfLifeWeeks": 104, "stanceStep": 0.01, "maxAnnualAdjustment": 0.015, "minGainPerStep": 0.0004, "maxStepsPerClause": 4, "maxDesiredPrimary": 0.05, "maxStabilizing": 0.03 },
+  "social": { "giniHalfLifeYears": 12, "transfers": -0.012, "minimumWage": -0.01, "unemployment": 0.25, "taxProgressivity": -0.015, "povertyGini": 1.5, "povertyIncome": 0.12 },
+  "demography": { "popGrowthDriftHalfLifeYears": 40, "popGrowthLongRun": 0.002 },
+  "pops": { "satisfactionHalfLifeWeeks": 26, "policy": 0.35, "income": 4, "inflation": 2.5, "unemployment": 3, "ideology": 0.25, "radicalizationThreshold": 0.3, "radicalizationHalfLifeWeeks": 52, "classMinShare": 0.004 },
+  "groups": { "loyaltyHalfLifeWeeks": 26, "influenceHalfLifeWeeks": 104, "policy": 60, "macro": 35, "ideology": 45, "redLinePenalty": 40, "crisisInfluence": 60, "crisisLoyalty": -50, "crisisCooldownWeeks": 52, "demandGap": 0.25, "groupInfluenceOnVote": 50 },
+  "cabinet": { "cardsPerYear": 6, "supplement": 0.002, "grantOpinion": 8, "refuseOpinion": -6, "proposalLeadWeeks": 4 },
+  "bounds": {
+    "growth": [-0.15, 0.15],
+    "inflation": [-0.05, 50],
+    "policyRate": [0, 2],
+    "unemployment": [0.005, 0.5],
+    "debtToGdp": [0, 5],
+    "riskPremium": [0, 0.4],
+    "exchangeRate": [0.1, 50]
+  }
+}

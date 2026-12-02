@@ -29,7 +29,11 @@ export interface RawDataBundle {
   subnational: Sourced;
   /** Catálogo de políticas (data/policies/catalog.json). */
   policies: Sourced;
-  balance: { provisionalMacro: Sourced; characters: Sourced; favors: Sourced; offices: Sourced; player: Sourced; elections: Sourced; legislature: Sourced };
+  /** M6: Pops, Grupos de Interesse, orçamento e pastas (data/economy). */
+  pops: Sourced;
+  interestGroups: Sourced;
+  budget: Sourced;
+  balance: { economy: Sourced; characters: Sourced; favors: Sourced; offices: Sourced; player: Sourced; elections: Sourced; legislature: Sourced };
 }
 
 export interface DataIssue { source: string; path: string; message: string }

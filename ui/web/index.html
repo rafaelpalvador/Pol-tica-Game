@@ -116,6 +116,7 @@ dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);c
       <div class="card"><h3>Acontecimentos</h3><div class="feed" id="g-feed"></div></div>
       <div class="card"><h3>Pessoas próximas</h3><div class="scroll" id="g-people"></div></div>
     </div>
+    <div class="card" style="margin-top:16px"><h3>Economia do seu país</h3><div id="g-economy"></div></div>
     <div class="card" style="margin-top:16px"><h3>Congresso do seu país</h3><div id="g-congress"></div></div>
   </div>
   <dialog id="pick"><form method="dialog"><h3 id="pk-title"></h3><div id="pk-body"></div><div class="row" style="margin-top:14px"><button value="cancel">Cancelar</button><button class="primary" id="pk-ok" value="ok">Agendar</button></div></form></dialog>
@@ -192,8 +193,8 @@ const PT = {
   system: { plurality: 'distrital (maioria simples)', two_round: 'dois turnos', instant_runoff: 'voto preferencial', electoral_college: 'colégio eleitoral', open_list_pr: 'lista aberta', closed_list_pr: 'lista fechada', mixed_member_proportional: 'misto compensatório', parallel_mixed: 'misto paralelo', plurality_staggered: 'distrital renovação parcial', indirect: 'indireta', party_selectorate: 'seletorado partidário', appointed: 'nomeação' },
   attr: { oratory: 'Oratória', articulation: 'Articulação', management: 'Gestão', emotionalIntelligence: 'Int. emocional', coldness: 'Frieza', intellect: 'Intelecto', charisma: 'Carisma' },
   mode: { scene: 'Cena', week: 'Semana', month: 'Mês', leap: 'Salto' },
-  card: { invitation: 'Convite', family_demand: 'Família', press_question: 'Imprensa', favor_request: 'Pedido de favor', graduation: 'Formatura', bill_vote: 'Votação em plenário', bill_sanction: 'Sanção ou veto' },
-  opt: { accept: 'Aceitar (1 bloco)', decline: 'Recusar', attend: 'Atender (1 bloco)', ignore: 'Ignorar', answer: 'Responder (1 bloco)', no_comment: 'Sem comentários', grant: 'Atender (1 bloco)', refuse: 'Negar', follow: 'Seguir a orientação', yes: 'Sim', no: 'Não', abstain: 'Abster-se', sign: 'Sancionar', veto: 'Vetar', veto_partial: 'Vetar em parte' },
+  card: { invitation: 'Convite', family_demand: 'Família', press_question: 'Imprensa', favor_request: 'Pedido de favor', graduation: 'Formatura', bill_vote: 'Votação em plenário', bill_sanction: 'Sanção ou veto', budget_proposal: 'Proposta orçamentária', minister_request: 'Pedido de ministro' },
+  opt: { accept: 'Aceitar (1 bloco)', decline: 'Recusar', attend: 'Atender (1 bloco)', ignore: 'Ignorar', answer: 'Responder (1 bloco)', no_comment: 'Sem comentários', grant: 'Atender (1 bloco)', refuse: 'Negar', follow: 'Seguir a orientação', yes: 'Sim', no: 'Não', abstain: 'Abster-se', sign: 'Sancionar', veto: 'Vetar', veto_partial: 'Vetar em parte', balanced: 'Equilibrado', austere: 'Austero', expansionary: 'Expansionista' },
   stop: { cycle: 'fim do ciclo de agenda', autopause: 'pausa automática', scene: 'cena em andamento', leap_limit: 'limite do salto', player_dead: 'seu personagem morreu', no_player: '' },
   pause: { election: 'Eleições', death: 'Mortes', office: 'Cargos', scandal: 'Escândalos', career: 'Sua carreira', invitation: 'Convites', legislative: 'Seus projetos' },
   outcome: { enacted: 'virou lei', rejected: 'rejeitado', vetoed: 'vetado', withdrawn: 'retirado', archived: 'arquivado' },
@@ -276,6 +277,10 @@ function evText(e) {
     case 'bill.veto_overridden': return `${cn}: veto derrubado — ${d.title}`;
     case 'bill.patronage': return `${cn}: governo libera verba a ${d.count} parlamentar(es) por ${d.title}`;
     case 'law.enacted': return `${cn}: ${d.title} vira lei`;
+    case 'group.crisis': return `${cn}: ${d.name} — ${d.label}`;
+    case 'group.red_line': return `${cn}: ${d.name} denuncia: governo cruzou a linha vermelha (${d.line})`;
+    case 'budget.proposed': return `${cn}: governo envia o orçamento de ${d.year}${d.changes ? ` (${d.changes} mudança(s))` : ' sem mudanças'}`;
+    case 'budget.decreed': return `${cn}: orçamento de ${d.year} baixado por decreto`;
     case 'bill.ended': return `${cn}: ${d.title} — ${PT.outcome[d.outcome] ?? d.outcome}`;
     case 'favor.paid': return `Favor pago no voto (${d.billId})`;
     case 'favor.refused': return `Calote: o devedor não votou como combinado (${d.billId})`;
@@ -345,6 +350,19 @@ function congressHtml(v, full) {
   if (full) h += `<details><summary class="small">Políticas vigentes (${v.policies.length})</summary><table class="small"><tbody>${v.policies.map((p) => `<tr><td>${esc(p.name)}${p.constitutional ? ' <span class="pill">const.</span>' : ''}</td><td style="text-align:right">${p.value}</td><td>${esc(p.unit)}</td></tr>`).join('')}</tbody></table></details>`;
   return h;
 }
+function economyHtml(v, full) {
+  if (!v) return '';
+  const m = v.macro, f = v.fiscal, p = (x) => `${x.toFixed(1)}%`;
+  const loy = (x) => `<span style="color:${x >= 0 ? '#2f855a' : '#b3261e'}">${x > 0 ? '+' : ''}${x.toFixed(0)}</span>`;
+  let h = `<p class="small" style="margin:0 0 6px"><strong>Aprovação do governo ${(v.approval * 100).toFixed(0)}%</strong> · crescimento ${p(m.growth)} (potencial ${p(m.potentialGrowth)}) · inflação ${p(m.inflation)} (meta ${p(m.inflationTarget)}) · juros ${p(m.policyRate)} · desemprego ${p(m.unemployment)}</p>
+    <p class="small muted" style="margin:0 0 6px">Dívida ${p(m.debtToGdp)} do PIB · risco-país ${p(m.riskPremium)} · câmbio real ${m.exchangeRate.toFixed(2)} · saldo comercial ${p(m.tradeBalance)} · Gini ${m.gini.toFixed(3)} · pobreza extrema ${p(m.poverty)}</p>
+    <p class="small" style="margin:0 0 4px">Contas: receita ${p(f.revenue)} · despesa ${p(f.spending)} · primário <strong>${p(f.primary)}</strong> (regra pede ${p(f.desiredPrimary)}) · juros ${p(f.interest)} · execução ${(f.execution * 100).toFixed(0)}%${f.budgetBill ? ` · LOA tramitando (${esc(f.budgetBill.id)})` : ''}</p>`;
+  h += `<div class="grid g2" style="gap:12px"><div><p class="small" style="margin:8px 0 4px"><strong>Grupos de interesse</strong> <span class="muted">influência · lealdade</span></p><table class="small"><tbody>${v.groups.slice(0, full ? 99 : 7).map((g) => `<tr><td>${esc(g.name)}${g.redLine ? ` <span class="pill">⚠ ${esc(g.redLine)}</span>` : ''}${g.demand && full ? `<div class="muted">quer ${esc(g.demand)}</div>` : ''}</td><td style="text-align:right">${g.influence.toFixed(0)}</td><td style="text-align:right">${loy(g.loyalty)}</td></tr>`).join('')}</tbody></table></div>
+    <div><p class="small" style="margin:8px 0 4px"><strong>Despesas</strong> <span class="muted">% do PIB</span></p><table class="small"><tbody>${f.functions.map((x) => `<tr><td>${esc(x.name)}${x.rigidity >= 1 ? ' <span class="pill">obrigatória</span>' : ''}</td><td style="text-align:right">${p(x.value)}</td></tr>`).join('')}</tbody></table></div></div>`;
+  if (full) h += `<details><summary class="small">Pops (${v.pops.length})</summary><table class="small"><tbody>${v.pops.map((x) => `<tr><td>${esc(x.name)}</td><td style="text-align:right">${p(x.share)}</td><td style="text-align:right">${(x.satisfaction * 100).toFixed(0)}%</td></tr>`).join('')}</tbody></table></details>
+    <details><summary class="small">Ministérios</summary><table class="small"><tbody>${v.ministries.map((x) => `<tr><td>${esc(x.name)}</td><td>${esc(x.minister ? x.minister.name : '(vago)')}</td></tr>`).join('')}</tbody></table></details>`;
+  return h;
+}
 function pullEvents() {
   const me = sim.world.playerId ? sim.world.characters[sim.world.playerId] : null;
   const evs = M.recentEvents(sim.world, reg, { sinceSeq: lastSeq, limit: 2000 });
@@ -389,6 +407,7 @@ function render() {
     `<div style="margin-top:10px">${politicsHtml(cv.politics, true)}</div>`;
   $('g-feed').innerHTML = feed.length ? feed.map((f) => `<div class="${f.cls}"><time>${esc(f.date)}</time>${esc(f.text)}</div>`).join('') : '<p class="muted small">Nada ainda. Agende ações e avance o tempo.</p>';
   $('g-congress').innerHTML = congressHtml(cv.congress, false);
+  $('g-economy').innerHTML = economyHtml(M.economyView(sim.world, reg, me.countryId), false);
   $('g-people').innerHTML = `<table><thead><tr><th>Pessoa</th><th>Papel</th><th>Opinião sobre você</th></tr></thead><tbody>${d.people.map((p) => `<tr><td>${esc(p.name)} <span class="muted small">${p.age}</span></td><td>${esc(p.roleName)}</td><td>${p.opinionOfMe}</td></tr>`).join('')}</tbody></table>`;
 }
 
@@ -517,6 +536,7 @@ function renderWorld() {
     <div class="scroll"><table><thead><tr><th>Cargo</th><th>Ocupante</th><th>Até</th></tr></thead><tbody>${shown.map((x) => `<tr><td>${esc(x.title)}</td><td>${esc(x.holder ? `${x.holder.name} (${x.holder.age})` : x.acting ? x.acting.name + ' (interino)' : 'vago')}${x.elect ? `<div class="small muted">eleito: ${esc(x.elect.name)}</div>` : ''}</td><td class="small">${esc(x.termEnds ?? '—')}</td></tr>`).join('')}</tbody></table></div>
     <p class="small muted">Parlamento: mostrando 5 cadeiras.</p>
     <h3 style="margin-top:18px">Partidos e eleições</h3>${politicsHtml(v.politics, false)}
+    <h3 style="margin-top:18px">Economia</h3>${economyHtml(M.economyView(sim.world, reg, v.id), true)}
     <h3 style="margin-top:18px">Legislativo</h3>${congressHtml(v.congress, true)}`;
 }
 $('w-country').addEventListener('change', renderWorld);

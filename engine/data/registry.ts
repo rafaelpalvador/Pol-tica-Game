@@ -4,13 +4,14 @@
  * imutáveis. É a única porta de entrada de conteúdo no motor.
  */
 import type { ZodType } from 'zod';
+
 import { hashValue } from '../core/hash.ts';
 import { CountryId } from '../schema/common.ts';
 import { DeepCountry, WorldTableFile, type CountryDef } from '../schema/country.ts';
 import { OrganizationDef, type ResolvedOrganization } from '../schema/organization.ts';
 import { RegimeDef } from '../schema/regime.ts';
 import {
-  GoodsFile, NormsFile, ProvisionalMacroBalance, RegionsFile, StructuralTraitsFile, WorldConfig,
+  GoodsFile, NormsFile, RegionsFile, StructuralTraitsFile, WorldConfig,
   type GoodDef, type NormDef, type RegionDef,
 } from '../schema/world.ts';
 import {
@@ -20,6 +21,7 @@ import {
 import { OfficeBalance, OfficesFile, type OfficeDef } from '../schema/offices.ts';
 import { ElectionBalance, PartiesFile, SubnationalFile, type LeaderSelection, type ResolvedParty, type ResolvedRegion } from '../schema/parties.ts';
 import { LegislatureBalance, PolicyCatalog, type PolicyDef } from '../schema/legislature.ts';
+import { BudgetFile, EconomyBalance, InterestGroupsFile, PopsFile, type InterestGroupDef } from '../schema/economy.ts';
 import { defaultLeaderSelection, generateParties, generateRegions } from '../elections/generate.ts';
 import { AgendaActionsFile, PlayerBalance, type AgendaActionDef } from '../schema/player.ts';
 import { DataValidationError, type DataIssue, type RawDataBundle, type Sourced } from './bundle.ts';
@@ -38,7 +40,7 @@ export interface Registry {
   readonly norms: ReadonlyMap<string, NormDef>;
   readonly structuralTraits: ReadonlySet<string>;
   readonly balance: {
-    readonly provisionalMacro: ProvisionalMacroBalance;
+    readonly economy: EconomyBalance;
     readonly characters: CharacterBalance;
     readonly favors: FavorBalance;
     readonly offices: OfficeBalance;
@@ -50,7 +52,12 @@ export interface Registry {
   readonly policies: ReadonlyMap<string, PolicyDef>;
   readonly policyList: readonly PolicyDef[];
   readonly policyAreas: PolicyCatalog['areas'];
-  readonly sectors: PolicyCatalog['sectors'];
+  /** Grupos de Interesse vistos pelo Legislativo (id, nome, papéis). */
+  readonly sectors: ReadonlyArray<{ id: string; name: string; roles: string[] }>;
+  readonly pops: PopsFile;
+  readonly groups: readonly InterestGroupDef[];
+  readonly groupById: ReadonlyMap<string, InterestGroupDef>;
+  readonly budget: BudgetFile;
   /** Partidos iniciais de cada país (dados nos A, gerados nos demais). */
   readonly partiesByCountry: ReadonlyMap<string, readonly ResolvedParty[]>;
   /** Regiões eleitorais de cada país. */
@@ -87,6 +94,32 @@ function checkUnique(ids: string[], source: string, what: string, issues: DataIs
   }
 }
 
+function checkEconomyRefs(catalog: PolicyCatalog, pops: PopsFile, groups: { groups: InterestGroupDef[] }, budget: BudgetFile, bundle: RawDataBundle, issues: DataIssue[]): void {
+  const pol = new Set(catalog.policies.map((p) => p.id));
+  const popIds = new Set([...pops.classes.map((c) => c.id), ...pops.sectors.map((s) => s.id)]);
+  const classIds = new Set(pops.classes.map((c) => c.id));
+  const bad = (source: string, path: string, message: string) => issues.push({ source, path, message });
+  for (const [pid, stakes] of Object.entries(pops.policyStakes)) {
+    if (!pol.has(pid)) bad(bundle.pops.source, `policyStakes.${pid}`, 'política desconhecida');
+    for (const k of Object.keys(stakes)) if (!popIds.has(k)) bad(bundle.pops.source, `policyStakes.${pid}.${k}`, 'classe/setor desconhecido');
+  }
+  for (const s of pops.sectors) for (const k of Object.keys(s.classAffinity)) if (!classIds.has(k)) bad(bundle.pops.source, `sectors.${s.id}`, `classe desconhecida: ${k}`);
+  const seen = new Set<string>();
+  for (const g of groups.groups) {
+    if (seen.has(g.id)) bad(bundle.interestGroups.source, g.id, 'grupo duplicado'); seen.add(g.id);
+    for (const k of Object.keys(g.pops)) if (!popIds.has(k)) bad(bundle.interestGroups.source, g.id, `classe/setor desconhecido: ${k}`);
+    for (const r of g.redLines) if (!pol.has(r.policyId)) bad(bundle.interestGroups.source, g.id, `política desconhecida: ${r.policyId}`);
+    for (const e of g.crisis.effects) if (!/^(economy|checks)\./.test(e.path)) bad(bundle.interestGroups.source, g.id, `efeito fora de economy/checks: ${e.path}`);
+  }
+  const ministries = new Set(budget.ministries.map((m) => m.id));
+  for (const m of budget.ministries) for (const g of m.groups) if (!seen.has(g)) bad(bundle.budget.source, `ministries.${m.id}`, `grupo desconhecido: ${g}`);
+  for (const f of budget.functions) {
+    if (f.policyId && !pol.has(f.policyId)) bad(bundle.budget.source, `functions.${f.id}`, `política desconhecida: ${f.policyId}`);
+    if (!ministries.has(f.ministry)) bad(bundle.budget.source, `functions.${f.id}`, `pasta desconhecida: ${f.ministry}`);
+  }
+  for (const r of budget.revenues) if (!pol.has(r.policyId)) bad(bundle.budget.source, `revenues.${r.id}`, `política desconhecida: ${r.policyId}`);
+}
+
 export function buildRegistry(bundle: RawDataBundle): Registry {
   const issues: DataIssue[] = [];
 
@@ -96,7 +129,10 @@ export function buildRegistry(bundle: RawDataBundle): Registry {
   const traitsFile = parse(StructuralTraitsFile, bundle.structuralTraits, issues);
   const goodsFile = parse(GoodsFile, bundle.goods, issues);
   const table = parse(WorldTableFile, bundle.worldTable, issues);
-  const provisionalMacro = parse(ProvisionalMacroBalance, bundle.balance.provisionalMacro, issues);
+  const economyBalance = parse(EconomyBalance, bundle.balance.economy, issues);
+  const popsFile = parse(PopsFile, bundle.pops, issues);
+  const groupsFile = parse(InterestGroupsFile, bundle.interestGroups, issues);
+  const budgetFile = parse(BudgetFile, bundle.budget, issues);
   const characterBalance = parse(CharacterBalance, bundle.balance.characters, issues);
   const favorBalance = parse(FavorBalance, bundle.balance.favors, issues);
   const traitsFileC = parse(TraitsFile, bundle.characterTraits, issues);
@@ -110,14 +146,15 @@ export function buildRegistry(bundle: RawDataBundle): Registry {
   const legislatureBalance = parse(LegislatureBalance, bundle.balance.legislature, issues);
   const catalog = parse(PolicyCatalog, bundle.policies, issues);
   if (catalog) {
-    const sectorIds = new Set(catalog.sectors.map((x) => x.id));
+    const sectorIds = new Set((groupsFile?.groups ?? []).map((x) => x.id));
     const seen = new Set<string>();
     for (const pol of catalog.policies) {
       if (seen.has(pol.id)) issues.push({ source: bundle.policies.source, path: pol.id, message: 'política duplicada' });
       seen.add(pol.id);
       if (!catalog.areas[pol.area]) issues.push({ source: bundle.policies.source, path: pol.id, message: `área desconhecida: ${pol.area}` });
-      for (const sid of Object.keys(pol.sectors)) if (!sectorIds.has(sid)) issues.push({ source: bundle.policies.source, path: pol.id, message: `setor desconhecido: ${sid}` });
+      for (const sid of Object.keys(pol.sectors)) if (!sectorIds.has(sid)) issues.push({ source: bundle.policies.source, path: pol.id, message: `grupo de interesse desconhecido: ${sid}` });
     }
+    if (popsFile && groupsFile && budgetFile) checkEconomyRefs(catalog, popsFile, groupsFile, budgetFile, bundle, issues);
   }
   const partyFiles = bundle.parties.map((s) => ({ s, v: parse(PartiesFile, s, issues) }));
   const rolesFile = parse(RolesFile, bundle.roles, issues);
@@ -129,7 +166,7 @@ export function buildRegistry(bundle: RawDataBundle): Registry {
   const orgList = bundle.organizations.map((s) => ({ s, v: parse(OrganizationDef, s, issues) }));
 
   // Sem esquema válido não dá para checar referências com segurança.
-  if (issues.length > 0 || !world || !regionsFile || !normsFile || !traitsFile || !goodsFile || !table || !provisionalMacro
+  if (issues.length > 0 || !world || !regionsFile || !normsFile || !traitsFile || !goodsFile || !table || !economyBalance || !popsFile || !groupsFile || !budgetFile
     || !characterBalance || !favorBalance || !traitsFileC || !ambitionsFile || !rolesFile || !cultureMap
     || !officesFile || !actionsFile || !officeBalance || !playerBalance || !electionBalance || !subnational) {
     throw new DataValidationError(issues);
@@ -355,7 +392,7 @@ export function buildRegistry(bundle: RawDataBundle): Registry {
   const goods = [...goodsFile.goods].sort((a, b) => a.id.localeCompare(b.id));
   const cultureByCountry = new Map(countries.map((c) => [c.id, cultureMap.countries[c.id] ?? cultureMap.regionDefaults[c.region]!]));
   const dataHash = hashValue({
-    world, regions: regionsFile, regimes: [...regimes.values()], countries, organizations, goods, provisionalMacro,
+    world, regions: regionsFile, regimes: [...regimes.values()], countries, organizations, goods, economyBalance, popsFile, groupsFile, budgetFile,
     characterBalance, favorBalance, officeBalance, playerBalance, electionBalance, legislatureBalance, catalog, offices: officesFile, actions: actionsFile, traits: traitsFileC, roles: rolesFile, cultures: [...cultures.values()], cultureMap,
     cast: [...castPacks.entries()], parties: [...partiesByCountry.entries()], subnationalRegions: [...regionsByCountry.entries()],
   });
@@ -371,11 +408,15 @@ export function buildRegistry(bundle: RawDataBundle): Registry {
     goods,
     norms,
     structuralTraits: traits,
-    balance: { provisionalMacro, characters: characterBalance, favors: favorBalance, offices: officeBalance, player: playerBalance, elections: electionBalance!, legislature: legislatureBalance! },
+    balance: { economy: economyBalance, characters: characterBalance, favors: favorBalance, offices: officeBalance, player: playerBalance, elections: electionBalance!, legislature: legislatureBalance! },
     policies: new Map(catalog!.policies.map((x) => [x.id, x])),
     policyList: [...catalog!.policies].sort((a, b) => (a.id < b.id ? -1 : 1)),
     policyAreas: catalog!.areas,
-    sectors: catalog!.sectors,
+    sectors: groupsFile.groups.map((g) => ({ id: g.id, name: g.name, roles: g.roles })),
+    pops: popsFile,
+    groups: groupsFile.groups,
+    groupById: new Map(groupsFile.groups.map((g) => [g.id, g])),
+    budget: budgetFile,
     partiesByCountry, regionsByCountry, leaderSelectionByCountry,
     offices: officeMap,
     officeByRole: new Map(officesFile.offices.map((o) => [o.role, o])),

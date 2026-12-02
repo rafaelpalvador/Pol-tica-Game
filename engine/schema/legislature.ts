@@ -29,7 +29,6 @@ export type PolicyDef = z.infer<typeof PolicyDef>;
 export const PolicyCatalog = z.object({
   note: z.string().optional(),
   areas: z.record(SlugId, z.object({ name: z.string().min(1), titles: z.array(z.string().min(1)).min(1) }).strict()),
-  sectors: z.array(z.object({ id: SlugId, name: z.string().min(1), roles: z.array(SlugId) }).strict()).min(1),
   policies: z.array(PolicyDef).min(1),
 }).strict();
 export type PolicyCatalog = z.infer<typeof PolicyCatalog>;

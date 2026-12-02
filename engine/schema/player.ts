@@ -34,7 +34,7 @@ export const TIME_MODES = ['scene', 'week', 'month', 'leap'] as const;
 export const TimeMode = z.enum(TIME_MODES);
 export type TimeMode = z.infer<typeof TimeMode>;
 
-export const CARD_KINDS = ['invitation', 'family_demand', 'press_question', 'favor_request', 'graduation', 'bill_vote', 'bill_sanction'] as const;
+export const CARD_KINDS = ['invitation', 'family_demand', 'press_question', 'favor_request', 'graduation', 'bill_vote', 'bill_sanction', 'budget_proposal', 'minister_request'] as const;
 export const CardKind = z.enum(CARD_KINDS);
 export type CardKind = z.infer<typeof CardKind>;
 

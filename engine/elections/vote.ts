@@ -44,7 +44,9 @@ export function ideologyDistance(b: ElectionBalance, a: Ideology, c: Ideology): 
 /** Desempenho econômico percebido (positivo = bom para quem governa). */
 export function economicMood(state: CountryState): number {
   const e = state.economy;
-  return (e.growth - e.potentialGrowth) - 1.2 * (e.unemployment - e.naturalUnemployment) - 0.5 * Math.max(0, e.inflation - e.inflationTarget - 0.02);
+  // Aprovação do governo (satisfação média dos Pops, M6) soma-se ao desempenho macro.
+  return (e.growth - e.potentialGrowth) - 1.2 * (e.unemployment - e.naturalUnemployment) - 0.5 * Math.max(0, e.inflation - e.inflationTarget - 0.02)
+    + 0.08 * ((state.approval ?? 0.5) - 0.5);
 }
 
 export interface PartyVoteOptions {

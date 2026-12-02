@@ -55,3 +55,12 @@ export { chamberMembers, castVotes, projectVote, partyOrientations, billContext,
 export { legislatureSystem, introduceBill, draftClauses, procedureOf, executiveHead, voteKindFor } from './legislature/bills.ts';
 export { BILL_OFFERS, BILL_TACTICS, checkLegislative, isLegislator, isExecutive } from './legislature/player.ts';
 export { legislatureView, projectedScoreboard, partyUnity, STAGE_LABELS, OUTCOME_LABELS } from './query/legislature.ts';
+// M6 — Executivo e economia nacional
+export { macroStep, macroSystem, macroInputs, financeCredibility, type MacroInputs } from './economy/macro.ts';
+export { fiscalAccounts, desiredPrimary, stabilizingPrimary, draftBudget, taxYield, initializeBudget } from './economy/budget.ts';
+export { buildPops, popTarget, popPolicyScore, popSystem } from './economy/pops.ts';
+export { groupSystem, groupLoyaltyTarget, groupInfluenceTarget, crossedRedLine, groupDemand, businessConfidence } from './economy/groups.ts';
+export { budgetLawSystem, stanceValue } from './economy/budgetLaw.ts';
+export { cabinetSystem, BUDGET_STANCES } from './economy/cabinet.ts';
+export { ministerOf, governmentIdeology } from './economy/shared.ts';
+export { economyView, type EconomyView } from './query/economy.ts';

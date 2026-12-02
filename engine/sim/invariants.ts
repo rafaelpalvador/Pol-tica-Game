@@ -25,7 +25,7 @@ function inRange(out: Violation[], path: string, x: number, lo: number, hi: numb
 export function checkInvariants(world: WorldState, registry: Registry): Violation[] {
   const out: Violation[] = [];
   scanNumbers(world, '', out);
-  const b = registry.balance.provisionalMacro.bounds;
+  const b = registry.balance.economy.bounds;
 
   for (const def of registry.countries) {
     const c = world.countries[def.id];

@@ -4,7 +4,7 @@
  * fica em tools/play.ts.
  */
 import {
-  characterView, countryView, legislatureView, playerDesk, politicsView, recentEvents, type Registry, type WorldState, type CommandInput, type TimeMode,
+  characterView, countryView, economyView, legislatureView, playerDesk, politicsView, recentEvents, type Registry, type WorldState, type CommandInput, type TimeMode,
 } from '../../engine/index.ts';
 
 type Desk = NonNullable<ReturnType<typeof playerDesk>>;
@@ -12,6 +12,7 @@ type CountryV = NonNullable<ReturnType<typeof countryView>>;
 type CharacterV = NonNullable<ReturnType<typeof characterView>>;
 type PoliticsV = NonNullable<ReturnType<typeof politicsView>>;
 type LegV = NonNullable<ReturnType<typeof legislatureView>>;
+type EcoV = NonNullable<ReturnType<typeof economyView>>;
 const CYCLE_PT: Record<string, string> = { executive: 'presidencial', headOfState: 'chefe de Estado', lower: 'câmara baixa', upper: 'câmara alta' };
 const pc = (x: number) => `${(x * 100).toFixed(1)}%`;
 
@@ -22,12 +23,12 @@ const ATTR_PT: Record<string, string> = {
 const MODE_PT: Record<TimeMode, string> = { scene: 'Cena', week: 'Semana', month: 'Mês', leap: 'Salto' };
 const CARD_PT: Record<string, string> = {
   invitation: 'Convite', family_demand: 'Família', press_question: 'Imprensa', favor_request: 'Pedido de favor', graduation: 'Formatura',
-  bill_vote: 'Votação', bill_sanction: 'Sanção',
+  bill_vote: 'Votação', bill_sanction: 'Sanção', budget_proposal: 'Proposta orçamentária', minister_request: 'Pedido de ministro',
 };
 const OPTION_PT: Record<string, string> = {
   accept: 'aceitar (1 bloco)', decline: 'recusar', attend: 'atender (1 bloco)', ignore: 'ignorar', answer: 'responder (1 bloco)',
   no_comment: 'sem comentários', grant: 'atender (1 bloco)', refuse: 'negar',
-  follow: 'seguir a orientação', yes: 'sim', no: 'não', abstain: 'abster-se', sign: 'sancionar', veto: 'vetar', veto_partial: 'vetar em parte',
+  balanced: 'equilibrado', austere: 'austero', expansionary: 'expansionista', follow: 'seguir a orientação', yes: 'sim', no: 'não', abstain: 'abster-se', sign: 'sancionar', veto: 'vetar', veto_partial: 'vetar em parte',
 };
 
 const bar = (v: number, w = 10) => '█'.repeat(Math.round((v / 100) * w)).padEnd(w, '·');
@@ -153,6 +154,36 @@ export function renderLegislature(v: LegV, full = false): string {
   return L.join('\n');
 }
 
+export function renderEconomy(v: EcoV, full = false): string {
+  const m = v.macro, f = v.fiscal;
+  const p = (x: number) => `${x.toFixed(1)}%`;
+  const L: string[] = [];
+  L.push(`══ Economia — ${v.countryId} ══ aprovação do governo ${(v.approval * 100).toFixed(0)}%`);
+  L.push(`PIB US$ ${m.gdpUsdBn} bi · crescimento ${p(m.growth)} (potencial ${p(m.potentialGrowth)}, hiato ${p(m.outputGap)})`);
+  L.push(`Inflação ${p(m.inflation)} (meta ${p(m.inflationTarget)}, expectativa ${p(m.expectedInflation)}) · juros ${p(m.policyRate)} · risco-país ${p(m.riskPremium)}`);
+  L.push(`Desemprego ${p(m.unemployment)} · salário real ${m.realWageIndex.toFixed(2)} · Gini ${m.gini.toFixed(3)} · pobreza extrema ${p(m.poverty)}`);
+  L.push(`Câmbio real ${m.exchangeRate.toFixed(2)} · saldo comercial ${p(m.tradeBalance)} · reservas ${m.reservesMonths} meses · dívida ${p(m.debtToGdp)} do PIB`);
+  L.push('');
+  L.push(`Contas (% do PIB): receita ${p(f.revenue)} · despesa ${p(f.spending)} · primário ${p(f.primary)} · juros ${p(f.interest)} · nominal ${p(f.nominalBalance)}`);
+  L.push(`  regra fiscal pede primário de ${p(f.desiredPrimary)} (estabiliza a dívida: ${p(f.stabilizingPrimary)}) · execução ${(f.execution * 100).toFixed(0)}%`);
+  if (f.budgetBill) L.push(`  LOA em tramitação: ${f.budgetBill.id} (${f.budgetBill.stage})`);
+  L.push(`  Receitas: ${f.revenues.filter((r) => r.value > 0).map((r) => `${r.name} ${p(r.value)}`).join(' · ')}`);
+  L.push(`  Despesas: ${f.functions.map((x) => `${x.name} ${p(x.value)}${x.supplement ? ` (+${p(x.supplement)})` : ''}`).join(' · ')}`);
+  L.push('');
+  L.push('Grupos de interesse (influência · lealdade):');
+  for (const g of v.groups.slice(0, full ? 99 : 8)) {
+    L.push(`  ${g.name.padEnd(26)} ${String(g.influence.toFixed(0)).padStart(3)} · ${signed(g.loyalty / 100)}${g.demand ? ` — quer ${g.demand}` : ''}${g.redLine ? ` ⚠ linha vermelha: ${g.redLine}` : ''}`);
+  }
+  L.push('');
+  L.push('Pops (participação · satisfação):');
+  for (const pop of v.pops.slice(0, full ? 99 : 8)) L.push(`  ${pop.name.padEnd(34)} ${p(pop.share).padStart(6)} · ${(pop.satisfaction * 100).toFixed(0)}%${pop.radicalization > 0.2 ? ' · radicalizando' : ''}`);
+  if (full) {
+    L.push('');
+    L.push(`Ministérios: ${v.ministries.map((x) => `${x.name}: ${x.minister ? x.minister.name : '(vago)'}`).join(' · ')}`);
+  }
+  return L.join('\n');
+}
+
 export function renderCharacter(v: CharacterV): string {
   const L: string[] = [];
   L.push(`══ ${v.name} (${v.id}) · ${v.age} anos · ${v.seat ? v.seat.title : v.roleName} · ${v.countryId}${v.alive ? '' : ` · morto(a) em ${v.death?.date} (${v.death?.cause})`}`);
@@ -187,6 +218,7 @@ export const HELP = `Comandos:
   avancar (ou Enter)           anda até o próximo ponto de decisão
   pais <ISO3> · partidos [ISO3] · pessoa <id> · eventos [ISO3]
   congresso [ISO3] [tudo]       projetos, placar projetado, leis e políticas vigentes
+  economia [ISO3] [tudo]        macro, contas públicas, grupos de interesse, Pops e ministérios
   Legislativo: fazer propose_bill <política> <delta> · fazer amend_bill <projeto> <política> <delta>
            fazer negotiate_vote <projeto> <pessoa> <verba|cargo|favor|pressao> [sim|nao]
            fazer bill_tactic <projeto> <adiar|desidratar|retirar|urgencia|orientar_sim|orientar_nao|liberar> [política]
@@ -234,6 +266,12 @@ export function parseLine(line: string, world: WorldState, registry: Registry): 
       const iso = args.find((a) => /^[A-Za-z]{3}$/.test(a) && a.toLowerCase() !== 'tudo')?.toUpperCase() ?? me?.countryId ?? '';
       const v = legislatureView(world, registry, iso);
       return v ? { kind: 'text', text: renderLegislature(v, args.includes('tudo')) } : { kind: 'error', message: 'país sem Legislativo (ou desconhecido)' };
+    }
+    case 'economia': case 'eco': {
+      const me = world.playerId ? world.characters[world.playerId] : undefined;
+      const iso = args.find((a) => /^[A-Za-z]{3}$/.test(a))?.toUpperCase() ?? me?.countryId ?? '';
+      const v = economyView(world, registry, iso);
+      return v ? { kind: 'text', text: renderEconomy(v, args.includes('tudo')) } : { kind: 'error', message: 'país desconhecido' };
     }
     case 'eventos': return { kind: 'text', text: renderEvents(world, registry, args[0]?.toUpperCase()) || '(nada relevante)' };
     case 'modo': {

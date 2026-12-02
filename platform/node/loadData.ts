@@ -46,8 +46,11 @@ export function loadDataBundle(dataDir: string = DEFAULT_DATA_DIR): RawDataBundl
     parties: readDir(dataDir, 'parties'),
     subnational: readJson(dataDir, 'countries/subnational.json'),
     policies: readJson(dataDir, 'policies/catalog.json'),
+    pops: readJson(dataDir, 'economy/pops.json'),
+    interestGroups: readJson(dataDir, 'economy/interest-groups.json'),
+    budget: readJson(dataDir, 'economy/budget.json'),
     balance: {
-      provisionalMacro: readJson(dataDir, 'balance/provisional-macro.json'),
+      economy: readJson(dataDir, 'balance/economy.json'),
       characters: readJson(dataDir, 'balance/characters.json'),
       favors: readJson(dataDir, 'balance/favors.json'),
       offices: readJson(dataDir, 'balance/offices.json'),
