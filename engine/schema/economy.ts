@@ -106,7 +106,7 @@ export const EconomyBalance = obj({
     pensionAgingPerYear: Num, pensionAgeEffect: Num, maxAnnualCut: z.number().min(0).max(1), budgetWeek: z.number().int().min(0).max(51),
     budgetSteps: z.number().int().min(1), deficitTolerance: z.number().min(0),
     baselineDriftYears: Pos, impulseHalfLifeWeeks: Pos, stanceStep: z.number().min(0),
-    maxAnnualAdjustment: Pos, minGainPerStep: Pos, maxStepsPerClause: z.number().int().min(1), maxDesiredPrimary: Num, maxStabilizing: Num,
+    maxAnnualAdjustment: Pos, minGainPerStep: Pos, maxStepsPerClause: z.number().int().min(1), maxDesiredPrimary: Num, maxStabilizing: Num, stressDebt: Pos, stressExecution: z.number().min(0).max(0.5),
   }),
   social: obj({ giniHalfLifeYears: Pos, transfers: Num, minimumWage: Num, unemployment: Num, taxProgressivity: Num, povertyGini: Num, povertyIncome: Num }),
   demography: obj({ popGrowthDriftHalfLifeYears: Pos, popGrowthLongRun: Num }),

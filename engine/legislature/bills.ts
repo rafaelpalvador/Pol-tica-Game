@@ -164,8 +164,12 @@ function npcBill(ctx: SystemContext, def: CountryDef, state: CountryState, gover
   }
   let clauses = draftClauses(ctx.registry, state, ideal, rng);
   // Responsabilidade fiscal (M6): com o primário abaixo do desejado, o governo não manda cláusula que piore as contas.
-  if (government && desiredPrimary(ctx.registry, state) - fiscalAccounts(ctx.registry, state).primary > ctx.registry.balance.economy.fiscal.deficitTolerance) {
-    clauses = clauses.filter((c) => clausesPrimaryEffect(ctx.registry, state, [c]) >= -1e-5);
+  // Com folga grande, simetricamente, não manda cláusula que aperte ainda mais as contas.
+  if (government) {
+    const gapP = desiredPrimary(ctx.registry, state) - fiscalAccounts(ctx.registry, state).primary;
+    const tol = ctx.registry.balance.economy.fiscal.deficitTolerance;
+    if (gapP > tol) clauses = clauses.filter((c) => clausesPrimaryEffect(ctx.registry, state, [c]) >= -1e-5);
+    else if (gapP < -4 * tol) clauses = clauses.filter((c) => clausesPrimaryEffect(ctx.registry, state, [c]) <= 1e-5);
   }
   if (!clauses.length) return;
   if (government && !viable(ctx, state, sponsor, clauses)) {

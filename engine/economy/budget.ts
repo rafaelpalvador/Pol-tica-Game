@@ -149,7 +149,10 @@ export function stepBudget(registry: Registry, state: CountryState, W: number): 
   b.execution = 1;
   const full = fiscalAccounts(registry, state);
   const shortfall = desiredPrimary(registry, state) - full.primary;
-  const target = clamp(1 - f.executionGain * Math.max(0, shortfall) / Math.max(0.005, full.discretionary) * 0.2, f.executionMin, 1);
+  // Sob estresse de dívida (muito acima da referência), a Fazenda pode segurar mais.
+  const stress = clamp((e.debtToGdp - e.referenceDebtToGdp) / f.stressDebt, 0, 1);
+  const floor = f.executionMin - f.stressExecution * stress;
+  const target = clamp(1 - f.executionGain * Math.max(0, shortfall) / Math.max(0.005, full.discretionary) * 0.2, floor, 1);
   b.execution = save + (target - save) * (1 - Math.pow(0.5, 1 / f.executionHalfLifeWeeks));
   return fiscalAccounts(registry, state);
 }
@@ -214,8 +217,8 @@ export function draftBudget(registry: Registry, state: CountryState, economicIde
     for (let i = 0; i < Math.max(first.length, second.length); i++) { if (first[i]) cands.push(first[i]!); if (second[i]) cands.push(second[i]!); }
   } else if (gap < -f.deficitTolerance * 2 && acc.primary > stabilizingPrimary(state)) {
     cands = economicIdeology < 0
-      ? spendFns.filter((x) => social.has(x.def.id) || x.def.id === 'infrastructure_spending').map((x) => ({ def: x.def, dir: 1 as const, max: 1 }))
-      : [...taxes.filter((t) => t.def.id === 'income_tax_top' || t.def.id === 'corporate_tax').map((t) => ({ def: t.def, dir: -1 as const, max: 1 })), ...spendFns.filter((x) => security.has(x.def.id)).map((x) => ({ def: x.def, dir: 1 as const, max: 1 }))];
+      ? [...spendFns.filter((x) => social.has(x.def.id) || x.def.id === 'infrastructure_spending').map((x) => ({ def: x.def, dir: 1 as const, max: f.maxStepsPerClause })), ...taxes.filter((t) => t.def.id === 'consumption_tax').map((t) => ({ def: t.def, dir: -1 as const, max: f.maxStepsPerClause }))]
+      : [...taxes.filter((t) => t.r.weight >= 0.05).map((t) => ({ def: t.def, dir: -1 as const, max: f.maxStepsPerClause })), ...spendFns.filter((x) => security.has(x.def.id) || x.def.id === 'infrastructure_spending').map((x) => ({ def: x.def, dir: 1 as const, max: f.maxStepsPerClause }))];
     // Ordem aleatória nas expansões (não há pressa).
     const pool = [...cands]; cands = [];
     while (pool.length) cands.push(pool.splice(rng.int(0, pool.length - 1), 1)[0]!);
@@ -227,7 +230,7 @@ export function draftBudget(registry: Registry, state: CountryState, economicIde
     if (c.max < 1) continue;
     const g1 = sign * primaryGain(registry, state, c.def, c.dir, 1);
     if (Math.abs(g1) < f.minGainPerStep) continue;
-    const steps = sign > 0 ? Math.min(c.max, Math.ceil(remaining / g1)) : c.max;
+    const steps = Math.min(c.max, Math.ceil(remaining / g1));
     const cur = state.policies[c.def.id] ?? c.def.default;
     const next = snap(c.def, cur + c.dir * steps * c.def.step);
     if (next === cur) continue;

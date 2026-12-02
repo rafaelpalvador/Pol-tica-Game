@@ -141,7 +141,8 @@ export function macroStep(e: EconomyState, inp: MacroInputs, b: EconomyBalance, 
   e.primaryBalance = clamp(primary, -0.3, 0.3);
   const nominalGrowth = (1 + e.growth) * (1 + e.inflation) - 1;
   e.interestBill = round(e.implicitRate * e.debtToGdp, 6);
-  e.debtToGdp = bounded(bump, 'debtToGdp', e.debtToGdp * (1 + (e.implicitRate - nominalGrowth) / W) - e.primaryBalance / W, B.debtToGdp);
+  // Dívida zero é piso físico (sem ativos líquidos no modelo): quitar tudo não é batida de segurança.
+  e.debtToGdp = bounded(bump, 'debtToGdp', Math.max(0, e.debtToGdp * (1 + (e.implicitRate - nominalGrowth) / W) - e.primaryBalance / W), B.debtToGdp);
 
   // --- Desigualdade -------------------------------------------------------------------------
   const giniTarget = clamp(inp.baseGini + b.social.transfers * 100 * inp.cashTransfers + b.social.minimumWage * inp.minimumWage
