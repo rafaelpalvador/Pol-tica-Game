@@ -24,13 +24,14 @@ Legenda: 🟢 concluído · 🟡 em andamento · ⚪ a fazer
 - Snapshot JSON versionado + hash; persistência SQLite (`node:sqlite`).
 - Testes: esquema/dados, RNG, fila, determinismo (replay), headless 260 turnos com invariantes, regra de arquitetura.
 
-### M2 · Personagens, vida e demografia ⚪
+### M2 · Personagens, vida e demografia 🟢
 - Entidade `Character` completa (atributos, recursos, traços, saúde, família, relações).
 - Elenco inicial: chefes de Estado/governo e figuras-chave em dados (modo Inspirado por padrão), geração procedural para o resto.
 - Envelhecimento, saúde, estresse, morte; nascimentos e "viveiros" de talentos (universidades, sindicatos, quartéis, empresas, igrejas, movimentos) com ideologia moldada pelas crises.
 - Framework de **Utility AI** (considerações, pesos por traço, top-k).
 - **Livro de Favores** (criação, esfriamento, cobrança, transferência).
 - Testes: pirâmide etária estável em 50 anos, ninguém com idade negativa, favores esfriam corretamente.
+- **Entregue:** ~9,8 mil personagens iniciais no mundo inteiro (densidade por LOD), 17 traços (com ocultos), 22 papéis com ranking, nomes de 21 culturas, famílias completas nos países A e em chefes de Estado, pacotes de elenco com modo Inspirado/Real; ciclo de vida (estresse, saúde, Gompertz, aposentadoria, nascimentos, maioridade), viveiros moldados pelo espírito do tempo de cada país, sucessão provisória por ranking (substituída pelas regras de cada regime no M3/M4); Utility AI com intervalos de decisão por LOD (A 2, B 4, C 8 semanas); Livro de Favores com meia-vida, cobrança, calote, repasse e anulação por morte. 50 anos: classe ativa estável (~5,6 mil vs alvo ~5,6 mil, idade média ~48), ~60–80 ms/turno.
 
 ### M3 · Regimes, cargos e carreira ⚪
 - `OfficeDef` por regime/instituição; máquina de estados de carreira (Tier 0 → 3) e trilhas.

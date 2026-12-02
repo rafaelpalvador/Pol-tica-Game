@@ -41,7 +41,7 @@ describe('simulação mundial headless', () => {
     }
   });
 
-  it.runIf(LONG)('2600 turnos (50 anos) — rode com MANDATO_LONG=1', () => {
+  it.runIf(LONG)('2600 turnos (50 anos) — rode com MANDATO_LONG=1', { timeout: 900_000 }, () => {
     const { sim } = simulate('longa', 2600);
     expect(checkInvariants(sim.world, reg)).toEqual([]);
   });

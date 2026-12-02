@@ -5,9 +5,9 @@ Simulador político-RPG global. **Leia antes de mexer:** `docs/SPEC.md` (fonte d
 ## Regras invioláveis
 1. **Camadas:** `/engine` é lógica pura e determinística. Nunca importa `ai/`, `ui/`, `platform/`, `tools/` nem módulos `node:`. Nunca usa `Math.random`, `Date`, `performance`, `process`. (Há teste que garante.)
 2. **Acaso:** só via `ctx.rng(...chaves)` (fluxo derivado da semente + turno + chaves). Nunca guarde RNG no estado.
-3. **Conteúdo é dado:** países, regimes, organizações, bens, normas e parâmetros de balanceamento ficam em `/data` (JSON), validados por esquemas `zod` em `engine/schema`. Nada de `if (país === 'BRA')` no motor.
+3. **Conteúdo é dado:** países, regimes, organizações, bens, normas, traços, cargos, nomes e parâmetros de balanceamento ficam em `/data` (JSON), validados por esquemas `zod` em `engine/schema`. Nada de `if (país === 'BRA')` no motor.
 4. **Mudanças de estado** só por sistemas do pipeline (`engine/sim/systems`) ou por `Command`s validados. Efeitos futuros são `EffectSpec` serializáveis na fila de atraso — nunca closures.
-5. **Iteração estável:** percorra países via `ctx.countries()` (ordem por id). Não dependa da ordem de chaves de objetos montados em tempo de execução.
+5. **Iteração estável:** percorra países via `ctx.countries()` (ordem por id). Mapas do estado (`characters`, `favors`, `relations`) são percorridos em ordem de inserção — por isso o save usa `JSON.stringify` (preserva a ordem) e só o hash é canônico. Nunca reordene chaves do estado ao carregar.
 6. **Sistemas novos se somam:** registre em `engine/sim/systems/index.ts` com a fase certa (SPEC §5.3). Não reescreva sistemas de outros módulos sem atualizar a SPEC.
 7. **IA generativa nunca decide números** (SPEC §26): devolve texto + classificação em enums; o motor calcula.
 8. **Pessoas reais:** só dados públicos; traços ocultos sorteados por partida; nada de crimes roteirizados (SPEC §27).
@@ -25,6 +25,8 @@ Um módulo só termina com tudo verde e com a seção correspondente do ROADMAP 
 - `engine/data` — registro: valida, cruza referências, gera campos B/C (`generate.ts`)
 - `engine/state` — estado de runtime, criação do mundo, saves
 - `engine/sim` — pipeline, fila de atraso, comandos, invariantes, sistemas
+- `engine/social` — personagens, famílias, relações, Livro de Favores, elenco inicial
+- `engine/npc` — Utility AI (considerações, pesos por traço, top-k) e ações dos NPCs
 - `platform/node` — leitura de `/data` e persistência SQLite (`node:sqlite`)
 - `tools` — CLIs (`validate`, `sim`)
 - `tests` — vitest (headless longo com `MANDATO_LONG=1`)

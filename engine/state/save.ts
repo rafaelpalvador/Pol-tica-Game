@@ -2,7 +2,7 @@
  * Snapshot canônico do mundo (SPEC §3.2): JSON versionado. O SQLite e o
  * armazenamento do navegador guardam este mesmo texto.
  */
-import { canonicalStringify, hashValue } from '../core/hash.ts';
+import { hashValue } from '../core/hash.ts';
 import type { Registry } from '../data/registry.ts';
 import { STATE_SCHEMA_VERSION, type WorldState } from './types.ts';
 
@@ -22,7 +22,9 @@ export function hashWorld(world: WorldState): string {
 
 export function serializeWorld(world: WorldState): string {
   const file: SaveFile = { format: SAVE_FORMAT, schemaVersion: world.schemaVersion, dataHash: world.dataHash, worldHash: hashWorld(world), world };
-  return canonicalStringify(file);
+  // JSON.stringify (não o canônico): preserva a ordem de inserção das chaves,
+  // da qual dependem as iterações dos sistemas. O hash continua canônico.
+  return JSON.stringify(file);
 }
 
 export class SaveError extends Error {

@@ -4,6 +4,7 @@
  * validados por esquema antes de entrar na fila.
  */
 import { z } from 'zod';
+import { FavorWeight } from '../schema/characters.ts';
 import { EffectSpec } from './effects.ts';
 
 export const Command = z.discriminatedUnion('type', [
@@ -13,6 +14,27 @@ export const Command = z.discriminatedUnion('type', [
     effect: EffectSpec,
     source: z.string().default('debug'),
     tag: z.string().optional(),
+  }).strict(),
+  z.object({
+    type: z.literal('favor.create'),
+    creditorId: z.string(),
+    debtorId: z.string(),
+    weight: FavorWeight,
+    description: z.string().default('acordo'),
+    visibility: z.enum(['public', 'discreet', 'secret']).default('discreet'),
+    transferable: z.boolean().default(true),
+  }).strict(),
+  z.object({
+    type: z.literal('favor.call'),
+    favorId: z.string(),
+    /** Quem cobra; precisa ser o credor. */
+    actorId: z.string(),
+  }).strict(),
+  z.object({
+    type: z.literal('favor.transfer'),
+    favorId: z.string(),
+    actorId: z.string(),
+    toId: z.string(),
   }).strict(),
   z.object({
     type: z.literal('lag.cancelTag'),

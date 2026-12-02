@@ -1,5 +1,5 @@
 /** Lê /data do disco e monta o RawDataBundle que o motor valida. */
-import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { RawDataBundle, Sourced } from '../../engine/index.ts';
@@ -33,6 +33,18 @@ export function loadDataBundle(dataDir: string = DEFAULT_DATA_DIR): RawDataBundl
     regimes: readDir(dataDir, 'regimes'),
     deepCountries: readDir(dataDir, 'countries/deep'),
     organizations: readDir(dataDir, 'organizations'),
-    balance: { provisionalMacro: readJson(dataDir, 'balance/provisional-macro.json') },
+    characterTraits: readJson(dataDir, 'characters/traits.json'),
+    ambitions: readJson(dataDir, 'characters/ambitions.json'),
+    roles: readJson(dataDir, 'characters/roles.json'),
+    cultureMap: readJson(dataDir, 'characters/cultures.json'),
+    nameCultures: readDir(dataDir, 'characters/names'),
+    cast: existsSync(join(dataDir, 'cast'))
+      ? readdirSync(join(dataDir, 'cast')).sort().flatMap((pack) => statSync(join(dataDir, 'cast', pack)).isDirectory() ? readDir(dataDir, join('cast', pack)) : [])
+      : [],
+    balance: {
+      provisionalMacro: readJson(dataDir, 'balance/provisional-macro.json'),
+      characters: readJson(dataDir, 'balance/characters.json'),
+      favors: readJson(dataDir, 'balance/favors.json'),
+    },
   };
 }

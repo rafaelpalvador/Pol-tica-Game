@@ -1,11 +1,13 @@
 import { clamp } from '../core/math.ts';
+import { deriveRng } from '../core/rng.ts';
 import { dateToTurn } from '../core/time.ts';
+import { populateInitialCast, type CastOptions } from '../social/cast.ts';
 import type { Registry } from '../data/registry.ts';
 import type { CountryDef } from '../schema/country.ts';
 import type { CountryState, ElectionCycleState, WorldState } from './types.ts';
 import { STATE_SCHEMA_VERSION } from './types.ts';
 
-export interface CreateWorldOptions {
+export interface CreateWorldOptions extends CastOptions {
   /** Semente da partida. Padrão: world.defaultSeed. */
   seed?: string;
 }
@@ -21,7 +23,19 @@ function initialElections(def: CountryDef, registry: Registry): ElectionCycleSta
   });
 }
 
-export function createCountryState(def: CountryDef, registry: Registry): CountryState {
+/** Clima ideológico inicial: neutro com leve variação por partida; autocracias puxam o eixo nacional. */
+function initialZeitgeist(def: CountryDef, registry: Registry, seed: string) {
+  const rng = deriveRng(seed, 'zeitgeist', def.id);
+  const fam = registry.regimes.get(def.regime)?.family;
+  const r = (x: number) => Math.round(x * 1000) / 1000;
+  return {
+    economic: r(rng.range(-0.15, 0.15)),
+    social: r(rng.range(-0.15, 0.15) + (fam === 'autocracy' ? 0.15 : 0)),
+    national: r(rng.range(-0.15, 0.15) + (fam === 'democracy' ? 0 : 0.2)),
+  };
+}
+
+export function createCountryState(def: CountryDef, registry: Registry, seed: string): CountryState {
   const e = def.economy;
   // Juro real neutro: metade do neutro global, metade do juro real atual do país (prêmio de risco).
   const globalNeutral = registry.balance.provisionalMacro.neutralRealRate;
@@ -55,15 +69,17 @@ export function createCountryState(def: CountryDef, registry: Registry): Country
       gini: e.gini,
     },
     elections: initialElections(def, registry),
+    zeitgeist: initialZeitgeist(def, registry, seed),
   };
 }
 
 export function createWorld(registry: Registry, options: CreateWorldOptions = {}): WorldState {
   const countries: Record<string, CountryState> = {};
-  for (const def of registry.countries) countries[def.id] = createCountryState(def, registry);
-  return {
+  const seed = options.seed ?? registry.world.defaultSeed;
+  for (const def of registry.countries) countries[def.id] = createCountryState(def, registry, seed);
+  const world: WorldState = {
     schemaVersion: STATE_SCHEMA_VERSION,
-    seed: options.seed ?? registry.world.defaultSeed,
+    seed,
     dataHash: registry.dataHash,
     turn: 0,
     countries,
@@ -73,5 +89,13 @@ export function createWorld(registry: Registry, options: CreateWorldOptions = {}
     nextEventSeq: 0,
     pendingCommands: [],
     diagnostics: { clampHits: {} },
+    characters: {},
+    nextCharacterSeq: 0,
+    graveyard: [],
+    favors: {},
+    nextFavorSeq: 0,
+    playerId: null,
   };
+  populateInitialCast(world, registry, options);
+  return world;
 }

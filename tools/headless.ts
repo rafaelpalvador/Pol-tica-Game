@@ -30,9 +30,13 @@ function snapshot(label: string) {
 }
 
 snapshot('Início');
+const brHead = Object.values(sim.world.characters).find((c) => c.countryId === 'BRA' && c.role === 'head_of_state');
+if (brHead) console.log(`Chefe de Estado do Brasil nesta partida: ${brHead.given} ${brHead.family} (fictício)`);
 const t0 = performance.now();
 let elections = 0;
+const allEvents: string[] = [];
 sim.run(turns, (r) => {
+  for (const e of r.events) allEvents.push(e.type);
   for (const e of r.events) if (e.type === 'election.due') {
     elections++;
     if (e.salience >= 0.8) console.log(`  [${formatDate(turnToDate(registry.world.start, e.turn))}] ${e.countryId}: ${String(e.data.cycle)} (${String(e.data.system)})`);
@@ -41,6 +45,30 @@ sim.run(turns, (r) => {
 const ms = performance.now() - t0;
 snapshot(`Após ${turns} turnos`);
 
+function people(label: string) {
+  const all = Object.values(sim.world.characters);
+  const alive = all.filter((c) => c.alive);
+  const W = registry.world.weeksPerYear;
+  const ages = alive.map((c) => (sim.world.turn - c.birthTurn) / W);
+  const meanAge = ages.reduce((a, b) => a + b, 0) / Math.max(1, ages.length);
+  const favors = Object.values(sim.world.favors);
+  const open = favors.filter((f) => f.status === 'open').length;
+  console.log(`${label}: ${alive.length} personagens vivos (idade média ${meanAge.toFixed(1)}), ${sim.world.graveyard.length} no cemitério, favores no livro ${favors.length} (abertos ${open})`);
+}
+people('Personagens');
+{
+  const W = registry.world.weeksPerYear;
+  const act = Object.values(sim.world.characters).filter((c) => c.alive && !['private', 'retired'].includes(c.role));
+  const target = registry.countries.reduce((n, d) => {
+    const t = registry.balance.characters.castByLod[sim.world.countries[d.id]!.lod];
+    return n + Object.entries(t).reduce((a, [r, v]) => a + (r === 'head_of_government' && !d.headOfGovernment ? 0 : v), 0);
+  }, 0);
+  const meanAct = act.reduce((a, c) => a + (sim.world.turn - c.birthTurn) / W, 0) / Math.max(1, act.length);
+  console.log(`Classe ativa: ${act.length} (alvo ${target}), idade média ${meanAct.toFixed(1)}`);
+}
+const counts: Record<string, number> = {};
+for (const ev of allEvents) counts[ev] = (counts[ev] ?? 0) + 1;
+console.log(`Eventos: ${Object.entries(counts).sort().map(([k, v]) => `${k}=${v}`).join(' · ')}`);
 const violations = checkInvariants(sim.world, registry);
 console.log(`\n${turns} turnos em ${ms.toFixed(0)} ms (${(ms / turns).toFixed(2)} ms/turno) · ${elections} eleições/seleções no mundo`);
 console.log(`Batidas em limites de segurança: ${JSON.stringify(sim.world.diagnostics.clampHits)}`);

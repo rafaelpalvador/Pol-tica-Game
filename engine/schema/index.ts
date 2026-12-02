@@ -3,3 +3,4 @@ export * from './regime.ts';
 export * from './country.ts';
 export * from './organization.ts';
 export * from './world.ts';
+export * from './characters.ts';

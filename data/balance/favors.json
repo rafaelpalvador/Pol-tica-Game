@@ -1,0 +1,33 @@
+{
+  "note": "Livro de Favores (SPEC §8).",
+  "weights": {
+    "small": {
+      "value": 1,
+      "halfLifeWeeks": 26
+    },
+    "medium": {
+      "value": 2.5,
+      "halfLifeWeeks": 52
+    },
+    "large": {
+      "value": 5,
+      "halfLifeWeeks": 104
+    },
+    "life": {
+      "value": 10,
+      "halfLifeWeeks": 520
+    }
+  },
+  "expireFraction": 0.15,
+  "refusalGrudge": 25,
+  "refusalReputation": 1,
+  "transferGrudge": 6,
+  "payOpinionBonus": 8,
+  "createOpinionBonus": 6,
+  "politicalCapital": {
+    "favorWeight": 1.0,
+    "popularityWeight": 0.3,
+    "tierWeight": 10,
+    "notorietyWeight": 0.1
+  }
+}

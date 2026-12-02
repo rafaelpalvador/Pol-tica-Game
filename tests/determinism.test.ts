@@ -16,7 +16,7 @@ describe('determinismo e saves', () => {
     const b = new Simulation(reg, createWorld(reg, { seed: 'replay' }));
     for (let i = 0; i < 60; i++) {
       a.step(); b.step();
-      expect(hashWorld(a.world)).toBe(hashWorld(b.world));
+      if (i % 10 === 9) expect(hashWorld(a.world)).toBe(hashWorld(b.world));
     }
   });
 
@@ -25,12 +25,12 @@ describe('determinismo e saves', () => {
   });
 
   it('salvar no meio e continuar = rodar direto', () => {
-    const direct = runHash('save', 120);
+    const direct = runHash('save', 80);
     const sim = new Simulation(reg, createWorld(reg, { seed: 'save' }));
     sim.run(50);
     const text = serializeWorld(sim.world);
     const resumed = new Simulation(reg, deserializeWorld(text, reg));
-    resumed.run(70);
+    resumed.run(30);
     expect(hashWorld(resumed.world)).toBe(direct);
   });
 

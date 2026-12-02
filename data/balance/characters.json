@@ -1,0 +1,169 @@
+{
+  "note": "Parâmetros de personagens e demografia do Módulo 2. Contagens por papel e LOD definem o elenco notável de cada país.",
+  "castByLod": {
+    "A": {
+      "head_of_state": 1,
+      "head_of_government": 1,
+      "minister": 16,
+      "legislator": 40,
+      "party_leader": 6,
+      "governor": 6,
+      "local_politician": 12,
+      "judge": 5,
+      "central_banker": 1,
+      "diplomat": 4,
+      "lawyer": 5,
+      "journalist": 8,
+      "businessperson": 8,
+      "union_leader": 4,
+      "military_officer": 3,
+      "academic": 4,
+      "activist": 5,
+      "civil_servant": 4,
+      "clergy": 3,
+      "student": 8
+    },
+    "B": {
+      "head_of_state": 1,
+      "head_of_government": 1,
+      "minister": 8,
+      "legislator": 10,
+      "party_leader": 4,
+      "governor": 0,
+      "local_politician": 3,
+      "judge": 2,
+      "central_banker": 1,
+      "diplomat": 1,
+      "lawyer": 2,
+      "journalist": 3,
+      "businessperson": 3,
+      "union_leader": 1,
+      "military_officer": 2,
+      "academic": 1,
+      "activist": 2,
+      "civil_servant": 1,
+      "clergy": 1,
+      "student": 2
+    },
+    "C": {
+      "head_of_state": 1,
+      "head_of_government": 1,
+      "minister": 3,
+      "legislator": 2,
+      "party_leader": 2,
+      "governor": 0,
+      "local_politician": 0,
+      "judge": 1,
+      "central_banker": 0,
+      "diplomat": 0,
+      "lawyer": 0,
+      "journalist": 1,
+      "businessperson": 1,
+      "union_leader": 0,
+      "military_officer": 1,
+      "academic": 0,
+      "activist": 1,
+      "civil_servant": 0,
+      "clergy": 0,
+      "student": 1
+    }
+  },
+  "familyGenerationLods": [
+    "A"
+  ],
+  "marriageChance": 0.7,
+  "childrenMax": 3,
+  "mortality": {
+    "gompertzA": 3e-05,
+    "gompertzB": 0.088,
+    "lowHealthMultiplier": 4.0,
+    "lowIncomeMultiplier": 1.5,
+    "lowIncomeGdpPerCapitaK": 5
+  },
+  "health": {
+    "agingStartAge": 50,
+    "agingPerYear": 0.9,
+    "recoveryHalfLifeWeeks": 26,
+    "illnessAnnualChanceAt60": 0.06,
+    "illnessSeverity": [
+      10,
+      40
+    ],
+    "stressDamageThreshold": 70,
+    "stressDamagePerWeek": 0.15
+  },
+  "stress": {
+    "restRelief": 12,
+    "decayHalfLifeWeeks": 10,
+    "breakdownThreshold": 92
+  },
+  "retirement": {
+    "minAge": 62,
+    "baseAnnualChance": 0.04,
+    "perYearOver": 0.012
+  },
+  "nursery": {
+    "refillHalfLifeWeeks": 26,
+    "spawnAgeRange": [
+      18,
+      30
+    ],
+    "roleWeights": {
+      "student": 4,
+      "lawyer": 2,
+      "journalist": 1.5,
+      "businessperson": 1.5,
+      "union_leader": 1,
+      "military_officer": 1,
+      "academic": 1,
+      "activist": 2,
+      "civil_servant": 1.5,
+      "clergy": 0.7
+    }
+  },
+  "zeitgeist": {
+    "halfLifeWeeks": 260,
+    "inflationThreshold": 0.12,
+    "unemploymentThreshold": 0.12,
+    "spread": 0.35
+  },
+  "succession": {
+    "minAge": 30
+  },
+  "relations": {
+    "maxPerCharacter": 20,
+    "opinionHalfLifeWeeks": 104,
+    "grudgeHalfLifeWeeks": 260
+  },
+  "decisionIntervalByLod": {
+    "A": 2,
+    "B": 4,
+    "C": 8
+  },
+  "idleScore": 0.25,
+  "topK": 3,
+  "graveyardAfterWeeks": 52,
+  "wealthDecayAnnual": 0.03,
+  "familyGenerationRoles": [
+    "head_of_state",
+    "head_of_government"
+  ],
+  "femaleShareByRoleKind": {
+    "political": 0.32,
+    "institutional": 0.35,
+    "civil": 0.5,
+    "private": 0.5
+  },
+  "comingOfAge": {
+    "age": 18,
+    "talentChanceIfNotableParent": 0.5
+  },
+  "favorPruneAfterWeeks": 104,
+  "fertility": {
+    "annualChanceMarried": 0.11,
+    "minAge": 20,
+    "maxAge": 42,
+    "maxChildren": 4
+  },
+  "marriageWeight": 0.35
+}

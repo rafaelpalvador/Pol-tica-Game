@@ -51,6 +51,49 @@ export function checkInvariants(world: WorldState, registry: Registry): Violatio
     const a = world.lagQueue[i - 1]!, z = world.lagQueue[i]!;
     if (a.dueTurn > z.dueTurn || (a.dueTurn === z.dueTurn && a.seq > z.seq)) out.push({ path: 'lagQueue', message: 'fila fora de ordem' });
   }
+  // --- Personagens -----------------------------------------------------
+  const hos = new Set<string>();
+  for (const [id, c] of Object.entries(world.characters)) {
+    const p = `characters.${id}`;
+    if (c.id !== id) out.push({ path: p, message: 'id não confere com a chave' });
+    if (!world.countries[c.countryId]) out.push({ path: p, message: `país desconhecido: ${c.countryId}` });
+    if (!registry.roles.has(c.role)) out.push({ path: p, message: `papel desconhecido: ${c.role}` });
+    if (c.birthTurn > world.turn) out.push({ path: p, message: 'nasceu no futuro' });
+    if (c.alive !== (c.deathTurn === null)) out.push({ path: p, message: 'alive e deathTurn inconsistentes' });
+    for (const [k, v] of Object.entries(c.attributes)) inRange(out, `${p}.attributes.${k}`, v, 0, 100);
+    for (const k of ['health', 'stress', 'popularity', 'rejection', 'notoriety'] as const) inRange(out, `${p}.${k}`, c[k], 0, 100);
+    if (c.wealth < 0) out.push({ path: `${p}.wealth`, message: 'riqueza negativa' });
+    for (const [k, v] of Object.entries(c.ideology)) inRange(out, `${p}.ideology.${k}`, v, -1, 1);
+    const ids = new Set<string>();
+    for (const t of c.traits) {
+      if (!registry.traits.has(t.id)) out.push({ path: p, message: `traço desconhecido: ${t.id}` });
+      if (ids.has(t.id)) out.push({ path: p, message: `traço repetido: ${t.id}` });
+      ids.add(t.id);
+    }
+    for (const t of c.traits) {
+      const opp = registry.traits.get(t.id)?.opposite;
+      if (opp && ids.has(opp)) out.push({ path: p, message: `traços opostos juntos: ${t.id}/${opp}` });
+    }
+    if (c.relations[c.id]) out.push({ path: p, message: 'relação consigo mesmo' });
+    if (Object.keys(c.relations).length > registry.balance.characters.relations.maxPerCharacter) out.push({ path: p, message: 'relações acima do limite' });
+    if (c.alive && c.spouseId) {
+      const s = world.characters[c.spouseId];
+      if (s?.alive && s.spouseId !== c.id) out.push({ path: p, message: 'casamento não é recíproco' });
+    }
+    if (c.alive && c.role === 'head_of_state') hos.add(c.countryId);
+  }
+  for (const def of registry.countries) if (!hos.has(def.id)) out.push({ path: `countries.${def.id}`, message: 'sem chefe de Estado vivo' });
+
+  // --- Favores -----------------------------------------------------------
+  for (const [id, f] of Object.entries(world.favors)) {
+    if (f.creditorId === f.debtorId) out.push({ path: `favors.${id}`, message: 'credor = devedor' });
+    if (f.status === 'open') {
+      for (const who of [f.creditorId, f.debtorId]) {
+        if (!world.characters[who]?.alive) out.push({ path: `favors.${id}`, message: `favor aberto com personagem morto/ausente: ${who}` });
+      }
+    } else if (f.resolvedTurn === null) out.push({ path: `favors.${id}`, message: 'favor resolvido sem turno de resolução' });
+  }
+
   for (const e of world.events) if (e.turn >= world.turn) out.push({ path: `events.${e.seq}`, message: 'evento no futuro' });
   return out;
 }

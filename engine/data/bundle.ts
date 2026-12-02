@@ -14,7 +14,14 @@ export interface RawDataBundle {
   regimes: Sourced[];
   deepCountries: Sourced[];
   organizations: Sourced[];
-  balance: { provisionalMacro: Sourced };
+  characterTraits: Sourced;
+  ambitions: Sourced;
+  roles: Sourced;
+  cultureMap: Sourced;
+  nameCultures: Sourced[];
+  /** Pacotes de elenco opcionais (data/cast/<pacote>/*.json). */
+  cast: Sourced[];
+  balance: { provisionalMacro: Sourced; characters: Sourced; favors: Sourced };
 }
 
 export interface DataIssue { source: string; path: string; message: string }

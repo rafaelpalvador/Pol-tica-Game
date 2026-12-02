@@ -1,0 +1,36 @@
+{
+  "ambitions": [
+    {
+      "id": "head_of_government",
+      "name": "Chefiar o governo"
+    },
+    {
+      "id": "control_party",
+      "name": "Controlar o partido"
+    },
+    {
+      "id": "international_office",
+      "name": "Cargo internacional"
+    },
+    {
+      "id": "get_rich",
+      "name": "Enriquecer"
+    },
+    {
+      "id": "advance_cause",
+      "name": "Aprovar uma causa"
+    },
+    {
+      "id": "dynasty",
+      "name": "Fundar uma dinastia"
+    },
+    {
+      "id": "reform_state",
+      "name": "Reformar o Estado"
+    },
+    {
+      "id": "survive",
+      "name": "Sobreviver na política"
+    }
+  ]
+}

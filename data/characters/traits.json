@@ -1,0 +1,235 @@
+{
+  "traits": [
+    {
+      "id": "ambitious",
+      "name": "Ambicioso",
+      "opposite": "content",
+      "hiddenChance": 0.2,
+      "description": "Quer subir sempre; aceita riscos por poder.",
+      "voteWeights": {
+        "media": 1.3,
+        "base": 1.2
+      },
+      "actionWeights": {
+        "network": 1.4,
+        "do_favor": 1.2,
+        "call_favor": 1.3,
+        "retire": 0.4,
+        "rest": 0.8
+      }
+    },
+    {
+      "id": "content",
+      "name": "Acomodado",
+      "opposite": "ambitious",
+      "hiddenChance": 0.3,
+      "description": "Satisfeito com o que tem; pouco disposto a arriscar.",
+      "voteWeights": {},
+      "actionWeights": {
+        "network": 0.7,
+        "call_favor": 0.7,
+        "retire": 1.5,
+        "rest": 1.3
+      }
+    },
+    {
+      "id": "ideologue",
+      "name": "Ideológico",
+      "opposite": "pragmatic",
+      "hiddenChance": 0.1,
+      "description": "Vota e age por convicção; difícil de comprar.",
+      "voteWeights": {
+        "ideo": 1.6,
+        "gov": 0.5,
+        "favor": 0.7
+      },
+      "actionWeights": {
+        "do_favor": 0.8
+      }
+    },
+    {
+      "id": "pragmatic",
+      "name": "Pragmático",
+      "opposite": "ideologue",
+      "hiddenChance": 0.2,
+      "description": "Negocia tudo; troca apoio por cargos e verbas.",
+      "voteWeights": {
+        "gov": 1.5,
+        "favor": 1.3,
+        "ideo": 0.7
+      },
+      "actionWeights": {
+        "network": 1.2,
+        "do_favor": 1.3,
+        "call_favor": 1.2
+      }
+    },
+    {
+      "id": "corruptible",
+      "name": "Corruptível",
+      "opposite": "honest",
+      "hiddenChance": 0.9,
+      "description": "Aceita vantagens indevidas quando acha que não será pego.",
+      "voteWeights": {
+        "group": 1.4,
+        "gov": 1.3,
+        "risk": 1.2
+      },
+      "actionWeights": {
+        "call_favor": 1.2
+      }
+    },
+    {
+      "id": "honest",
+      "name": "Íntegro",
+      "opposite": "corruptible",
+      "hiddenChance": 0.4,
+      "description": "Recusa esquemas; pode virar delator ou denunciante.",
+      "voteWeights": {
+        "risk": 0.8
+      },
+      "actionWeights": {}
+    },
+    {
+      "id": "loyal",
+      "name": "Leal",
+      "opposite": "treacherous",
+      "hiddenChance": 0.3,
+      "description": "Paga favores e segue o líder.",
+      "voteWeights": {
+        "party": 1.5
+      },
+      "actionWeights": {
+        "pay_favor": 1.6
+      }
+    },
+    {
+      "id": "treacherous",
+      "name": "Traiçoeiro",
+      "opposite": "loyal",
+      "hiddenChance": 0.85,
+      "description": "Troca de lado quando convém; calotes de favores.",
+      "voteWeights": {
+        "party": 0.6
+      },
+      "actionWeights": {
+        "pay_favor": 0.5
+      }
+    },
+    {
+      "id": "cautious",
+      "name": "Cauteloso",
+      "opposite": "impulsive",
+      "hiddenChance": 0.2,
+      "description": "Evita riscos e escândalos.",
+      "voteWeights": {
+        "risk": 1.4
+      },
+      "noiseMultiplier": 0.6,
+      "actionWeights": {
+        "rest": 1.1
+      }
+    },
+    {
+      "id": "impulsive",
+      "name": "Impulsivo",
+      "opposite": "cautious",
+      "hiddenChance": 0.3,
+      "description": "Decide no calor do momento; comete gafes.",
+      "voteWeights": {},
+      "noiseMultiplier": 1.8,
+      "actionWeights": {
+        "network": 1.1
+      }
+    },
+    {
+      "id": "paranoid",
+      "name": "Paranoico",
+      "opposite": null,
+      "hiddenChance": 0.6,
+      "description": "Desconfia de todos; vê conspiração em tudo.",
+      "voteWeights": {},
+      "actionWeights": {
+        "network": 0.7,
+        "do_favor": 0.7
+      }
+    },
+    {
+      "id": "charismatic",
+      "name": "Carismático",
+      "opposite": null,
+      "hiddenChance": 0.0,
+      "description": "Atrai pessoas e câmeras.",
+      "voteWeights": {},
+      "attributeBonus": {
+        "charisma": 15,
+        "oratory": 5
+      },
+      "actionWeights": {
+        "network": 1.3
+      }
+    },
+    {
+      "id": "vengeful",
+      "name": "Vingativo",
+      "opposite": "forgiving",
+      "hiddenChance": 0.5,
+      "description": "Não esquece ofensas.",
+      "voteWeights": {},
+      "grudgeMultiplier": 2.0,
+      "actionWeights": {}
+    },
+    {
+      "id": "forgiving",
+      "name": "Conciliador",
+      "opposite": "vengeful",
+      "hiddenChance": 0.3,
+      "description": "Esquece rápido; reconstrói pontes.",
+      "voteWeights": {},
+      "grudgeMultiplier": 0.5,
+      "actionWeights": {
+        "network": 1.1
+      }
+    },
+    {
+      "id": "vain",
+      "name": "Vaidoso",
+      "opposite": null,
+      "hiddenChance": 0.3,
+      "description": "Precisa de holofote; ofusca chefes e aliados.",
+      "voteWeights": {
+        "media": 1.3
+      },
+      "actionWeights": {
+        "retire": 0.6
+      }
+    },
+    {
+      "id": "workaholic",
+      "name": "Workaholic",
+      "opposite": null,
+      "hiddenChance": 0.2,
+      "description": "Trabalha sem parar; rende mais e se esgota mais.",
+      "voteWeights": {},
+      "stressMultiplier": 1.4,
+      "actionWeights": {
+        "rest": 0.5,
+        "work": 1.4
+      }
+    },
+    {
+      "id": "religious",
+      "name": "Religioso",
+      "opposite": null,
+      "hiddenChance": 0.1,
+      "description": "A fé orienta posições sociais e alianças.",
+      "voteWeights": {
+        "ideo": 1.1
+      },
+      "ideologyShift": {
+        "social": 0.25
+      },
+      "actionWeights": {}
+    }
+  ]
+}

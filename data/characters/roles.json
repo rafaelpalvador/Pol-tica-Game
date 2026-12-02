@@ -1,0 +1,462 @@
+{
+  "roles": [
+    {
+      "id": "head_of_state",
+      "name": "Chefe de Estado",
+      "kind": "political",
+      "tier": 2,
+      "ageRange": [
+        45,
+        78
+      ],
+      "income": 12,
+      "stress": 30,
+      "notoriety": 90,
+      "attributeBonus": {
+        "oratory": 10,
+        "articulation": 10,
+        "charisma": 5
+      },
+      "recruitFrom": [
+        "head_of_government",
+        "minister",
+        "party_leader"
+      ],
+      "rank": 10
+    },
+    {
+      "id": "head_of_government",
+      "name": "Chefe de governo",
+      "kind": "political",
+      "tier": 2,
+      "ageRange": [
+        42,
+        75
+      ],
+      "income": 12,
+      "stress": 35,
+      "notoriety": 85,
+      "attributeBonus": {
+        "oratory": 10,
+        "articulation": 12,
+        "management": 5
+      },
+      "recruitFrom": [
+        "minister",
+        "party_leader",
+        "legislator",
+        "governor"
+      ],
+      "rank": 9
+    },
+    {
+      "id": "minister",
+      "name": "Ministro(a)",
+      "kind": "political",
+      "tier": 2,
+      "ageRange": [
+        38,
+        72
+      ],
+      "income": 8,
+      "stress": 25,
+      "notoriety": 55,
+      "attributeBonus": {
+        "management": 10,
+        "articulation": 5
+      },
+      "recruitFrom": [
+        "legislator",
+        "party_leader",
+        "governor",
+        "businessperson",
+        "academic",
+        "civil_servant"
+      ],
+      "rank": 7
+    },
+    {
+      "id": "legislator",
+      "name": "Parlamentar",
+      "kind": "political",
+      "tier": 2,
+      "ageRange": [
+        28,
+        75
+      ],
+      "income": 7,
+      "stress": 15,
+      "notoriety": 30,
+      "attributeBonus": {
+        "oratory": 8,
+        "articulation": 8
+      },
+      "recruitFrom": [
+        "local_politician",
+        "union_leader",
+        "lawyer",
+        "businessperson",
+        "activist",
+        "clergy",
+        "journalist"
+      ],
+      "rank": 5
+    },
+    {
+      "id": "party_leader",
+      "name": "Dirigente partidário",
+      "kind": "political",
+      "tier": 2,
+      "ageRange": [
+        38,
+        78
+      ],
+      "income": 7,
+      "stress": 20,
+      "notoriety": 55,
+      "attributeBonus": {
+        "articulation": 12,
+        "coldness": 5
+      },
+      "recruitFrom": [
+        "legislator",
+        "minister",
+        "local_politician"
+      ],
+      "rank": 7
+    },
+    {
+      "id": "governor",
+      "name": "Governador(a)",
+      "kind": "political",
+      "tier": 1,
+      "ageRange": [
+        38,
+        72
+      ],
+      "income": 8,
+      "stress": 25,
+      "notoriety": 50,
+      "attributeBonus": {
+        "management": 8,
+        "articulation": 6
+      },
+      "recruitFrom": [
+        "legislator",
+        "local_politician",
+        "businessperson"
+      ],
+      "rank": 6
+    },
+    {
+      "id": "local_politician",
+      "name": "Político(a) local",
+      "kind": "political",
+      "tier": 1,
+      "ageRange": [
+        25,
+        70
+      ],
+      "income": 4,
+      "stress": 12,
+      "notoriety": 12,
+      "attributeBonus": {
+        "articulation": 5
+      },
+      "recruitFrom": [
+        "lawyer",
+        "union_leader",
+        "activist",
+        "businessperson",
+        "civil_servant",
+        "clergy",
+        "student"
+      ],
+      "rank": 3
+    },
+    {
+      "id": "judge",
+      "name": "Juiz(a) de corte superior",
+      "kind": "institutional",
+      "tier": 2,
+      "ageRange": [
+        45,
+        75
+      ],
+      "income": 9,
+      "stress": 12,
+      "notoriety": 40,
+      "attributeBonus": {
+        "intellect": 12,
+        "management": 5
+      },
+      "recruitFrom": [
+        "lawyer",
+        "academic",
+        "civil_servant"
+      ],
+      "rank": 6
+    },
+    {
+      "id": "central_banker",
+      "name": "Presidente do banco central",
+      "kind": "institutional",
+      "tier": 2,
+      "ageRange": [
+        45,
+        72
+      ],
+      "income": 9,
+      "stress": 20,
+      "notoriety": 45,
+      "attributeBonus": {
+        "intellect": 12,
+        "management": 10
+      },
+      "recruitFrom": [
+        "academic",
+        "businessperson",
+        "civil_servant"
+      ],
+      "rank": 6
+    },
+    {
+      "id": "diplomat",
+      "name": "Diplomata",
+      "kind": "institutional",
+      "tier": 1,
+      "ageRange": [
+        30,
+        70
+      ],
+      "income": 6,
+      "stress": 10,
+      "notoriety": 10,
+      "attributeBonus": {
+        "articulation": 8,
+        "emotionalIntelligence": 6
+      },
+      "recruitFrom": [
+        "civil_servant",
+        "academic",
+        "lawyer"
+      ],
+      "rank": 4
+    },
+    {
+      "id": "lawyer",
+      "name": "Advogado(a)",
+      "kind": "civil",
+      "tier": 0,
+      "ageRange": [
+        25,
+        70
+      ],
+      "income": 6,
+      "stress": 12,
+      "notoriety": 5,
+      "nursery": true,
+      "attributeBonus": {
+        "oratory": 6,
+        "intellect": 5
+      },
+      "rank": 1
+    },
+    {
+      "id": "journalist",
+      "name": "Jornalista",
+      "kind": "civil",
+      "tier": 0,
+      "ageRange": [
+        23,
+        70
+      ],
+      "income": 4,
+      "stress": 14,
+      "notoriety": 15,
+      "nursery": true,
+      "attributeBonus": {
+        "oratory": 6,
+        "emotionalIntelligence": 4
+      },
+      "rank": 1
+    },
+    {
+      "id": "businessperson",
+      "name": "Empresário(a)",
+      "kind": "civil",
+      "tier": 0,
+      "ageRange": [
+        25,
+        75
+      ],
+      "income": 15,
+      "stress": 15,
+      "notoriety": 10,
+      "nursery": true,
+      "attributeBonus": {
+        "management": 8,
+        "coldness": 4
+      },
+      "rank": 1
+    },
+    {
+      "id": "union_leader",
+      "name": "Sindicalista",
+      "kind": "civil",
+      "tier": 0,
+      "ageRange": [
+        25,
+        70
+      ],
+      "income": 3,
+      "stress": 14,
+      "notoriety": 10,
+      "nursery": true,
+      "attributeBonus": {
+        "oratory": 8,
+        "articulation": 6
+      },
+      "rank": 1
+    },
+    {
+      "id": "military_officer",
+      "name": "Oficial militar",
+      "kind": "civil",
+      "tier": 0,
+      "ageRange": [
+        25,
+        68
+      ],
+      "income": 5,
+      "stress": 12,
+      "notoriety": 6,
+      "nursery": true,
+      "attributeBonus": {
+        "management": 6,
+        "coldness": 6
+      },
+      "rank": 1
+    },
+    {
+      "id": "academic",
+      "name": "Acadêmico(a)",
+      "kind": "civil",
+      "tier": 0,
+      "ageRange": [
+        28,
+        75
+      ],
+      "income": 4,
+      "stress": 8,
+      "notoriety": 5,
+      "nursery": true,
+      "attributeBonus": {
+        "intellect": 12
+      },
+      "rank": 1
+    },
+    {
+      "id": "activist",
+      "name": "Ativista / influenciador(a)",
+      "kind": "civil",
+      "tier": 0,
+      "ageRange": [
+        18,
+        65
+      ],
+      "income": 2,
+      "stress": 14,
+      "notoriety": 12,
+      "nursery": true,
+      "attributeBonus": {
+        "oratory": 6,
+        "charisma": 6
+      },
+      "rank": 1
+    },
+    {
+      "id": "civil_servant",
+      "name": "Servidor(a) público(a)",
+      "kind": "civil",
+      "tier": 0,
+      "ageRange": [
+        25,
+        68
+      ],
+      "income": 4,
+      "stress": 8,
+      "notoriety": 2,
+      "nursery": true,
+      "attributeBonus": {
+        "management": 8
+      },
+      "rank": 1
+    },
+    {
+      "id": "clergy",
+      "name": "Liderança religiosa",
+      "kind": "civil",
+      "tier": 0,
+      "ageRange": [
+        25,
+        80
+      ],
+      "income": 3,
+      "stress": 8,
+      "notoriety": 10,
+      "nursery": true,
+      "attributeBonus": {
+        "oratory": 8,
+        "charisma": 4
+      },
+      "rank": 1
+    },
+    {
+      "id": "student",
+      "name": "Estudante",
+      "kind": "civil",
+      "tier": 0,
+      "ageRange": [
+        18,
+        24
+      ],
+      "income": 0.5,
+      "stress": 8,
+      "notoriety": 1,
+      "nursery": true,
+      "attributeBonus": {},
+      "rank": 1
+    },
+    {
+      "id": "private",
+      "name": "Vida privada",
+      "kind": "private",
+      "tier": 0,
+      "ageRange": [
+        0,
+        100
+      ],
+      "income": 2,
+      "stress": 5,
+      "notoriety": 0,
+      "attributeBonus": {},
+      "rank": 0
+    },
+    {
+      "id": "retired",
+      "name": "Aposentado(a)",
+      "kind": "private",
+      "tier": 0,
+      "ageRange": [
+        55,
+        110
+      ],
+      "income": 2,
+      "stress": 3,
+      "notoriety": 3,
+      "attributeBonus": {},
+      "rank": 0
+    }
+  ]
+}
