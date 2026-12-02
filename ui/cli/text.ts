@@ -1,0 +1,200 @@
+/**
+ * Interface de texto (CLI) do MANDATO: renderização e interpretação de linhas.
+ * Puro: recebe visões do motor e devolve texto/comandos. O laço de leitura
+ * fica em tools/play.ts.
+ */
+import {
+  characterView, countryView, playerDesk, recentEvents, type Registry, type WorldState, type CommandInput, type TimeMode,
+} from '../../engine/index.ts';
+
+type Desk = NonNullable<ReturnType<typeof playerDesk>>;
+type CountryV = NonNullable<ReturnType<typeof countryView>>;
+type CharacterV = NonNullable<ReturnType<typeof characterView>>;
+
+const ATTR_PT: Record<string, string> = {
+  oratory: 'Oratória', articulation: 'Articulação', management: 'Gestão', emotionalIntelligence: 'Int. emocional',
+  coldness: 'Frieza', intellect: 'Intelecto', charisma: 'Carisma',
+};
+const MODE_PT: Record<TimeMode, string> = { scene: 'Cena', week: 'Semana', month: 'Mês', leap: 'Salto' };
+const CARD_PT: Record<string, string> = {
+  invitation: 'Convite', family_demand: 'Família', press_question: 'Imprensa', favor_request: 'Pedido de favor', graduation: 'Formatura',
+};
+const OPTION_PT: Record<string, string> = {
+  accept: 'aceitar (1 bloco)', decline: 'recusar', attend: 'atender (1 bloco)', ignore: 'ignorar', answer: 'responder (1 bloco)',
+  no_comment: 'sem comentários', grant: 'atender (1 bloco)', refuse: 'negar',
+};
+
+const bar = (v: number, w = 10) => '█'.repeat(Math.round((v / 100) * w)).padEnd(w, '·');
+const signed = (x: number) => (x >= 0 ? `+${x.toFixed(2)}` : x.toFixed(2));
+
+export function renderDesk(d: Desk, registry: Registry): string {
+  const me = d.me;
+  const L: string[] = [];
+  L.push(`══ ${d.date} · modo ${MODE_PT[d.mode]} ══════════════════════════════════════`);
+  L.push(`${me.name}, ${me.age} anos — ${me.seat ? me.seat.title : me.roleName} (${d.location.countryName}${d.location.place === 'capital' ? ', na capital' : ''})`);
+  L.push(`Saúde ${bar(me.health)} ${me.health}  Estresse ${bar(me.stress)} ${me.stress}  Popularidade ${me.popularity}  Rejeição ${me.rejection}  Notoriedade ${me.notoriety}  Patrimônio US$${me.wealthK} mil`);
+  L.push(`Atributos: ${Object.entries(me.attributes).map(([k, v]) => `${ATTR_PT[k] ?? k} ${v}`).join(' · ')}`);
+  L.push(`Traços: ${me.traits.map((t) => t.name + (t.hidden ? '*' : '')).join(', ') || '—'}   Ideologia: econ ${signed(me.ideology.economic)} soc ${signed(me.ideology.social)} nac ${signed(me.ideology.national)}`);
+  const a = d.agenda;
+  L.push('');
+  L.push(`AGENDA: ${a.blocksLeft}/${a.blocksTotal} blocos livres até ${a.cycleEnds}` +
+    (a.delegation.chiefOfStaff ? ` · chefe de gabinete: ${a.delegation.chiefOfStaff.name} (${a.delegation.used}/${a.delegation.capacity} delegações)` : ''));
+  for (const act of d.actions) {
+    const mark = act.available ? '•' : '×';
+    L.push(`  ${mark} ${act.id.padEnd(20)} ${act.blocks}b ${act.name}${act.delegable ? ' [delegável]' : ''}${act.available ? '' : ` — ${act.reason}`}`);
+  }
+  if (a.log.length) {
+    L.push('Últimas ações:');
+    for (const l of a.log.slice(-5)) L.push(`  - ${l.actionId}${l.delegated ? ' (delegada)' : ''}: ${l.summary}`);
+  }
+  L.push('');
+  L.push(`CARTÕES (${d.cards.length}):`);
+  for (const c of d.cards) {
+    const desc = c.kind === 'graduation' ? 'escolha sua profissão' : Object.values(c.data).join(' · ');
+    L.push(`  [${c.id}] ${CARD_PT[c.kind] ?? c.kind}${c.from ? ` de ${c.from.name} (${c.from.roleName})` : ''}: ${desc} — vence ${c.expires}`);
+    L.push(`        opções: ${c.options.map((o) => `${o}${OPTION_PT[o] ? ` = ${OPTION_PT[o]}` : registry.roles.get(o) ? ` = ${registry.roles.get(o)!.name}` : ''}`).join(' | ')}`);
+  }
+  if (d.candidacies.length || d.bids.length) {
+    L.push('');
+    for (const c of d.candidacies) L.push(`  Candidatura: ${registry.offices.get(c.officeId)?.name ?? c.officeId}`);
+    for (const b of d.bids) L.push(`  Pleito: ${registry.offices.get(b.officeId)?.name ?? b.officeId} (força ${b.strength.toFixed(1)}, até ${b.until})`);
+  }
+  if (d.appointable.length) {
+    L.push('');
+    L.push('CARGOS QUE VOCÊ PROVÊ:');
+    for (const s of d.appointable) L.push(`  ${s.seatId.padEnd(24)} ${s.title}: ${s.holder ? `${s.holder.name} (${s.holder.id})` : 'VAGO'}`);
+  }
+  L.push('');
+  L.push('CARREIRA:');
+  L.push('  ' + d.careerOptions.filter((o) => o.eligible).map((o) => `${o.officeId} (${o.popular ? 'eleição' : 'indicação'})`).join(' · '));
+  return L.join('\n');
+}
+
+export function renderCountry(v: CountryV): string {
+  const L: string[] = [];
+  const e = v.economy;
+  const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
+  L.push(`══ ${v.name} (${v.id}) · LOD ${v.lod} · ${v.regime}`);
+  L.push(`PIB US$${Math.round(e.gdpRealUsdBn)} bi · cresc. ${pct(e.growth)} · inflação ${pct(e.inflation)} · juros ${pct(e.policyRate)} · desemprego ${pct(e.unemployment)} · dívida ${pct(e.debtToGdp)} · pop ${v.populationM.toFixed(1)} mi`);
+  L.push(`Próximos pleitos: ${v.elections.map((x) => `${x.id} ${x.next}`).join(' · ') || '—'}`);
+  L.push('Cargos:');
+  for (const s of v.seats) {
+    if (s.officeId === 'legislator' && s.seatId.endsWith('.legislator.' + String(Number(s.seatId.split('.').pop())))) {
+      if (Number(s.seatId.split('.').pop()) >= 3) continue; // poupa a tela: só os 3 primeiros
+    }
+    const who = s.holder ? `${s.holder.name} (${s.holder.age})` : s.acting ? `${s.acting.name} — interino(a) até ${s.interimUntil ?? 'a posse'}` : 'VAGO';
+    const extra = [s.consecutiveTerms > 1 ? `${s.consecutiveTerms}º mandato` : '', s.termEnds ? `até ${s.termEnds}` : '', s.elect ? `eleito(a): ${s.elect.name}, posse ${s.inauguration}` : ''].filter(Boolean).join(', ');
+    L.push(`  ${s.title.padEnd(40)} ${who}${extra ? ` [${extra}]` : ''}  ‹${s.seatId}›`);
+  }
+  return L.join('\n');
+}
+
+export function renderCharacter(v: CharacterV): string {
+  const L: string[] = [];
+  L.push(`══ ${v.name} (${v.id}) · ${v.age} anos · ${v.seat ? v.seat.title : v.roleName} · ${v.countryId}${v.alive ? '' : ` · morto(a) em ${v.death?.date} (${v.death?.cause})`}`);
+  L.push(`Atributos: ${Object.entries(v.attributes).map(([k, x]) => `${ATTR_PT[k] ?? k} ${x}`).join(' · ')}`);
+  L.push(`Traços: ${v.traits.map((t) => t.name).join(', ') || '—'}${v.hiddenTraitsUnknown ? ` (+${v.hiddenTraitsUnknown} desconhecido(s))` : ''}`);
+  L.push(`Saúde ${v.health} · Estresse ${v.stress} · Popularidade ${v.popularity} · Notoriedade ${v.notoriety} · Cred. internacional ${v.intlCredibility}`);
+  if (v.spouse || v.children.length || v.parents.length) L.push(`Família: ${[v.spouse ? `cônjuge ${v.spouse.name}` : '', ...v.children.map((c) => `filho(a) ${c!.name}`), ...v.parents.map((p) => `pai/mãe ${p!.name}`)].filter(Boolean).join(', ')}`);
+  if (v.relations.length) L.push(`Relações: ${v.relations.slice(0, 8).map((r) => `${r.person!.name} ${r.opinion > 0 ? '+' : ''}${Math.round(r.opinion)}`).join(' · ')}`);
+  if (v.favors.length) L.push(`Favores: ${v.favors.map((f) => `${f.id} ${f.owedToMe ? 'a receber de' : 'deve a'} ${f.other?.name} (${f.weight})`).join(' · ')}`);
+  L.push(`Carreira: ${v.career.map((c) => `${c.role} ${c.from}${c.to ? `–${c.to}` : '–'}`).join(' → ')}`);
+  return L.join('\n');
+}
+
+export function renderEvents(world: WorldState, registry: Registry, countryId?: string, limit = 25): string {
+  const ev = recentEvents(world, registry, { minSalience: 0.3, limit, ...(countryId ? { countryId } : {}) });
+  return ev.map((e) => `  ${e.date}  ${e.countryId ?? '   '}  ${e.type}  ${JSON.stringify(e.data).slice(0, 110)}`).join('\n');
+}
+
+export const HELP = `Comandos:
+  mesa                         mostra sua situação, agenda e cartões
+  fazer <ação> [alvo...] [--delegar]
+      ex.: fazer study oratory · fazer meet c123 · fazer declare_candidacy legislator
+           fazer seek_office minister · fazer appoint BRA.minister.2 c55 · fazer dismiss BRA.minister.2
+           fazer state_trip USA · fazer call_favor f12 · fazer change_track journalist
+           fazer hire_chief_of_staff c77 · fazer press_response --delegar
+  responder <cartão> <opção>   ex.: responder k3 accept
+  ordem <tipo> <opção> [papéis]  ordem permanente, ex.: ordem invitation accept local_politician
+  ordens · revogar <id>
+  modo <cena|semana|mes|salto>  · pausas <cat,...>
+  avancar (ou Enter)           anda até o próximo ponto de decisão
+  pais <ISO3> · pessoa <id> · eventos [ISO3]
+  salvar · sair`;
+
+export type Parsed =
+  | { kind: 'commands'; commands: CommandInput[] }
+  | { kind: 'advance' }
+  | { kind: 'text'; text: string }
+  | { kind: 'mode'; mode: TimeMode }
+  | { kind: 'save' }
+  | { kind: 'quit' }
+  | { kind: 'error'; message: string };
+
+const MODES: Record<string, TimeMode> = { cena: 'scene', semana: 'week', mes: 'month', 'mês': 'month', salto: 'leap', scene: 'scene', week: 'week', month: 'month', leap: 'leap' };
+
+export function parseLine(line: string, world: WorldState, registry: Registry): Parsed {
+  const parts = line.trim().split(/\s+/).filter(Boolean);
+  const cmd = (parts[0] ?? '').toLowerCase();
+  const args = parts.slice(1);
+  switch (cmd) {
+    case '': case 'avancar': case 'avançar': case 'a': return { kind: 'advance' };
+    case 'sair': case 'quit': return { kind: 'quit' };
+    case 'salvar': return { kind: 'save' };
+    case 'ajuda': case 'help': case '?': return { kind: 'text', text: HELP };
+    case 'mesa': {
+      const d = playerDesk(world, registry);
+      return d ? { kind: 'text', text: renderDesk(d, registry) } : { kind: 'error', message: 'sem personagem' };
+    }
+    case 'pais': case 'país': {
+      const v = countryView(world, registry, (args[0] ?? '').toUpperCase());
+      return v ? { kind: 'text', text: renderCountry(v) } : { kind: 'error', message: 'país desconhecido' };
+    }
+    case 'pessoa': {
+      const v = characterView(world, registry, args[0] ?? '');
+      return v ? { kind: 'text', text: renderCharacter(v) } : { kind: 'error', message: 'pessoa desconhecida' };
+    }
+    case 'eventos': return { kind: 'text', text: renderEvents(world, registry, args[0]?.toUpperCase()) || '(nada relevante)' };
+    case 'modo': {
+      const m = MODES[(args[0] ?? '').toLowerCase()];
+      return m ? { kind: 'mode', mode: m } : { kind: 'error', message: 'modos: cena, semana, mes, salto' };
+    }
+    case 'pausas': return { kind: 'commands', commands: [{ type: 'time.setAutoPause', categories: (args[0] ?? '').split(',').filter(Boolean) }] };
+    case 'responder': {
+      if (args.length < 2) return { kind: 'error', message: 'uso: responder <cartão> <opção>' };
+      return { kind: 'commands', commands: [{ type: 'card.resolve', cardId: args[0]!, option: args[1]! }] };
+    }
+    case 'ordem': {
+      if (args.length < 2) return { kind: 'error', message: 'uso: ordem <tipo> <opção> [papéis...]' };
+      return { kind: 'commands', commands: [{ type: 'order.add', cardKind: args[0] as never, option: args[1]!, fromRoles: args.slice(2), sameCountryOnly: false }] };
+    }
+    case 'ordens': {
+      const os = world.player?.standingOrders ?? [];
+      return { kind: 'text', text: os.map((o) => `  ${o.id}: ${o.cardKind} → ${o.option}${o.fromRoles.length ? ` (de ${o.fromRoles.join(', ')})` : ''}`).join('\n') || '(nenhuma)' };
+    }
+    case 'revogar': return { kind: 'commands', commands: [{ type: 'order.remove', orderId: args[0] ?? '' }] };
+    case 'fazer': {
+      const delegate = args.includes('--delegar');
+      const rest = args.filter((a) => a !== '--delegar');
+      const actionId = rest[0];
+      const def = actionId ? registry.agendaActions.get(actionId) : undefined;
+      if (!def) return { kind: 'error', message: `ação desconhecida. Ações: ${[...registry.agendaActions.keys()].join(', ')}` };
+      const a = rest.slice(1);
+      const input: Record<string, unknown> = { type: 'agenda.do', actionId: def.id, delegate };
+      switch (def.target) {
+        case 'attribute': input.attribute = a[0]; break;
+        case 'character': input.targetId = a[0]; break;
+        case 'country': input.countryId = a[0]?.toUpperCase(); break;
+        case 'favor': input.favorId = a[0]; break;
+        case 'role': input.role = a[0]; break;
+        case 'office':
+          if (def.id === 'appoint') { input.seatId = a[0]; input.targetId = a[1]; } else if (def.id === 'dismiss') input.seatId = a[0]; else input.officeId = a[0];
+          break;
+        default: break;
+      }
+      for (const k of Object.keys(input)) if (input[k] === undefined) delete input[k];
+      return { kind: 'commands', commands: [input as CommandInput] };
+    }
+    default: return { kind: 'error', message: `comando desconhecido: ${cmd} (digite ajuda)` };
+  }
+}

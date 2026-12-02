@@ -2,10 +2,11 @@ import type { Checks, LOD } from '../schema/common.ts';
 import type { Attributes, FavorWeight, Ideology } from '../schema/characters.ts';
 import type { ElectionCycleId } from '../schema/country.ts';
 import type { ElectoralSystem } from '../schema/common.ts';
+import type { AgendaActionId, CardKind, TimeMode } from '../schema/player.ts';
 import type { Command } from '../sim/commands.ts';
 import type { ScheduledEffect } from '../sim/effects.ts';
 
-export const STATE_SCHEMA_VERSION = 2;
+export const STATE_SCHEMA_VERSION = 3;
 
 export interface EconomyState {
   /** PIB real em US$ bilhões constantes de 2025. */
@@ -94,8 +95,10 @@ export interface Character {
   traits: CharacterTrait[];
   ideology: Ideology;
   ambitions: string[];
-  /** Papel atual (data/characters/roles.json). Cargos formais entram no M3. */
+  /** Papel atual (data/characters/roles.json). Papéis políticos/institucionais só com assento (`seatId`). */
   role: string;
+  /** Assento de cargo formal ocupado (world.offices). */
+  seatId: string | null;
   tier: number;
   career: CareerEntry[];
   /** Riqueza lícita em milhares de US$. */
@@ -112,6 +115,8 @@ export interface Character {
   rejection: number;
   /** 0–100 */
   notoriety: number;
+  /** 0–100: credibilidade internacional. */
+  intlCredibility: number;
   /** Quantas vezes recusou pagar um favor cobrado (fama de caloteiro). */
   reneged: number;
   spouseId: string | null;
@@ -152,6 +157,91 @@ export interface Favor {
   transfers: number;
 }
 
+/* --------------------------------------------------------------------- */
+/* Cargos (SPEC §10)                                                      */
+/* --------------------------------------------------------------------- */
+
+export interface OfficeSeat {
+  /** `${país}.${cargo}.${n}` */
+  id: string;
+  countryId: string;
+  officeId: string;
+  seat: number;
+  holderId: string | null;
+  /** Último titular (para herança e histórico). */
+  lastHolderId: string | null;
+  sinceTurn: number | null;
+  vacantSinceTurn: number | null;
+  /** Fim do mandato (null = sem prazo fixo). */
+  termEndTurn: number | null;
+  /** Mandatos consecutivos do titular atual. */
+  consecutiveTerms: number;
+  /** Interino/regente enquanto o assento não tem titular empossado. */
+  actingId: string | null;
+  /** Quando a interinidade termina (escolha do titular). */
+  interimUntilTurn: number | null;
+  /** Escolhido aguardando posse. */
+  electId: string | null;
+  inaugurationTurn: number | null;
+  /** 0–100: desempenho no cargo (reconduções e reformas ministeriais). */
+  performance: number;
+}
+
+/* --------------------------------------------------------------------- */
+/* Jogador (SPEC §6–7)                                                    */
+/* --------------------------------------------------------------------- */
+
+export type Place = 'base' | 'capital';
+
+export interface AgendaLogEntry { turn: number; actionId: AgendaActionId; blocks: number; delegated: boolean; outcome: string; summary: string }
+
+export interface CardState {
+  id: string;
+  kind: CardKind;
+  createdTurn: number;
+  expiresTurn: number;
+  fromId: string | null;
+  /** Opções válidas; a primeira é a resposta padrão de quem ignora. */
+  options: string[];
+  data: Record<string, string | number>;
+}
+
+export interface StandingOrder {
+  id: string;
+  cardKind: CardKind;
+  option: string;
+  /** Só vale para cartões vindos destes papéis (vazio = todos). */
+  fromRoles: string[];
+  /** Só vale para gente do seu país. */
+  sameCountryOnly: boolean;
+}
+
+export interface PlayerState {
+  characterId: string;
+  timeMode: TimeMode;
+  autoPause: string[];
+  location: { countryId: string; place: Place };
+  agenda: {
+    cycleStartTurn: number;
+    cycleWeeks: number;
+    blocksTotal: number;
+    blocksUsed: number;
+    delegatedUsed: number;
+    log: AgendaLogEntry[];
+  };
+  chiefOfStaffId: string | null;
+  standingOrders: StandingOrder[];
+  nextOrderSeq: number;
+  cards: CardState[];
+  nextCardSeq: number;
+  /** Candidaturas a cargos eletivos (resolvidas no próximo pleito). */
+  candidacies: Array<{ officeId: string; sinceTurn: number }>;
+  /** Pleitos por cargos de nomeação/seleção (valem até `untilTurn`). */
+  bids: Array<{ officeId: string; untilTurn: number; strength: number }>;
+  /** Traços ocultos de outros que o jogador já descobriu: personagem → traços. */
+  revealed: Record<string, string[]>;
+}
+
 export interface GameEvent {
   seq: number;
   turn: number;
@@ -186,6 +276,9 @@ export interface WorldState {
   graveyard: GraveyardEntry[];
   favors: Record<string, Favor>;
   nextFavorSeq: number;
-  /** Personagem do jogador (criado no M3). */
+  /** Personagem do jogador. */
   playerId: string | null;
+  /** Assentos de cargos formais do mundo inteiro, em ordem de criação. */
+  offices: Record<string, OfficeSeat>;
+  player: PlayerState | null;
 }

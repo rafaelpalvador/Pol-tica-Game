@@ -1,0 +1,112 @@
+{
+  "note": "Jogador: agenda por blocos (SPEC §7), delegação, cartões, criação de personagem e tempo flexível (SPEC §5.2).",
+  "agenda": {
+    "baseBlocks": 3,
+    "staffBonus": 1,
+    "fitBonus": 1,
+    "fitHealthMin": 70,
+    "fitStressMax": 40,
+    "stressPenalty": 1,
+    "stressPenaltyAt": 70,
+    "familyCrisisPenalty": 1,
+    "minBlocks": 3,
+    "maxBlocks": 5,
+    "travelOtherPlace": 1,
+    "travelOtherCountry": 1,
+    "travelOtherContinent": 2
+  },
+  "delegation": {
+    "minTier": 1,
+    "maxPerCycleFromStaff": true,
+    "outcomes": {
+      "success": 0.55,
+      "partial": 0.2,
+      "error": 0.12,
+      "leak": 0.07,
+      "rogueDeal": 0.06
+    },
+    "competenceWeight": 0.012,
+    "loyaltyWeight": 0.01
+  },
+  "creation": {
+    "minAge": 16,
+    "maxAge": 70,
+    "youthUntilAge": 23,
+    "attributeBase": 25,
+    "attributeMax": 75,
+    "pointsByClass": {
+      "poor": 70,
+      "working": 75,
+      "middle": 80,
+      "upper": 85
+    },
+    "wealthByClass": {
+      "poor": 2,
+      "working": 8,
+      "middle": 40,
+      "upper": 400
+    },
+    "maxChosenTraits": 2,
+    "influentialParentCost": 15
+  },
+  "cards": {
+    "weeklyChance": {
+      "invitation": 0.1,
+      "family_demand": 0.05,
+      "press_question": 0.07,
+      "favor_request": 0.05
+    },
+    "expiryWeeks": 3,
+    "maxOpen": 8,
+    "ignoredFamilyStress": 6,
+    "ignoredFamilyOpinion": -8,
+    "ignoredPressPopularity": -1.5,
+    "refusedRequestOpinion": -8,
+    "acceptedInvitationOpinion": 8,
+    "acceptedInvitationNotoriety": 1
+  },
+  "time": {
+    "cycleWeeks": {
+      "scene": 1,
+      "week": 1,
+      "month": 4,
+      "leap": 4
+    },
+    "leapMaxWeeks": 520,
+    "autoPause": {
+      "election": [
+        "election.due",
+        "office.elected",
+        "office.inaugurated"
+      ],
+      "invitation": [
+        "card.created"
+      ],
+      "death": [
+        "character.died"
+      ],
+      "office": [
+        "office.vacated",
+        "office.appointed",
+        "office.dismissed",
+        "office.interim"
+      ],
+      "scandal": [
+        "delegation.leak",
+        "delegation.rogue_deal",
+        "action.gaffe"
+      ],
+      "career": [
+        "player.graduated",
+        "player.office_lost"
+      ]
+    },
+    "defaultAutoPause": [
+      "election",
+      "death",
+      "office",
+      "scandal",
+      "career"
+    ]
+  }
+}

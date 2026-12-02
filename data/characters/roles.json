@@ -22,7 +22,8 @@
         "minister",
         "party_leader"
       ],
-      "rank": 10
+      "rank": 10,
+      "track": "electoral"
     },
     {
       "id": "head_of_government",
@@ -47,7 +48,33 @@
         "legislator",
         "governor"
       ],
-      "rank": 9
+      "rank": 9,
+      "track": "electoral"
+    },
+    {
+      "id": "vice_president",
+      "name": "Vice-chefe de Estado",
+      "kind": "political",
+      "tier": 2,
+      "ageRange": [
+        35,
+        78
+      ],
+      "income": 10,
+      "stress": 15,
+      "notoriety": 60,
+      "attributeBonus": {
+        "articulation": 8,
+        "oratory": 4
+      },
+      "recruitFrom": [
+        "minister",
+        "legislator",
+        "governor",
+        "party_leader"
+      ],
+      "rank": 8,
+      "track": "electoral"
     },
     {
       "id": "minister",
@@ -73,7 +100,8 @@
         "academic",
         "civil_servant"
       ],
-      "rank": 7
+      "rank": 7,
+      "track": "bureaucratic"
     },
     {
       "id": "legislator",
@@ -100,7 +128,8 @@
         "clergy",
         "journalist"
       ],
-      "rank": 5
+      "rank": 5,
+      "track": "electoral"
     },
     {
       "id": "party_leader",
@@ -123,7 +152,8 @@
         "minister",
         "local_politician"
       ],
-      "rank": 7
+      "rank": 7,
+      "track": "party"
     },
     {
       "id": "governor",
@@ -146,7 +176,8 @@
         "local_politician",
         "businessperson"
       ],
-      "rank": 6
+      "rank": 6,
+      "track": "electoral"
     },
     {
       "id": "local_politician",
@@ -172,7 +203,8 @@
         "clergy",
         "student"
       ],
-      "rank": 3
+      "rank": 3,
+      "track": "electoral"
     },
     {
       "id": "judge",
@@ -195,7 +227,8 @@
         "academic",
         "civil_servant"
       ],
-      "rank": 6
+      "rank": 6,
+      "track": "judicial"
     },
     {
       "id": "central_banker",
@@ -218,7 +251,8 @@
         "businessperson",
         "civil_servant"
       ],
-      "rank": 6
+      "rank": 6,
+      "track": "bureaucratic"
     },
     {
       "id": "diplomat",
@@ -241,7 +275,8 @@
         "academic",
         "lawyer"
       ],
-      "rank": 4
+      "rank": 4,
+      "track": "diplomatic"
     },
     {
       "id": "lawyer",
@@ -260,7 +295,8 @@
         "oratory": 6,
         "intellect": 5
       },
-      "rank": 1
+      "rank": 1,
+      "track": "judicial"
     },
     {
       "id": "journalist",
@@ -279,7 +315,8 @@
         "oratory": 6,
         "emotionalIntelligence": 4
       },
-      "rank": 1
+      "rank": 1,
+      "track": "civil"
     },
     {
       "id": "businessperson",
@@ -298,7 +335,8 @@
         "management": 8,
         "coldness": 4
       },
-      "rank": 1
+      "rank": 1,
+      "track": "business"
     },
     {
       "id": "union_leader",
@@ -317,7 +355,8 @@
         "oratory": 8,
         "articulation": 6
       },
-      "rank": 1
+      "rank": 1,
+      "track": "civil"
     },
     {
       "id": "military_officer",
@@ -336,7 +375,8 @@
         "management": 6,
         "coldness": 6
       },
-      "rank": 1
+      "rank": 1,
+      "track": "military"
     },
     {
       "id": "academic",
@@ -354,7 +394,8 @@
       "attributeBonus": {
         "intellect": 12
       },
-      "rank": 1
+      "rank": 1,
+      "track": "civil"
     },
     {
       "id": "activist",
@@ -373,7 +414,8 @@
         "oratory": 6,
         "charisma": 6
       },
-      "rank": 1
+      "rank": 1,
+      "track": "civil"
     },
     {
       "id": "civil_servant",
@@ -391,7 +433,8 @@
       "attributeBonus": {
         "management": 8
       },
-      "rank": 1
+      "rank": 1,
+      "track": "bureaucratic"
     },
     {
       "id": "clergy",
@@ -410,7 +453,8 @@
         "oratory": 8,
         "charisma": 4
       },
-      "rank": 1
+      "rank": 1,
+      "track": "civil"
     },
     {
       "id": "student",
@@ -426,7 +470,8 @@
       "notoriety": 1,
       "nursery": true,
       "attributeBonus": {},
-      "rank": 1
+      "rank": 1,
+      "track": "civil"
     },
     {
       "id": "private",
@@ -441,7 +486,8 @@
       "stress": 5,
       "notoriety": 0,
       "attributeBonus": {},
-      "rank": 0
+      "rank": 0,
+      "track": "civil"
     },
     {
       "id": "retired",
@@ -456,7 +502,27 @@
       "stress": 3,
       "notoriety": 3,
       "attributeBonus": {},
-      "rank": 0
+      "rank": 0,
+      "track": "civil"
+    },
+    {
+      "id": "chief_of_staff",
+      "name": "Chefe de gabinete",
+      "kind": "civil",
+      "tier": 1,
+      "ageRange": [
+        25,
+        75
+      ],
+      "income": 4,
+      "stress": 25,
+      "notoriety": 15,
+      "attributeBonus": {
+        "management": 6,
+        "articulation": 4
+      },
+      "rank": 2,
+      "track": "bureaucratic"
     }
   ]
 }

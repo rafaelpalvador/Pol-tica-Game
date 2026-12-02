@@ -39,3 +39,23 @@ export type Checks = z.infer<typeof Checks>;
 
 export const LOD = z.enum(['A', 'B', 'C']);
 export type LOD = z.infer<typeof LOD>;
+
+/** Trilhas de carreira (SPEC §10). */
+export const TRACKS = ['electoral', 'party', 'bureaucratic', 'diplomatic', 'judicial', 'military', 'business', 'civil'] as const;
+export const Track = z.enum(TRACKS);
+export type Track = z.infer<typeof Track>;
+
+/** Regras de herança dinástica. */
+export const HeirRule = z.enum(['absolute_primogeniture', 'male_preference', 'agnatic']);
+export type HeirRule = z.infer<typeof HeirRule>;
+
+export const ViceSpec = z.object({
+  title: z.string().min(1),
+  /** running_mate: eleito na chapa; nomeacao: escolhido pelo titular. */
+  selection: z.enum(['running_mate', 'nomeacao']),
+}).strict();
+export type ViceSpec = z.infer<typeof ViceSpec>;
+
+export const OfficeOverrideSpec = z.object({
+  recruitFrom: z.array(SlugId).optional(),
+}).strict();

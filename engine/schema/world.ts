@@ -12,7 +12,11 @@ export const WorldConfig = z.object({
 }).strict();
 export type WorldConfig = z.infer<typeof WorldConfig>;
 
+export const Continent = z.enum(['africa', 'americas', 'asia', 'europe', 'oceania']);
+export type Continent = z.infer<typeof Continent>;
+
 export const RegionDef = z.object({
+  continent: Continent,
   id: SlugId,
   name: z.string(),
   popGrowth: z.number().min(-0.05).max(0.06),

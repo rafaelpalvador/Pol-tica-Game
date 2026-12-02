@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MANDATO · Observatório</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">MANDATO <span>Observatório</span></div>
+    <div id="clock" class="clock">—</div>
+    <div class="controls">
+      <button data-turns="1">+1 semana</button>
+      <button data-turns="4">+1 mês</button>
+      <button data-turns="52">+1 ano</button>
+      <button data-turns="520">+10 anos</button>
+    </div>
+  </header>
+  <section id="stats" class="stats"></section>
+  <main>
+    <aside class="panel countries">
+      <h2>Países</h2>
+      <input id="filter" placeholder="Filtrar (nome, ISO, regime)…" autocomplete="off">
+      <div class="lod-tabs"><button data-lod="">Todos</button><button data-lod="A">A</button><button data-lod="B">B</button><button data-lod="C">C</button></div>
+      <ul id="country-list"></ul>
+    </aside>
+    <section class="panel detail" id="detail"><p class="muted">Escolha um país.</p></section>
+    <aside class="panel events">
+      <h2>Eventos <select id="ev-scope"><option value="">mundo</option><option value="country">país aberto</option></select></h2>
+      <ol id="event-list"></ol>
+    </aside>
+  </main>
+  <dialog id="person"><form method="dialog"><button class="close">×</button></form><div id="person-body"></div></dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

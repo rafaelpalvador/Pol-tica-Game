@@ -56,5 +56,6 @@
   "mechanics": [
     "palace_arbiter",
     "no_confidence"
-  ]
+  ],
+  "heirRule": "agnatic"
 }

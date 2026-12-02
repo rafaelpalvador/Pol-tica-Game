@@ -63,5 +63,9 @@
     "impeachment",
     "fragmented_congress",
     "provisional_decrees"
-  ]
+  ],
+  "viceHeadOfState": {
+    "title": "Vice-Presidente da República",
+    "selection": "running_mate"
+  }
 }

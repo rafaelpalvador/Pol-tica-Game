@@ -66,5 +66,6 @@
     "leadership_challenge",
     "official_opposition",
     "whips"
-  ]
+  ],
+  "heirRule": "absolute_primogeniture"
 }

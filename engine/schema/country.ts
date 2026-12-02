@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { AccessMode, Checks, CountryId, ElectoralSystem, LOD, SlugId, Unit } from './common.ts';
+import { AccessMode, Checks, CountryId, ElectoralSystem, HeirRule, LOD, SlugId, Unit, ViceSpec } from './common.ts';
 
 /** Linha da tabela mundial (todo país existe aqui; LOD C por padrão). */
 export const WorldTableRow = z.object({
@@ -66,6 +66,8 @@ export const DeepCountry = z.object({
     z.object({ sameAsHeadOfState: z.literal(true) }).strict(),
     OfficeOverride.extend({ sameAsHeadOfState: z.literal(false) }).strict(),
   ]).optional(),
+  viceHeadOfState: ViceSpec.nullable().optional(),
+  heirRule: HeirRule.optional(),
   executiveElectoral: ElectoralSystem.optional(),
   reelectionLimit: z.number().int().min(0).nullable().optional(),
   confidence: z.enum(['none', 'simple', 'constructive']).optional(),
@@ -127,6 +129,9 @@ export interface CountryDef {
   headOfState: ResolvedOffice;
   /** null quando o chefe de Estado também chefia o governo. */
   headOfGovernment: ResolvedOffice | null;
+  viceHeadOfState: ViceSpec | null;
+  heirRule: HeirRule | null;
+  officeOverrides: Record<string, { recruitFrom?: string[] }>;
   executiveElectoral: z.infer<typeof ElectoralSystem>;
   reelectionLimit: number | null;
   confidence: 'none' | 'simple' | 'constructive';

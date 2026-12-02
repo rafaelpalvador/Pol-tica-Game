@@ -55,5 +55,9 @@
     "decrees",
     "personalist_parties",
     "governors"
-  ]
+  ],
+  "viceHeadOfState": {
+    "title": "Vice-Presidente",
+    "selection": "running_mate"
+  }
 }

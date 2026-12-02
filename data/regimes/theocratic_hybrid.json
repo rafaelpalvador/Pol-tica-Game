@@ -52,5 +52,14 @@
     "candidate_vetting",
     "clerical_authority",
     "revolutionary_guard"
-  ]
+  ],
+  "officeOverrides": {
+    "head_of_state": {
+      "recruitFrom": [
+        "clergy",
+        "judge",
+        "minister"
+      ]
+    }
+  }
 }

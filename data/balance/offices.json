@@ -1,0 +1,34 @@
+{
+  "note": "Regras PROVISÓRIAS de ocupação de cargos (M3). Eleições de verdade entram no M4; aqui um vencedor é sorteado com chances plausíveis.",
+  "interimWeeks": 6,
+  "snapElectionWeeks": 12,
+  "regencyAge": 18,
+  "provisionalElection": {
+    "baseRetention": 0.5,
+    "autocracyBonus": 0.45,
+    "popularityWeight": 0.004,
+    "growthWeight": 4.0,
+    "unemploymentWeight": 3.0,
+    "legislatorTurnover": 0.35,
+    "minRetention": 0.05,
+    "maxRetention": 0.97
+  },
+  "appointment": {
+    "opinionWeight": 0.4,
+    "ideologyWeight": 25,
+    "competenceWeight": 0.5,
+    "notorietyWeight": 0.3,
+    "favorWeight": 6,
+    "noise": 15,
+    "candidacyBonus": 10
+  },
+  "cabinet": {
+    "keepBase": 0.45,
+    "keepOpinionWeight": 0.004,
+    "annualReshuffleChance": 0.12,
+    "performanceWeight": 0.004
+  },
+  "reappointBase": 0.55,
+  "reappointIndependenceWeight": 0.3,
+  "performance": { "start": 50, "driftHalfLifeWeeks": 26 }
+}

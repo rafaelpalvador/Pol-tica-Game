@@ -80,9 +80,36 @@ export function checkInvariants(world: WorldState, registry: Registry): Violatio
       const s = world.characters[c.spouseId];
       if (s?.alive && s.spouseId !== c.id) out.push({ path: p, message: 'casamento não é recíproco' });
     }
-    if (c.alive && c.role === 'head_of_state') hos.add(c.countryId);
+    const kind = registry.roles.get(c.role)?.kind;
+    if (c.alive && (kind === 'political' || kind === 'institutional') && !c.seatId) out.push({ path: p, message: `papel ${c.role} sem assento` });
+    if (c.seatId) {
+      const seat = world.offices[c.seatId];
+      if (!seat || seat.holderId !== c.id) out.push({ path: p, message: `seatId ${c.seatId} não aponta para ele` });
+      else if (registry.offices.get(seat.officeId)?.role !== c.role) out.push({ path: p, message: `papel ${c.role} ≠ cargo ${seat.officeId}` });
+      if (!c.alive) out.push({ path: p, message: 'morto com assento' });
+    }
   }
-  for (const def of registry.countries) if (!hos.has(def.id)) out.push({ path: `countries.${def.id}`, message: 'sem chefe de Estado vivo' });
+  void hos;
+
+  // --- Cargos ------------------------------------------------------------
+  for (const [id, seat] of Object.entries(world.offices)) {
+    const p = `offices.${id}`;
+    if (!registry.offices.has(seat.officeId)) out.push({ path: p, message: `cargo desconhecido: ${seat.officeId}` });
+    if (seat.holderId) {
+      const h = world.characters[seat.holderId];
+      if (!h?.alive) out.push({ path: p, message: 'titular morto ou ausente' });
+      else if (h.seatId !== id) out.push({ path: p, message: `titular ${h.id} aponta para ${h.seatId}` });
+    }
+    if (seat.termEndTurn !== null && seat.holderId && seat.termEndTurn < world.turn && seat.electId === null) out.push({ path: p, message: `mandato vencido no turno ${seat.termEndTurn}` });
+    if (seat.inaugurationTurn !== null && seat.inaugurationTurn < world.turn) out.push({ path: p, message: 'posse atrasada' });
+    if (seat.interimUntilTurn !== null && seat.interimUntilTurn < world.turn) out.push({ path: p, message: 'interinidade vencida' });
+    inRange(out, `${p}.performance`, seat.performance, 0, 100);
+  }
+  for (const def of registry.countries) {
+    const seat = world.offices[`${def.id}.head_of_state.0`];
+    const h = seat?.holderId ? world.characters[seat.holderId] : seat?.actingId ? world.characters[seat.actingId] : undefined;
+    if (!h?.alive) out.push({ path: `countries.${def.id}`, message: 'sem chefe de Estado (titular ou interino) vivo' });
+  }
 
   // --- Favores -----------------------------------------------------------
   for (const [id, f] of Object.entries(world.favors)) {

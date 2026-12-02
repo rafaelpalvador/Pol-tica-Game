@@ -30,3 +30,15 @@ export { killCharacter, characterSalience } from './social/life.ts';
 export { populateInitialCast, type CastOptions } from './social/cast.ts';
 export { compensatedProduct, scoreOptions, chooseOption, type NpcContext, type NpcAction, type Consideration, type ScoredOption } from './npc/utility.ts';
 export { M2_ACTIONS, payFavorProbability } from './npc/actions.ts';
+// M3 — cargos e carreira
+export {
+  seatTargets, seatKey, seatsOf, officeAccess, cycleForOffice, effectiveHolder, isPopularOffice, playerEligibility, recruitRoles, fallbackRole,
+} from './offices/seats.ts';
+export { executiveHeadOffice, officeSystem, officePerformanceSystem } from './offices/system.ts';
+// M3 — jogador, tempo e visões
+export { PlayerSpec, createPlayer, validatePlayerSpec, professionOptions, promoteCountry, type PlayerSpecInput } from './player/create.ts';
+export { AgendaInput, checkAction, agendaOverview, blocksFor, travelCost, appointableSeats, playerCharacter, type ActionCheck } from './player/agenda.ts';
+export { delegationOdds, executeAgenda, type DelegationOutcome } from './player/actions.ts';
+export { resolveCard, optionCost } from './player/cards.ts';
+export { GameSession, isRelevantToPlayer, type AdvanceResult, type StopReason, type Scene } from './session/session.ts';
+export { worldSummary, countryList, countryView, characterView, playerDesk, recentEvents, seatView, personRef, dateOf } from './query/views.ts';

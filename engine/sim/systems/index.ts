@@ -2,9 +2,11 @@ import type { SimSystem } from '../pipeline.ts';
 import { bookkeepingSystem } from './bookkeeping.ts';
 import { calendarSystem } from './calendar.ts';
 import {
-  favorMaintenanceSystem, graveyardSystem, lifeSystem, npcDecisionSystem, nurserySystem, successionSystem, zeitgeistSystem,
+  favorMaintenanceSystem, graveyardSystem, lifeSystem, npcDecisionSystem, nurserySystem, zeitgeistSystem,
 } from './characters.ts';
 import { commandsSystem } from './commands.ts';
+import { officePerformanceSystem, officeSystem } from '../../offices/system.ts';
+import { playerCardsSystem, playerCycleSystem } from '../../player/cards.ts';
 import { demographySystem } from './demography.ts';
 import { lagQueueSystem } from './lagQueue.ts';
 import { provisionalMacroSystem } from './provisionalMacro.ts';
@@ -24,8 +26,12 @@ export function defaultSystems(): SimSystem[] {
     nurserySystem,
     favorMaintenanceSystem,
     lifeSystem,
-    successionSystem,
     graveyardSystem,
+    // M3 — cargos, carreira e jogador
+    officeSystem,
+    officePerformanceSystem,
+    playerCardsSystem,
+    playerCycleSystem,
     // núcleo — sempre por último
     bookkeepingSystem,
   ];

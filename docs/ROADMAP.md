@@ -33,13 +33,14 @@ Legenda: 🟢 concluído · 🟡 em andamento · ⚪ a fazer
 - Testes: pirâmide etária estável em 50 anos, ninguém com idade negativa, favores esfriam corretamente.
 - **Entregue:** ~9,8 mil personagens iniciais no mundo inteiro (densidade por LOD), 17 traços (com ocultos), 22 papéis com ranking, nomes de 21 culturas, famílias completas nos países A e em chefes de Estado, pacotes de elenco com modo Inspirado/Real; ciclo de vida (estresse, saúde, Gompertz, aposentadoria, nascimentos, maioridade), viveiros moldados pelo espírito do tempo de cada país, sucessão provisória por ranking (substituída pelas regras de cada regime no M3/M4); Utility AI com intervalos de decisão por LOD (A 2, B 4, C 8 semanas); Livro de Favores com meia-vida, cobrança, calote, repasse e anulação por morte. 50 anos: classe ativa estável (~5,6 mil vs alvo ~5,6 mil, idade média ~48), ~60–80 ms/turno.
 
-### M3 · Regimes, cargos e carreira ⚪
+### M3 · Regimes, cargos e carreira 🟢
 - `OfficeDef` por regime/instituição; máquina de estados de carreira (Tier 0 → 3) e trilhas.
 - Ocupação de todos os cargos obrigatórios do mundo (inclusive por NPCs), posses, mandatos, interinidade.
 - **Agenda por blocos** (3–5), deslocamento só em viagens relevantes, **delegação** ao chefe de gabinete, ordens permanentes.
 - **Tempo flexível** (Cena / Semana / Mês / Salto) e pausa automática.
 - Criação de personagem e juventude jogável (modo Mês).
 - **Observatório** (UI de debug) e CLI de jogo em texto.
+- **Entregue:** 11 `OfficeDef` em dados (chefe de Estado/governo, vice, ministro, parlamentar, líder partidário, governador, político local, juiz, banqueiro central, diplomata) com forma de acesso e mandato resolvidos pelo regime de cada país; assentos para todos os 197 países, preenchidos desde o turno 0. Posse com prazo, mandatos escalonados, limites de reeleição, recondução, aposentadoria compulsória. Vacância por regra de cada regime: herdeiro (primogenitura/agnática, com regência), vice que completa o mandato, interino até eleição-tampão ou seleção, suplente, nomeação por quem tem a caneta (com prazo para o jogador nomear). Formação de governo na troca do chefe do Executivo, reformas ministeriais, desempenho por assento. Eleições **provisórias** (retenção por popularidade/economia/autoritarismo; renovação fixa do Legislativo) — substituídas pelos sistemas eleitorais reais no M4. Jogador: criação com pontos/traços/classe de origem, juventude em modo Mês (cartão de formatura), agenda de 3–5 blocos com 21 ações em dados, deslocamento por lugar/país/continente, delegação ao chefe de gabinete (sucesso/parcial/erro/vazamento/acordo por conta própria), cartões (convites, família, imprensa, pedidos de favor) e ordens permanentes, candidaturas e pleitos por nomeação, nomear/exonerar como chefe de Estado. Tempo flexível (Cena/Semana/Mês/Salto) com pausa automática por categoria; país C do jogador sobe para B. CLI em português (`npm run play`) e Observatório web (`npm run observatory`). Cena ainda é mínima (bloqueia o tempo e aceita decisões); crises em Cena chegam no M7.
 
 ---
 

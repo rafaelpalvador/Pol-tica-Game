@@ -1,7 +1,9 @@
-import { payFavorProbability } from '../../npc/actions.ts';
-import type { NpcContext } from '../../npc/utility.ts';
+import { resolveFavorCall } from '../../npc/actions.ts';
+import { createPlayer } from '../../player/create.ts';
+import { executeAgenda } from '../../player/actions.ts';
+import { resolveCard } from '../../player/cards.ts';
 import { getCharacter } from '../../social/characters.ts';
-import { createFavor, settleFavorCall, transferFavor } from '../../social/favors.ts';
+import { createFavor, transferFavor } from '../../social/favors.ts';
 import { applyModify, validateEffectTarget } from '../effects.ts';
 import { cancelByTag } from '../lagQueue.ts';
 import { Phase, type SimSystem } from '../pipeline.ts';
@@ -41,11 +43,7 @@ export const commandsSystem: SimSystem = {
           const f = ctx.world.favors[cmd.favorId];
           if (!f || f.status !== 'open') { reject(cmd.type, 'favor inexistente ou já resolvido'); break; }
           if (f.creditorId !== cmd.actorId) { reject(cmd.type, 'só o credor pode cobrar'); break; }
-          const creditor = getCharacter(ctx.world, f.creditorId)!, debtor = getCharacter(ctx.world, f.debtorId)!;
-          const npc = Object.assign(Object.create(ctx), { actorsByCountry: new Map(), favorsByCreditor: new Map() }) as NpcContext;
-          const paid = ctx.rng('favor.call', f.id).chance(payFavorProbability(npc, debtor, creditor, f));
-          const { value } = settleFavorCall(ctx.world, ctx.registry, f, ctx.turn, paid);
-          ctx.emit({ type: paid ? 'favor.paid' : 'favor.refused', countryId: creditor.countryId, salience: 0.5, data: { favorId: f.id, creditorId: creditor.id, debtorId: debtor.id, value } });
+          resolveFavorCall(ctx, f);
           break;
         }
         case 'favor.transfer': {
@@ -53,6 +51,52 @@ export const commandsSystem: SimSystem = {
           if (!f || f.status !== 'open' || f.creditorId !== cmd.actorId) { reject(cmd.type, 'só o credor pode repassar um favor aberto'); break; }
           try { transferFavor(ctx.world, ctx.registry, f, cmd.toId); } catch (e) { reject(cmd.type, (e as Error).message); break; }
           ctx.emit({ type: 'favor.transferred', salience: 0.2, data: { favorId: f.id, toId: cmd.toId } });
+          break;
+        }
+        case 'player.create': {
+          try {
+            const c = createPlayer(ctx.world, ctx.registry, cmd.spec, ctx.turn, ctx.rng('player.create'));
+            ctx.emit({ type: 'player.created', countryId: c.countryId, salience: 1, data: { characterId: c.id } });
+          } catch (e) { reject(cmd.type, (e as Error).message); }
+          break;
+        }
+        case 'agenda.do': {
+          const { type: _t, ...input } = cmd;
+          const err = executeAgenda(ctx, input);
+          if (err) reject(cmd.type, `${input.actionId}: ${err}`);
+          break;
+        }
+        case 'card.resolve': {
+          const card = ctx.world.player?.cards.find((c) => c.id === cmd.cardId);
+          if (!card) { reject(cmd.type, 'cartão inexistente'); break; }
+          const err = resolveCard(ctx, card, cmd.option);
+          if (err) reject(cmd.type, err);
+          break;
+        }
+        case 'order.add': {
+          const p = ctx.world.player;
+          if (!p) { reject(cmd.type, 'sem jogador'); break; }
+          p.standingOrders.push({ id: `o${p.nextOrderSeq++}`, cardKind: cmd.cardKind, option: cmd.option, fromRoles: cmd.fromRoles, sameCountryOnly: cmd.sameCountryOnly });
+          break;
+        }
+        case 'order.remove': {
+          const p = ctx.world.player;
+          if (!p || !p.standingOrders.some((o) => o.id === cmd.orderId)) { reject(cmd.type, 'ordem inexistente'); break; }
+          p.standingOrders = p.standingOrders.filter((o) => o.id !== cmd.orderId);
+          break;
+        }
+        case 'time.setMode': {
+          if (!ctx.world.player) { reject(cmd.type, 'sem jogador'); break; }
+          ctx.world.player.timeMode = cmd.mode;
+          break;
+        }
+        case 'time.setAutoPause': {
+          const p = ctx.world.player;
+          if (!p) { reject(cmd.type, 'sem jogador'); break; }
+          const known = ctx.registry.balance.player.time.autoPause;
+          const bad = cmd.categories.filter((c) => !known[c]);
+          if (bad.length) { reject(cmd.type, `categorias desconhecidas: ${bad.join(', ')}`); break; }
+          p.autoPause = [...cmd.categories];
           break;
         }
         case 'lag.cancelTag': {

@@ -2,6 +2,8 @@ import { clamp } from '../core/math.ts';
 import { deriveRng } from '../core/rng.ts';
 import { dateToTurn } from '../core/time.ts';
 import { populateInitialCast, type CastOptions } from '../social/cast.ts';
+import { initializeOffices } from '../offices/init.ts';
+import { createPlayer, type PlayerSpecInput } from '../player/create.ts';
 import type { Registry } from '../data/registry.ts';
 import type { CountryDef } from '../schema/country.ts';
 import type { CountryState, ElectionCycleState, WorldState } from './types.ts';
@@ -10,6 +12,8 @@ import { STATE_SCHEMA_VERSION } from './types.ts';
 export interface CreateWorldOptions extends CastOptions {
   /** Semente da partida. Padrão: world.defaultSeed. */
   seed?: string;
+  /** Cria já o personagem do jogador (o mesmo que o comando `player.create` no turno 0). */
+  player?: PlayerSpecInput;
 }
 
 function initialElections(def: CountryDef, registry: Registry): ElectionCycleState[] {
@@ -95,7 +99,11 @@ export function createWorld(registry: Registry, options: CreateWorldOptions = {}
     favors: {},
     nextFavorSeq: 0,
     playerId: null,
+    offices: {},
+    player: null,
   };
   populateInitialCast(world, registry, options);
+  initializeOffices(world, registry);
+  if (options.player) createPlayer(world, registry, options.player, world.turn, deriveRng(seed, 'player.create'));
   return world;
 }

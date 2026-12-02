@@ -1,0 +1,301 @@
+{
+  "note": "Ações da Agenda por blocos (SPEC §7). O motor conhece cada id (engine/player/actions.ts); custo, requisitos e parâmetros ficam aqui.",
+  "actions": [
+    {
+      "id": "study",
+      "name": "Estudar / formar-se",
+      "description": "Curso, leitura técnica, mentoria. Melhora um atributo à escolha.",
+      "blocks": 1,
+      "minTier": 0,
+      "target": "attribute",
+      "place": "base",
+      "delegable": false,
+      "params": {
+        "gain": 0.8,
+        "youthMultiplier": 1.8
+      }
+    },
+    {
+      "id": "rest",
+      "name": "Descansar",
+      "description": "Desliga o telefone. Reduz o estresse.",
+      "blocks": 1,
+      "minTier": 0,
+      "target": "none",
+      "place": "base",
+      "delegable": false,
+      "params": {
+        "stress": -12,
+        "health": 1
+      }
+    },
+    {
+      "id": "family_time",
+      "name": "Tempo com a família",
+      "description": "Atende demandas da família; reduz estresse e melhora a relação com cônjuge e filhos.",
+      "blocks": 1,
+      "minTier": 0,
+      "target": "none",
+      "place": "base",
+      "delegable": false,
+      "params": {
+        "stress": -8,
+        "opinion": 10
+      }
+    },
+    {
+      "id": "meet",
+      "name": "Reunião",
+      "description": "Reunião com uma pessoa. Melhora a relação e pode revelar um traço oculto dela.",
+      "blocks": 1,
+      "minTier": 0,
+      "target": "character",
+      "place": "target",
+      "delegable": true,
+      "params": {
+        "opinion": 8,
+        "trust": 4,
+        "revealChance": 0.12
+      }
+    },
+    {
+      "id": "network",
+      "name": "Circular",
+      "description": "Eventos, jantares, corredores. Conhece gente nova e ganha notoriedade.",
+      "blocks": 1,
+      "minTier": 0,
+      "target": "none",
+      "place": "base",
+      "delegable": false,
+      "params": {
+        "contacts": 2,
+        "opinion": 6,
+        "notoriety": 0.8
+      }
+    },
+    {
+      "id": "speech",
+      "name": "Discurso / aparição pública",
+      "description": "Ganha popularidade conforme a oratória; pode render uma gafe.",
+      "blocks": 1,
+      "minTier": 0,
+      "target": "none",
+      "place": "base",
+      "delegable": false,
+      "params": {
+        "popularity": 1.5,
+        "notoriety": 1.0,
+        "gaffeChance": 0.08,
+        "gaffePenalty": 4
+      }
+    },
+    {
+      "id": "offer_help",
+      "name": "Fazer um favor",
+      "description": "Ajuda alguém; a pessoa passa a te dever.",
+      "blocks": 1,
+      "minTier": 0,
+      "target": "character",
+      "place": "target",
+      "delegable": true,
+      "params": {
+        "cost": 3,
+        "opinion": 6
+      }
+    },
+    {
+      "id": "call_favor",
+      "name": "Cobrar favor",
+      "description": "Cobra um favor do Livro.",
+      "blocks": 1,
+      "minTier": 0,
+      "target": "favor",
+      "place": "any",
+      "delegable": true,
+      "params": {}
+    },
+    {
+      "id": "seek_office",
+      "name": "Pleitear cargo",
+      "description": "Articula sua indicação para um cargo de nomeação ou seleção partidária.",
+      "blocks": 2,
+      "minTier": 0,
+      "target": "office",
+      "place": "capital",
+      "delegable": false,
+      "params": {
+        "weeks": 26
+      }
+    },
+    {
+      "id": "declare_candidacy",
+      "name": "Lançar candidatura",
+      "description": "Registra candidatura ao próximo pleito para um cargo eletivo.",
+      "blocks": 1,
+      "minTier": 0,
+      "target": "office",
+      "place": "base",
+      "delegable": false,
+      "params": {}
+    },
+    {
+      "id": "campaign",
+      "name": "Campanha",
+      "description": "Corpo a corpo com o eleitorado (só com candidatura registrada).",
+      "blocks": 2,
+      "minTier": 0,
+      "target": "none",
+      "place": "base",
+      "delegable": false,
+      "params": {
+        "popularity": 2.5,
+        "notoriety": 1.2,
+        "stress": 5
+      }
+    },
+    {
+      "id": "build_support",
+      "name": "Costurar apoios",
+      "description": "Rodada com lideranças e parlamentares do seu país.",
+      "blocks": 2,
+      "minTier": 1,
+      "target": "none",
+      "place": "capital",
+      "delegable": false,
+      "params": {
+        "people": 4,
+        "opinion": 7
+      }
+    },
+    {
+      "id": "state_trip",
+      "name": "Viagem oficial",
+      "description": "Agenda de Estado em outro país: credibilidade internacional e relação com o governo anfitrião.",
+      "blocks": 3,
+      "minTier": 2,
+      "requiresPower": "state_visit",
+      "target": "country",
+      "place": "target",
+      "delegable": false,
+      "params": {
+        "credibility": 5,
+        "opinion": 12
+      }
+    },
+    {
+      "id": "cabinet_routine",
+      "name": "Rotina do gabinete",
+      "description": "Despachos e gestão do cargo; melhora o desempenho da pasta.",
+      "blocks": 1,
+      "minTier": 1,
+      "target": "none",
+      "place": "base",
+      "delegable": true,
+      "params": {
+        "performance": 6
+      }
+    },
+    {
+      "id": "press_response",
+      "name": "Responder à imprensa",
+      "description": "Entrevistas e notas; atende cartões de imprensa.",
+      "blocks": 1,
+      "minTier": 0,
+      "target": "none",
+      "place": "any",
+      "delegable": true,
+      "params": {
+        "notoriety": 1,
+        "popularity": 1
+      }
+    },
+    {
+      "id": "youth_activism",
+      "name": "Militância estudantil",
+      "description": "Movimento estudantil: contatos, notoriedade e convicções.",
+      "blocks": 1,
+      "minTier": 0,
+      "youthOnly": true,
+      "target": "none",
+      "place": "base",
+      "delegable": false,
+      "params": {
+        "notoriety": 1.0,
+        "contacts": 1,
+        "opinion": 8,
+        "ideologyPull": 0.03
+      }
+    },
+    {
+      "id": "internship",
+      "name": "Estágio",
+      "description": "Estágio em empresa ou repartição: gestão e contatos.",
+      "blocks": 1,
+      "minTier": 0,
+      "youthOnly": true,
+      "target": "none",
+      "place": "base",
+      "delegable": false,
+      "params": {
+        "gain": 1.2,
+        "contacts": 1,
+        "opinion": 6,
+        "wealth": 2
+      }
+    },
+    {
+      "id": "appoint",
+      "name": "Nomear",
+      "description": "Nomeia alguém para um cargo vago que você tem poder de prover.",
+      "blocks": 1,
+      "minTier": 2,
+      "target": "office",
+      "place": "capital",
+      "delegable": false,
+      "params": {
+        "opinion": 15
+      }
+    },
+    {
+      "id": "dismiss",
+      "name": "Exonerar",
+      "description": "Retira alguém de um cargo que você provê. Gera rancor.",
+      "blocks": 1,
+      "minTier": 2,
+      "requiresPower": "dismiss",
+      "target": "office",
+      "place": "capital",
+      "delegable": false,
+      "params": {
+        "grudge": 30
+      }
+    },
+    {
+      "id": "change_track",
+      "name": "Mudar de trilha",
+      "description": "Troca de profissão/trilha (custa notoriedade).",
+      "blocks": 2,
+      "minTier": 0,
+      "notForYouth": true,
+      "target": "role",
+      "place": "base",
+      "delegable": false,
+      "params": {
+        "notorietyKept": 0.6
+      }
+    },
+    {
+      "id": "hire_chief_of_staff",
+      "name": "Contratar chefe de gabinete",
+      "description": "Escolhe quem recebe as tarefas delegadas.",
+      "blocks": 1,
+      "minTier": 1,
+      "target": "character",
+      "place": "any",
+      "delegable": false,
+      "params": {
+        "opinion": 10
+      }
+    }
+  ]
+}

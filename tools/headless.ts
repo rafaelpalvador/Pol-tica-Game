@@ -2,7 +2,7 @@
  * npm run sim -- [--turns N] [--seed S] [--save arquivo.sqlite] [--watch BRA,USA]
  * Roda o mundo inteiro sem interface e verifica invariantes no fim.
  */
-import { buildRegistry, checkInvariants, createWorld, formatDate, hashWorld, Simulation, turnToDate } from '../engine/index.ts';
+import { buildRegistry, checkInvariants, createWorld, displayName, effectiveHolder, formatDate, hashWorld, seatTargets, Simulation, turnToDate } from '../engine/index.ts';
 import { loadDataBundle } from '../platform/node/loadData.ts';
 import { SqliteSaveStore } from '../platform/node/sqliteStore.ts';
 
@@ -29,9 +29,22 @@ function snapshot(label: string) {
   }
 }
 
+function rulers(label: string) {
+  console.log(`${label}:`);
+  for (const id of watch) {
+    const parts: string[] = [];
+    for (const o of ['head_of_state', 'vice_president', 'head_of_government']) {
+      const seat = sim.world.offices[`${id}.${o}.0`];
+      if (!seat) continue;
+      const h = effectiveHolder(sim.world, seat);
+      const acting = h && seat.holderId !== h.id ? ' (interino)' : '';
+      parts.push(`${registry.offices.get(o)!.name}: ${h ? displayName(h) : '—'}${acting}${seat.consecutiveTerms > 1 ? ` [${seat.consecutiveTerms}º mandato]` : ''}`);
+    }
+    console.log(`  ${id}  ${parts.join(' · ')}`);
+  }
+}
 snapshot('Início');
-const brHead = Object.values(sim.world.characters).find((c) => c.countryId === 'BRA' && c.role === 'head_of_state');
-if (brHead) console.log(`Chefe de Estado do Brasil nesta partida: ${brHead.given} ${brHead.family} (fictício)`);
+rulers('Governantes (fictícios)');
 const t0 = performance.now();
 let elections = 0;
 const allEvents: string[] = [];
@@ -44,6 +57,7 @@ sim.run(turns, (r) => {
 });
 const ms = performance.now() - t0;
 snapshot(`Após ${turns} turnos`);
+rulers('Governantes agora');
 
 function people(label: string) {
   const all = Object.values(sim.world.characters);
@@ -59,10 +73,9 @@ people('Personagens');
 {
   const W = registry.world.weeksPerYear;
   const act = Object.values(sim.world.characters).filter((c) => c.alive && !['private', 'retired'].includes(c.role));
-  const target = registry.countries.reduce((n, d) => {
-    const t = registry.balance.characters.castByLod[sim.world.countries[d.id]!.lod];
-    return n + Object.entries(t).reduce((a, [r, v]) => a + (r === 'head_of_government' && !d.headOfGovernment ? 0 : v), 0);
-  }, 0);
+  const target = registry.countries.reduce((n, d) => n + Object.values(seatTargets(registry, d, sim.world.countries[d.id]!.lod)).reduce((a, b) => a + b, 0), 0);
+  const seats = Object.values(sim.world.offices);
+  console.log(`Cargos: ${seats.length} assentos, ${seats.filter((s) => s.holderId).length} com titular, ${seats.filter((s) => !s.holderId && s.actingId).length} com interino, ${seats.filter((s) => s.electId).length} aguardando posse`);
   const meanAct = act.reduce((a, c) => a + (sim.world.turn - c.birthTurn) / W, 0) / Math.max(1, act.length);
   console.log(`Classe ativa: ${act.length} (alvo ${target}), idade média ${meanAct.toFixed(1)}`);
 }

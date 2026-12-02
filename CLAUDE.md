@@ -27,8 +27,13 @@ Um módulo só termina com tudo verde e com a seção correspondente do ROADMAP 
 - `engine/sim` — pipeline, fila de atraso, comandos, invariantes, sistemas
 - `engine/social` — personagens, famílias, relações, Livro de Favores, elenco inicial
 - `engine/npc` — Utility AI (considerações, pesos por traço, top-k) e ações dos NPCs
-- `platform/node` — leitura de `/data` e persistência SQLite (`node:sqlite`)
-- `tools` — CLIs (`validate`, `sim`)
+- `engine/offices` — assentos, acesso/mandato por regime, vacância, sucessão, eleições provisórias (M4 substitui), gabinete
+- `engine/player` — criação do personagem, agenda por blocos, ações, delegação, cartões e ordens permanentes
+- `engine/session` — `GameSession`: tempo flexível (Cena/Semana/Mês/Salto) e pausa automática
+- `engine/query` — visões somente leitura para CLI/Observatório (escondem traços ocultos do jogador)
+- `ui/cli`, `ui/observatory` — CLI de texto e página do Observatório (só importam `engine/index.ts`; há teste)
+- `platform/node` — leitura de `/data`, persistência SQLite (`node:sqlite`), servidor HTTP do Observatório
+- `tools` — CLIs (`validate`, `sim`, `play`, `observatory`)
 - `tests` — vitest (headless longo com `MANDATO_LONG=1`)
 
 ## Idioma

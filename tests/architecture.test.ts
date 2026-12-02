@@ -39,3 +39,19 @@ describe('regras de arquitetura (SPEC §3)', () => {
     expect(bad).toEqual([]);
   });
 });
+
+describe('fronteira pública do motor', () => {
+  it('ui/, platform/ e tools/ só importam o motor via engine/index.ts', () => {
+    const bad: string[] = [];
+    for (const dir of ['ui', 'platform', 'tools']) {
+      for (const f of files(join(root, dir))) {
+        const src = readFileSync(f, 'utf8');
+        for (const m of src.matchAll(/from\s+['"]([^'"]+)['"]/g)) {
+          const spec = m[1]!;
+          if (/(^|\/)engine\//.test(spec) && !/(^|\/)engine\/index\.ts$/.test(spec)) bad.push(`${relative(root, f)} → ${spec}`);
+        }
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+});

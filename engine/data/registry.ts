@@ -17,6 +17,8 @@ import {
   AmbitionsFile, CastFile, CharacterBalance, CultureMapFile, FavorBalance, NameCulture, NPC_ACTION_IDS, RolesFile, TraitsFile,
   type CastEntry, type NameCulture as NameCultureT, type RoleDef, type TraitDef,
 } from '../schema/characters.ts';
+import { OfficeBalance, OfficesFile, type OfficeDef } from '../schema/offices.ts';
+import { AgendaActionsFile, PlayerBalance, type AgendaActionDef } from '../schema/player.ts';
 import { DataValidationError, type DataIssue, type RawDataBundle, type Sourced } from './bundle.ts';
 import { resolveCountry } from './generate.ts';
 
@@ -36,7 +38,13 @@ export interface Registry {
     readonly provisionalMacro: ProvisionalMacroBalance;
     readonly characters: CharacterBalance;
     readonly favors: FavorBalance;
+    readonly offices: OfficeBalance;
+    readonly player: PlayerBalance;
   };
+  /** Cargos formais, por id (= id do papel ocupado). */
+  readonly offices: ReadonlyMap<string, OfficeDef>;
+  readonly officeByRole: ReadonlyMap<string, OfficeDef>;
+  readonly agendaActions: ReadonlyMap<string, AgendaActionDef>;
   readonly traits: ReadonlyMap<string, TraitDef>;
   readonly ambitions: readonly string[];
   readonly roles: ReadonlyMap<string, RoleDef>;
@@ -78,6 +86,10 @@ export function buildRegistry(bundle: RawDataBundle): Registry {
   const favorBalance = parse(FavorBalance, bundle.balance.favors, issues);
   const traitsFileC = parse(TraitsFile, bundle.characterTraits, issues);
   const ambitionsFile = parse(AmbitionsFile, bundle.ambitions, issues);
+  const officesFile = parse(OfficesFile, bundle.offices, issues);
+  const actionsFile = parse(AgendaActionsFile, bundle.agendaActions, issues);
+  const officeBalance = parse(OfficeBalance, bundle.balance.offices, issues);
+  const playerBalance = parse(PlayerBalance, bundle.balance.player, issues);
   const rolesFile = parse(RolesFile, bundle.roles, issues);
   const cultureMap = parse(CultureMapFile, bundle.cultureMap, issues);
   const cultureList = bundle.nameCultures.map((s) => ({ s, v: parse(NameCulture, s, issues) }));
@@ -88,7 +100,8 @@ export function buildRegistry(bundle: RawDataBundle): Registry {
 
   // Sem esquema válido não dá para checar referências com segurança.
   if (issues.length > 0 || !world || !regionsFile || !normsFile || !traitsFile || !goodsFile || !table || !provisionalMacro
-    || !characterBalance || !favorBalance || !traitsFileC || !ambitionsFile || !rolesFile || !cultureMap) {
+    || !characterBalance || !favorBalance || !traitsFileC || !ambitionsFile || !rolesFile || !cultureMap
+    || !officesFile || !actionsFile || !officeBalance || !playerBalance) {
     throw new DataValidationError(issues);
   }
 
@@ -186,6 +199,33 @@ export function buildRegistry(bundle: RawDataBundle): Registry {
   }
   for (const [pack, list] of castPacks) checkUnique(list.map((e) => e.key), `cast/${pack}`, 'personagem do elenco', issues);
 
+  // --- Cargos e agenda (M3) ----------------------------------------------
+  const officeMap = new Map(officesFile.offices.map((o) => [o.id, o]));
+  checkUnique(officesFile.offices.map((o) => o.id), bundle.offices.source, 'cargo', issues);
+  checkUnique(officesFile.offices.map((o) => o.role), bundle.offices.source, 'papel de cargo', issues);
+  for (const o of officesFile.offices) {
+    const role = roleMap.get(o.role);
+    if (!role) issues.push({ source: bundle.offices.source, path: o.id, message: `papel desconhecido: ${o.role}` });
+    else if (role.kind !== 'political' && role.kind !== 'institutional') issues.push({ source: bundle.offices.source, path: o.id, message: `papel ${o.role} não é político/institucional` });
+    for (const a of o.appointedBy ?? []) if (!officesFile.offices.some((x) => x.id === a)) issues.push({ source: bundle.offices.source, path: `${o.id}.appointedBy`, message: `cargo desconhecido: ${a}` });
+  }
+  for (const r of rolesFile.roles) {
+    if ((r.kind === 'political' || r.kind === 'institutional') && !officesFile.offices.some((o) => o.role === r.id)) {
+      issues.push({ source: bundle.offices.source, path: r.id, message: `papel ${r.kind} sem cargo correspondente: ${r.id}` });
+    }
+  }
+  for (const req of ['head_of_state', 'head_of_government', 'vice_president', 'minister', 'legislator']) if (!officeMap.has(req)) issues.push({ source: bundle.offices.source, path: req, message: `cargo obrigatório ausente: ${req}` });
+  if (!roleMap.has('chief_of_staff')) issues.push({ source: bundle.roles.source, path: 'chief_of_staff', message: 'papel obrigatório ausente: chief_of_staff' });
+  for (const { s, v } of regimeList) {
+    if (!v) continue;
+    for (const [oid, ov] of Object.entries(v.officeOverrides ?? {})) {
+      if (!officeMap.has(oid)) issues.push({ source: s.source, path: `officeOverrides.${oid}`, message: `cargo desconhecido: ${oid}` });
+      for (const r of ov.recruitFrom ?? []) if (!roleMap.has(r)) issues.push({ source: s.source, path: `officeOverrides.${oid}`, message: `papel desconhecido: ${r}` });
+    }
+  }
+  checkUnique(actionsFile.actions.map((a) => a.id), bundle.agendaActions.source, 'ação', issues);
+  for (const mode of playerBalance.time.defaultAutoPause) if (!playerBalance.time.autoPause[mode]) issues.push({ source: bundle.balance.player.source, path: 'time.defaultAutoPause', message: `categoria desconhecida: ${mode}` });
+
   if (issues.length > 0) throw new DataValidationError(issues);
 
   // --- Resolver países ---------------------------------------------------
@@ -197,6 +237,9 @@ export function buildRegistry(bundle: RawDataBundle): Registry {
       return resolveCountry(row, deep, regime, regions.get(row.region)!, world);
     });
   const countryById = new Map(countries.map((c) => [c.id, c]));
+  for (const c of countries) {
+    if (c.headOfState.selection === 'heranca' && !c.heirRule) issues.push({ source: `countries/${c.id}`, path: 'heirRule', message: 'chefe de Estado hereditário exige heirRule (no regime ou no país)' });
+  }
   const unMembers = countries.filter((c) => c.unMember).map((c) => c.id);
 
   // --- Resolver organizações -------------------------------------------
@@ -244,7 +287,7 @@ export function buildRegistry(bundle: RawDataBundle): Registry {
   const cultureByCountry = new Map(countries.map((c) => [c.id, cultureMap.countries[c.id] ?? cultureMap.regionDefaults[c.region]!]));
   const dataHash = hashValue({
     world, regions: regionsFile, regimes: [...regimes.values()], countries, organizations, goods, provisionalMacro,
-    characterBalance, favorBalance, traits: traitsFileC, roles: rolesFile, cultures: [...cultures.values()], cultureMap,
+    characterBalance, favorBalance, officeBalance, playerBalance, offices: officesFile, actions: actionsFile, traits: traitsFileC, roles: rolesFile, cultures: [...cultures.values()], cultureMap,
     cast: [...castPacks.entries()],
   });
 
@@ -259,7 +302,10 @@ export function buildRegistry(bundle: RawDataBundle): Registry {
     goods,
     norms,
     structuralTraits: traits,
-    balance: { provisionalMacro, characters: characterBalance, favors: favorBalance },
+    balance: { provisionalMacro, characters: characterBalance, favors: favorBalance, offices: officeBalance, player: playerBalance },
+    offices: officeMap,
+    officeByRole: new Map(officesFile.offices.map((o) => [o.role, o])),
+    agendaActions: new Map(actionsFile.actions.map((a) => [a.id, a])),
     traits: traitMap,
     ambitions: ambitionsFile.ambitions.map((a) => a.id),
     roles: roleMap,

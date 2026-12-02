@@ -9,6 +9,7 @@ import { deriveRng } from '../core/rng.ts';
 import type { Registry } from '../data/registry.ts';
 import type { CastEntry } from '../schema/characters.ts';
 import type { WorldState } from '../state/types.ts';
+import { seatTargets } from '../offices/seats.ts';
 import { addCharacter, ageYears, familySummaryFor, generateCharacter, generateFamily } from './characters.ts';
 
 export interface CastOptions {
@@ -28,9 +29,8 @@ export function populateInitialCast(world: WorldState, registry: Registry, optio
   for (const def of registry.countries) {
     const state = world.countries[def.id]!;
     const rng = deriveRng(world.seed, 'cast', def.id);
-    const counts: Record<string, number> = { ...cb.castByLod[state.lod] };
-    // Regime sem chefe de governo separado: o chefe de Estado acumula.
-    if (!def.headOfGovernment) counts.head_of_government = 0;
+    // Regime sem chefe de governo separado ou sem vice: o papel não existe.
+    const counts = seatTargets(registry, def, state.lod);
     const fullFamily = cb.familyGenerationLods.includes(state.lod);
 
     const heads: Array<{ id: string; role: string }> = [];

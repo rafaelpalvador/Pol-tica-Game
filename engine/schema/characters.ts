@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { CountryId, SlugId } from './common.ts';
+import { CountryId, SlugId, Track } from './common.ts';
 
 export const ATTRIBUTE_IDS = ['oratory', 'articulation', 'management', 'emotionalIntelligence', 'coldness', 'intellect', 'charisma'] as const;
 export const AttributeId = z.enum(ATTRIBUTE_IDS);
@@ -50,10 +50,12 @@ export const RoleDef = z.object({
   /** Papéis de onde nascem novos talentos (SPEC §27). */
   nursery: z.boolean().optional(),
   attributeBonus: z.record(AttributeId, z.number()),
-  /** Sucessão provisória (M2): de quais papéis sai quem ocupa uma vaga deste. Substituída por cargos no M3. */
+  /** De quais papéis sai quem ocupa uma vaga deste (pool de sucessão/nomeação; o regime pode sobrescrever). */
   recruitFrom: z.array(SlugId).optional(),
   /** Hierarquia para sucessão: só se recruta de posto inferior (ou de igual com excedente). */
   rank: z.number().int().min(0),
+  /** Trilha de carreira (SPEC §10). */
+  track: Track,
 }).strict();
 export type RoleDef = z.infer<typeof RoleDef>;
 export const RolesFile = z.object({ roles: z.array(RoleDef).min(1) }).strict();

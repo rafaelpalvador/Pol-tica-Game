@@ -1,0 +1,27 @@
+{
+  "note": "Cargos formais (SPEC §10). Cada cargo ocupa o papel de mesmo id; o número de assentos por país vem de balance/characters.json (castByLod). Forma de acesso e mandato vêm do regime quando source ≠ own.",
+  "offices": [
+    { "id": "head_of_state", "name": "Chefe de Estado", "role": "head_of_state", "institution": "executive", "source": "head_of_state",
+      "inaugurationWeeks": 10, "powers": ["appoint_judges", "appoint_central_banker", "state_visit", "dismiss"], "staff": 4, "informationLevel": 0.9, "minAge": 35, "national": true },
+    { "id": "head_of_government", "name": "Chefe de governo", "role": "head_of_government", "institution": "executive", "source": "head_of_government",
+      "appointedBy": ["head_of_state"], "inaugurationWeeks": 2, "powers": ["appoint_ministers", "appoint_diplomats", "appoint_central_banker", "state_visit", "dismiss"], "staff": 4, "informationLevel": 0.9, "minAge": 30, "national": true },
+    { "id": "vice_president", "name": "Vice-chefe de Estado", "role": "vice_president", "institution": "executive", "source": "vice_head_of_state",
+      "inaugurationWeeks": 10, "powers": ["state_visit"], "staff": 2, "informationLevel": 0.6, "minAge": 35, "national": true },
+    { "id": "minister", "name": "Ministro(a)", "role": "minister", "institution": "executive", "source": "own", "access": "nomeacao", "termYears": null,
+      "appointedBy": ["head_of_government", "head_of_state"], "inaugurationWeeks": 0, "powers": ["state_visit"], "staff": 3, "informationLevel": 0.7, "minAge": 25, "national": true },
+    { "id": "legislator", "name": "Parlamentar", "role": "legislator", "institution": "legislature", "source": "lower_chamber",
+      "inaugurationWeeks": 6, "powers": ["legislate"], "staff": 2, "informationLevel": 0.4, "minAge": 21, "national": true },
+    { "id": "party_leader", "name": "Dirigente partidário", "role": "party_leader", "institution": "party", "source": "own", "access": "selecao_partidaria", "termYears": null,
+      "inaugurationWeeks": 0, "powers": ["party_whip"], "staff": 2, "informationLevel": 0.4, "minAge": 25, "national": true },
+    { "id": "governor", "name": "Governador(a)", "role": "governor", "institution": "subnational", "source": "own", "access": "eleicao_direta", "termYears": 4,
+      "inaugurationWeeks": 8, "powers": ["dismiss"], "staff": 3, "informationLevel": 0.5, "minAge": 30, "national": false },
+    { "id": "local_politician", "name": "Político(a) local", "role": "local_politician", "institution": "local", "source": "own", "access": "eleicao_direta", "termYears": 4,
+      "inaugurationWeeks": 8, "powers": [], "staff": 1, "informationLevel": 0.2, "minAge": 18, "national": false },
+    { "id": "judge", "name": "Juiz(a) da corte suprema", "role": "judge", "institution": "judiciary", "source": "own", "access": "indicacao_com_sabatina", "termYears": null,
+      "appointedBy": ["head_of_state", "head_of_government"], "inaugurationWeeks": 0, "powers": [], "staff": 2, "informationLevel": 0.5, "minAge": 35, "mandatoryRetirementAge": 75, "national": true },
+    { "id": "central_banker", "name": "Presidente do banco central", "role": "central_banker", "institution": "central_bank", "source": "own", "access": "indicacao_com_sabatina", "termYears": 4,
+      "appointedBy": ["head_of_government", "head_of_state"], "inaugurationWeeks": 0, "powers": [], "staff": 3, "informationLevel": 0.95, "minAge": 30, "national": true },
+    { "id": "diplomat", "name": "Embaixador(a)", "role": "diplomat", "institution": "diplomacy", "source": "own", "access": "nomeacao", "termYears": 4,
+      "appointedBy": ["head_of_government", "head_of_state"], "inaugurationWeeks": 0, "powers": ["state_visit"], "staff": 1, "informationLevel": 0.5, "minAge": 25, "national": false }
+  ]
+}

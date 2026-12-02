@@ -9,6 +9,7 @@ import { characterSalience } from '../social/life.ts';
 import { createFavor, effectiveWeight, settleFavorCall } from '../social/favors.ts';
 import { adjustRelation, getRelation } from '../social/relations.ts';
 import type { Character, Favor } from '../state/types.ts';
+import type { SystemContext } from '../sim/pipeline.ts';
 import { compensatedProduct, type NpcAction, type NpcContext } from './utility.ts';
 
 const roleOf = (ctx: NpcContext, c: Character) => ctx.registry.roles.get(c.role)!;
@@ -162,3 +163,13 @@ export const marryAction: NpcAction<null> = {
 
 export const M2_ACTIONS: ReadonlyArray<NpcAction<any>> = [workAction, restAction, networkAction, doFavorAction, callFavorAction, marryAction];
 
+
+/** Cobrança de um favor fora da IA (comando do jogador/agenda): sorteia, liquida e emite o evento. */
+export function resolveFavorCall(ctx: SystemContext, f: Favor): { paid: boolean; value: number } {
+  const creditor = getCharacter(ctx.world, f.creditorId)!, debtor = getCharacter(ctx.world, f.debtorId)!;
+  const npc = Object.assign(Object.create(ctx) as SystemContext, { actorsByCountry: new Map(), favorsByCreditor: new Map() }) as NpcContext;
+  const paid = ctx.rng('favor.call', f.id).chance(payFavorProbability(npc, debtor, creditor, f));
+  const { value } = settleFavorCall(ctx.world, ctx.registry, f, ctx.turn, paid);
+  ctx.emit({ type: paid ? 'favor.paid' : 'favor.refused', countryId: creditor.countryId, salience: 0.5, data: { favorId: f.id, creditorId: creditor.id, debtorId: debtor.id, value } });
+  return { paid, value };
+}

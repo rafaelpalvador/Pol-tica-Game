@@ -4,6 +4,7 @@
     "A": {
       "head_of_state": 1,
       "head_of_government": 1,
+      "vice_president": 1,
       "minister": 16,
       "legislator": 40,
       "party_leader": 6,
@@ -26,6 +27,7 @@
     "B": {
       "head_of_state": 1,
       "head_of_government": 1,
+      "vice_president": 1,
       "minister": 8,
       "legislator": 10,
       "party_leader": 4,
@@ -48,6 +50,7 @@
     "C": {
       "head_of_state": 1,
       "head_of_government": 1,
+      "vice_president": 1,
       "minister": 3,
       "legislator": 2,
       "party_leader": 2,

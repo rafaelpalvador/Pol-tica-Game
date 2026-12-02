@@ -48,6 +48,14 @@ export class SqliteSaveStore {
     return deserializeWorld(row.snapshot, registry, { allowDataMismatch });
   }
 
+  /** Id do save mais recente (opcionalmente por nome). */
+  latestId(name?: string): number | undefined {
+    const row = (name
+      ? this.db.prepare('SELECT id FROM saves WHERE name = ? ORDER BY id DESC LIMIT 1').get(name)
+      : this.db.prepare('SELECT id FROM saves ORDER BY id DESC LIMIT 1').get()) as { id: number } | undefined;
+    return row?.id;
+  }
+
   close(): void {
     this.db.close();
   }

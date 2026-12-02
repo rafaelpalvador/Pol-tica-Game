@@ -52,5 +52,20 @@
     "counter_coup",
     "insurgency",
     "sanctions"
-  ]
+  ],
+  "officeOverrides": {
+    "head_of_state": {
+      "recruitFrom": [
+        "military_officer",
+        "minister"
+      ]
+    },
+    "head_of_government": {
+      "recruitFrom": [
+        "military_officer",
+        "minister",
+        "civil_servant"
+      ]
+    }
+  }
 }

@@ -52,5 +52,6 @@
     "succession_crisis",
     "rentier_state",
     "royal_family_factions"
-  ]
+  ],
+  "heirRule": "agnatic"
 }

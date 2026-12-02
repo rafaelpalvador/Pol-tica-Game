@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { AccessMode, Checks, ElectoralSystem, SlugId } from './common.ts';
+import { AccessMode, Checks, ElectoralSystem, HeirRule, OfficeOverrideSpec, SlugId, ViceSpec } from './common.ts';
 
 export const OfficeSpec = z.object({
   title: z.string().min(1),
@@ -26,6 +26,12 @@ export const RegimeDef = z.object({
   description: z.string().min(1),
   headOfState: OfficeSpec,
   headOfGovernment: HeadOfGovernmentSpec,
+  /** Vice que completa o mandato se o titular sai (presidencialismos). */
+  viceHeadOfState: ViceSpec.optional(),
+  /** Obrigatório quando o chefe de Estado é hereditário. */
+  heirRule: HeirRule.optional(),
+  /** Ajustes de cargos por regime (ex.: de onde sai o Líder Supremo). */
+  officeOverrides: z.record(SlugId, OfficeOverrideSpec).optional(),
   executive: z.object({
     /** Quantas reeleições consecutivas são permitidas; null = sem limite. */
     reelectionLimit: z.number().int().min(0).nullable(),

@@ -21,7 +21,9 @@ export interface RawDataBundle {
   nameCultures: Sourced[];
   /** Pacotes de elenco opcionais (data/cast/<pacote>/*.json). */
   cast: Sourced[];
-  balance: { provisionalMacro: Sourced; characters: Sourced; favors: Sourced };
+  offices: Sourced;
+  agendaActions: Sourced;
+  balance: { provisionalMacro: Sourced; characters: Sourced; favors: Sourced; offices: Sourced; player: Sourced };
 }
 
 export interface DataIssue { source: string; path: string; message: string }

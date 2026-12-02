@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkInvariants, createWorld, Simulation } from '../engine/index.ts';
+import { checkInvariants, createWorld, seatTargets, Simulation } from '../engine/index.ts';
 import { generateCharacter } from '../engine/social/characters.ts';
 import { bookkeepingSystem } from '../engine/sim/systems/bookkeeping.ts';
 import { zeitgeistSystem } from '../engine/sim/systems/characters.ts';
@@ -17,8 +17,7 @@ function activeStats(sim: Simulation) {
 }
 
 function target() {
-  return reg.countries.reduce((n, d) => n + Object.entries(reg.balance.characters.castByLod[d.lod])
-    .reduce((a, [r, v]) => a + (r === 'head_of_government' && !d.headOfGovernment ? 0 : v), 0), 0);
+  return reg.countries.reduce((n, d) => n + Object.values(seatTargets(reg, d, d.lod)).reduce((a, v) => a + v, 0), 0);
 }
 
 function runYears(seed: string, years: number) {
@@ -39,7 +38,7 @@ describe('demografia dos personagens', () => {
     expect(s.count / target()).toBeLessThan(1.2);
     expect(s.meanAge).toBeGreaterThan(40);
     expect(s.meanAge).toBeLessThan(56);
-    for (const ev of ['character.died', 'character.retired', 'character.promoted', 'character.emerged', 'character.born', 'favor.paid', 'favor.refused']) {
+    for (const ev of ['character.died', 'character.retired', 'character.emerged', 'character.born', 'favor.paid', 'favor.refused', 'office.filled', 'office.elected', 'office.inaugurated']) {
       expect(counts[ev] ?? 0, ev).toBeGreaterThan(0);
     }
     expect(sim.world.graveyard.length).toBeGreaterThan(0);

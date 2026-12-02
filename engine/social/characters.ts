@@ -156,6 +156,7 @@ export function generateCharacter(world: WorldState, registry: Registry, p: Gene
     ideology,
     ambitions,
     role: role.id,
+    seatId: null,
     tier: role.tier,
     career: role.kind === 'private' ? [] : [{ role: role.id, countryId: p.countryId, fromTurn: p.turn, toTurn: null }],
     wealth: Math.max(0, wealth),
@@ -165,6 +166,7 @@ export function generateCharacter(world: WorldState, registry: Registry, p: Gene
     popularity: political ? Math.round(clamp(rng.normal(40, 12), 5, 85)) : Math.round(clamp(rng.normal(20, 10), 0, 60)),
     rejection: political ? Math.round(clamp(rng.normal(25, 10), 0, 70)) : Math.round(clamp(rng.normal(8, 5), 0, 40)),
     notoriety: Math.round(clamp(role.notoriety + rng.normal(0, 8), 0, 100)),
+    intlCredibility: Math.round(clamp(role.tier * 10 + rng.normal(10, 6), 0, 60)),
     reneged: 0,
     spouseId: null,
     childrenIds: [],
@@ -186,12 +188,19 @@ export function addCharacter(world: WorldState, c: Character): Character {
 export function setRole(world: WorldState, registry: Registry, c: Character, roleId: string, turn: number): void {
   const role = registry.roles.get(roleId);
   if (!role) throw new Error(`papel desconhecido: ${roleId}`);
+  // Deixar o papel do cargo libera o assento (o sistema de cargos trata a vaga).
+  if (c.seatId) {
+    const seat = world.offices[c.seatId];
+    if (seat && registry.offices.get(seat.officeId)?.role !== roleId) {
+      if (seat.holderId === c.id) { seat.holderId = null; seat.lastHolderId = c.id; seat.vacantSinceTurn = turn; }
+      c.seatId = null;
+    }
+  }
   const open = c.career[c.career.length - 1];
   if (open && open.toTurn === null) open.toTurn = turn;
   c.role = roleId;
   c.tier = Math.max(c.tier, role.tier);
   if (role.kind !== 'private') c.career.push({ role: roleId, countryId: c.countryId, fromTurn: turn, toTurn: null });
-  void world;
 }
 
 /** Gera cônjuge e filhos como personagens (países/papéis com família completa). */

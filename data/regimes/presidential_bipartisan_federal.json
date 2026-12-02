@@ -64,5 +64,9 @@
     "filibuster",
     "midterms",
     "supreme_court_appointments"
-  ]
+  ],
+  "viceHeadOfState": {
+    "title": "Vice-Presidente",
+    "selection": "running_mate"
+  }
 }

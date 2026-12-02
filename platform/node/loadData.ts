@@ -41,10 +41,14 @@ export function loadDataBundle(dataDir: string = DEFAULT_DATA_DIR): RawDataBundl
     cast: existsSync(join(dataDir, 'cast'))
       ? readdirSync(join(dataDir, 'cast')).sort().flatMap((pack) => statSync(join(dataDir, 'cast', pack)).isDirectory() ? readDir(dataDir, join('cast', pack)) : [])
       : [],
+    offices: readJson(dataDir, 'offices/offices.json'),
+    agendaActions: readJson(dataDir, 'agenda/actions.json'),
     balance: {
       provisionalMacro: readJson(dataDir, 'balance/provisional-macro.json'),
       characters: readJson(dataDir, 'balance/characters.json'),
       favors: readJson(dataDir, 'balance/favors.json'),
+      offices: readJson(dataDir, 'balance/offices.json'),
+      player: readJson(dataDir, 'balance/player.json'),
     },
   };
 }

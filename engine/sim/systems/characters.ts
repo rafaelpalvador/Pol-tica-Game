@@ -1,6 +1,6 @@
 /**
  * Sistemas do Módulo 2: decisões de NPCs, ciclo de vida, viveiros de talento,
- * espírito do tempo, sucessão provisória, manutenção do Livro de Favores e
+ * espírito do tempo (a sucessão nos cargos é do M3: engine/offices), manutenção do Livro de Favores e
  * cemitério (compactação de mortos).
  */
 import { clamp, halfLifeFactor } from '../../core/math.ts';
@@ -10,6 +10,7 @@ import {
   actionTraitMultiplier, addCharacter, ageYears, gdpPerCapitaK, generateCharacter, setRole, traitMultiplier,
 } from '../../social/characters.ts';
 import { isExpired } from '../../social/favors.ts';
+import { seatTargets } from '../../offices/seats.ts';
 import { characterSalience, killCharacter, toGraveyard } from '../../social/life.ts';
 import { decayRelations } from '../../social/relations.ts';
 import type { Character, Favor } from '../../state/types.ts';
@@ -130,7 +131,7 @@ export const lifeSystem: SimSystem = {
       }
 
       // Estudante que passa da idade vira profissional de um viveiro.
-      if (c.role === 'student' && age >= 25) {
+      if (c.role === 'student' && age >= 25 && c.id !== ctx.world.playerId) {
         const weights = cb.nursery.roleWeights;
         const options = Object.keys(weights).filter((r) => r !== 'student').sort();
         setRole(ctx.world, ctx.registry, c, rng.weighted(options, (r) => weights[r] ?? 0), ctx.turn);
@@ -198,10 +199,7 @@ export const zeitgeistSystem: SimSystem = {
 };
 
 function countryTargets(ctx: SystemContext, countryId: string): Record<string, number> {
-  const st = ctx.world.countries[countryId]!;
-  const counts = { ...ctx.registry.balance.characters.castByLod[st.lod] };
-  if (!ctx.registry.countryById.get(countryId)?.headOfGovernment) counts.head_of_government = 0;
-  return counts;
+  return seatTargets(ctx.registry, ctx.registry.countryById.get(countryId)!, ctx.world.countries[countryId]!.lod);
 }
 
 export const nurserySystem: SimSystem = {
@@ -229,60 +227,6 @@ export const nurserySystem: SimSystem = {
         }));
         if (!cb.familyGenerationLods.includes(state.lod)) c.familySummary = { married: false, children: 0 };
         ctx.emit({ type: 'character.emerged', countryId: def.id, salience: 0.05, data: { characterId: c.id, role } });
-      }
-    }
-  },
-};
-
-/* --------------------------------------------------------------- */
-/* Fase 8 — sucessão PROVISÓRIA dos papéis políticos (M3 troca por   */
-/* cargos, eleições e nomeações de verdade)                          */
-/* --------------------------------------------------------------- */
-export const successionSystem: SimSystem = {
-  id: 'm2.succession',
-  phase: Phase.Calendar,
-  run(ctx) {
-    const minAge = ctx.registry.balance.characters.succession.minAge;
-    const W = ctx.registry.world.weeksPerYear;
-    const byCountry = new Map<string, Character[]>();
-    for (const c of Object.values(ctx.world.characters)) {
-      if (!c.alive || c.role === 'retired' || c.role === 'private') continue;
-      const l = byCountry.get(c.countryId);
-      if (l) l.push(c); else byCountry.set(c.countryId, [c]);
-    }
-    // Ordem de preenchimento: do topo para a base (a vaga de baixo aparece quando alguém sobe).
-    const order = [...ctx.registry.roles.values()]
-      .filter((r) => r.kind === 'political' || r.kind === 'institutional')
-      .sort((a, b) => b.tier - a.tier || a.id.localeCompare(b.id));
-    for (const { def } of ctx.countries()) {
-      const people = byCountry.get(def.id) ?? [];
-      const targets = countryTargets(ctx, def.id);
-      const rng = ctx.rng('succession', def.id);
-      for (const role of order) {
-        const target = targets[role.id] ?? 0;
-        let have = people.filter((p) => p.role === role.id).length;
-        while (have < target) {
-          const countOf = (r: string) => people.filter((p) => p.role === r).length;
-          const eligibleRoles = new Set((role.recruitFrom ?? []).filter((r) => {
-            const rr = ctx.registry.roles.get(r)!;
-            return rr.rank < role.rank || (rr.rank === role.rank && countOf(r) > (targets[r] ?? 0));
-          }));
-          const pool = people.filter((p) => eligibleRoles.has(p.role) && ageYears(p, ctx.turn, W) >= minAge && p.id !== ctx.world.playerId);
-          let chosen: Character | undefined;
-          if (pool.length > 0) {
-            const score = (p: Character) => p.attributes.articulation + p.notoriety + p.attributes.charisma * 0.5 + rng.range(0, 15);
-            chosen = pool.map((p) => ({ p, s: score(p) })).sort((a, b) => b.s - a.s || a.p.id.localeCompare(b.p.id))[0]!.p;
-            const from = chosen.role;
-            setRole(ctx.world, ctx.registry, chosen, role.id, ctx.turn);
-            ctx.emit({ type: 'character.promoted', countryId: def.id, salience: characterSalience(ctx.world, ctx.registry, chosen), data: { characterId: chosen.id, from, to: role.id } });
-          } else {
-            // Ninguém elegível: entra alguém de fora da elite mapeada (tecnocrata, militar...).
-            chosen = addCharacter(ctx.world, generateCharacter(ctx.world, ctx.registry, { countryId: def.id, role: role.id, turn: ctx.turn, rng }));
-            people.push(chosen);
-            ctx.emit({ type: 'character.appointed_outsider', countryId: def.id, salience: characterSalience(ctx.world, ctx.registry, chosen), data: { characterId: chosen.id, role: role.id } });
-          }
-          have++;
-        }
       }
     }
   },

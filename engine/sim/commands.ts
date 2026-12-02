@@ -6,6 +6,9 @@
 import { z } from 'zod';
 import { FavorWeight } from '../schema/characters.ts';
 import { EffectSpec } from './effects.ts';
+import { CardKind, TimeMode } from '../schema/player.ts';
+import { PlayerSpec } from '../player/create.ts';
+import { AgendaInput } from '../player/agenda.ts';
 
 export const Command = z.discriminatedUnion('type', [
   z.object({
@@ -40,6 +43,20 @@ export const Command = z.discriminatedUnion('type', [
     type: z.literal('lag.cancelTag'),
     tag: z.string().min(1),
   }).strict(),
+  // --- M3: jogador -------------------------------------------------------
+  z.object({ type: z.literal('player.create'), spec: PlayerSpec }).strict(),
+  AgendaInput.extend({ type: z.literal('agenda.do') }).strict(),
+  z.object({ type: z.literal('card.resolve'), cardId: z.string(), option: z.string() }).strict(),
+  z.object({
+    type: z.literal('order.add'),
+    cardKind: CardKind,
+    option: z.string(),
+    fromRoles: z.array(z.string()).default([]),
+    sameCountryOnly: z.boolean().default(false),
+  }).strict(),
+  z.object({ type: z.literal('order.remove'), orderId: z.string() }).strict(),
+  z.object({ type: z.literal('time.setMode'), mode: TimeMode }).strict(),
+  z.object({ type: z.literal('time.setAutoPause'), categories: z.array(z.string()) }).strict(),
 ]);
 export type Command = z.infer<typeof Command>;
 export type CommandInput = z.input<typeof Command>;

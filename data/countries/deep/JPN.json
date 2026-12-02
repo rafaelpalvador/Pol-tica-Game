@@ -73,5 +73,6 @@
       "staggerYears": 3
     }
   },
-  "lod": "A"
+  "lod": "A",
+  "heirRule": "agnatic"
 }
